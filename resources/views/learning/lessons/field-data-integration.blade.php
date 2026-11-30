@@ -1,3 +1,4 @@
+
 {{-- resources/views/learning/lessons/5-25-field-data.blade.php --}}
 {{-- CONTENT ONLY --}}
 
@@ -52,20 +53,20 @@
     <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">ODK / KoBoToolbox</div>
 </div>
 
+
 <p>
     The diagram shows the cyclical workflow of field data integration. Planning is key to preventing errors later. After data is collected, it must be synced, reviewed, and safely merged into the master database, keeping a raw copy for backup.
 </p>
 
-<h2>Key Points (Q&A)</h2>
+
+
+<h3>Common challenges</h3>
 <ul>
-    <li><strong>What is field data integration?</strong> Bringing data collected on mobile devices back into the master GIS database.</li>
-    <li><strong>How do I prepare?</strong> Design layers, fields and dropdown lists before going out.</li>
-    <li><strong>How do I collect?</strong> With a mobile app (QField, Mergin Maps, ArcGIS Field Maps, ODK), offline with a saved basemap.</li>
-    <li><strong>What happens after collection?</strong> Sync to the office, then review positions, attributes and photos.</li>
-    <li><strong>How do I merge safely?</strong> Add to the master dataset and keep a copy of the raw field data.</li>
-    <li><strong>What should every record contain?</strong> A unique ID, date and collector name.</li>
+    <li><strong>Coordinate Mismatch:</strong> If points appear in the ocean, the GPS recorded in WGS 84 but QGIS is interpreting the numbers in a different CRS.</li>
+    <li><strong>Missing Attributes:</strong> Field forms sometimes export blank columns. Clean the table before analysis.</li>
+    <li><strong>Data Duplication:</strong> Syncing offline data can sometimes create duplicate points if not managed carefully.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Make key fields required and use dropdowns &mdash; cleaning later costs far more than designing well.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Always validate field data for accuracy and completeness visually on the map before running your main analysis.</p>
 </div>

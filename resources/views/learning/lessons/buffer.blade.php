@@ -11,24 +11,18 @@
 </ul>
 
 <h3>Buffer types</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Point buffer</div>
-        <div style="padding:15px; text-align:center;">
-            <p>A circle around each point.</p>
-        </div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#282A35; color:white; padding:10px; font-weight:bold;">Point buffer</div>
+        <div style="padding:15px; font-size:14px;">A circle around each point.</div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Line buffer</div>
-        <div style="padding:15px; text-align:center;">
-            <p>A zone on both sides of the line.</p>
-        </div>
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#04AA6D; color:white; padding:10px; font-weight:bold;">Line buffer</div>
+        <div style="padding:15px; font-size:14px;">A zone on both sides of the line.</div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Polygon buffer</div>
-        <div style="padding:15px; text-align:center;">
-            <p>A zone around the outline.</p>
-        </div>
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#2196F3; color:white; padding:10px; font-weight:bold;">Polygon buffer</div>
+        <div style="padding:15px; font-size:14px;">A zone around the outline.</div>
     </div>
 </div>
 
@@ -55,7 +49,5 @@
 </ul>
 
 <div class="tip">
-    <p style="margin:0">
-        <strong>Practical tip:</strong> Buffering in lat/long gives distorted shapes – reproject to a metre-based CRS first.
-    </p>
+    <p style="margin:0"><strong>Practical tip:</strong> Buffering in lat/long gives distorted shapes – reproject to a metre-based CRS first.</p>
 </div>

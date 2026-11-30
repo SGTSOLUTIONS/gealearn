@@ -1,66 +1,46 @@
-{{-- resources/views/learning/lessons/5-14-area-distance.blade.php --}}
-{{-- CONTENT ONLY --}}
-
 <p>
     GIS can calculate lengths, areas and perimeters for every feature and store them as attributes.
-    This is done using the Field Calculator.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Calculate area and length with Field Calculator</li>
-    <li>Convert units (hectares, kilometres)</li>
-    <li>Add geometry attributes without editing the source</li>
+    <li>Calculate area, length and perimeter</li>
+    <li>Convert to hectares and kilometres</li>
+    <li>Choose between $area and area($geometry)</li>
+    <li>Name calculated fields clearly</li>
 </ul>
 
-<h2>Visual Guide: Area and Distance Calculation</h2>
-<div style="display: flex; justify-content: space-between; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 45%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Calculated fields</strong>
-        <table style="width: 100%; font-size: 11px; border-collapse: collapse; margin-top: 8px;">
-            <thead>
-                <tr style="background: #282A35; color: #fff;">
-                    <th style="padding: 4px; border: 1px solid #ddd;">id</th>
-                    <th style="padding: 4px; border: 1px solid #ddd;">name</th>
-                    <th style="padding: 4px; border: 1px solid #ddd;">area_ha</th>
-                    <th style="padding: 4px; border: 1px solid #ddd;">perim_km</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr><td style="padding: 4px; border: 1px solid #ddd;">1</td><td style="padding: 4px; border: 1px solid #ddd;">Plot A</td><td style="padding: 4px; border: 1px solid #ddd;">8.5</td><td style="padding: 4px; border: 1px solid #ddd;">1.2</td></tr>
-                <tr><td style="padding: 4px; border: 1px solid #ddd;">2</td><td style="padding: 4px; border: 1px solid #ddd;">Plot B</td><td style="padding: 4px; border: 1px solid #ddd;">12.3</td><td style="padding: 4px; border: 1px solid #ddd;">1.6</td></tr>
-                <tr><td style="padding: 4px; border: 1px solid #ddd;">3</td><td style="padding: 4px; border: 1px solid #ddd;">Plot C</td><td style="padding: 4px; border: 1px solid #ddd;">5.1</td><td style="padding: 4px; border: 1px solid #ddd;">0.9</td></tr>
-            </tbody>
-        </table>
-    </div>
-    <div style="width: 45%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Field Calculator expressions</strong>
-        <div style="background: #282A35; color: #fff; padding: 10px; border-radius: 4px; font-family: Consolas, monospace; font-size: 12px; margin-top: 8px; text-align: left;">
-            $area / 10000<br>
-            $perimeter / 1000
-        </div>
-        <div style="margin-top: 8px; color: #666; text-align: left; font-size: 11px;">
-            <strong>$area</strong> follows the project ellipsoid<br>
-            <strong>$length</strong> gives the line length<br>
-            <strong>$perimeter</strong> gives the boundary length
-        </div>
-    </div>
+<h3>Calculated fields in the attribute table</h3>
+<div style="border-radius:8px; overflow:hidden; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">id</th>
+            <th style="padding:10px; text-align:left;">name</th>
+            <th style="padding:10px; text-align:left;">area_ha</th>
+            <th style="padding:10px; text-align:left;">perim_km</th>
+        </tr>
+        <tr><td style="padding:10px;">1</td><td style="padding:10px;">Plot A</td><td style="padding:10px;">8.5</td><td style="padding:10px;">1.2</td></tr>
+        <tr><td style="padding:10px;">2</td><td style="padding:10px;">Plot B</td><td style="padding:10px;">12.3</td><td style="padding:10px;">1.6</td></tr>
+        <tr><td style="padding:10px;">3</td><td style="padding:10px;">Plot C</td><td style="padding:10px;">5.1</td><td style="padding:10px;">0.9</td></tr>
+        <tr><td style="padding:10px;">4</td><td style="padding:10px;">Plot D</td><td style="padding:10px;">9.8</td><td style="padding:10px;">1.4</td></tr>
+    </table>
 </div>
 
-<p>
-    The diagram shows how calculated fields are stored in the attribute table. The Field Calculator expressions convert square metres to hectares and metres to kilometres.
-</p>
+<h3>Field Calculator expressions</h3>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">Field Calculator</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>$area / 10000      -- hectares
+$perimeter / 1000  -- kilometres
+$length / 1000     -- kilometres for lines</code></pre>
+</div>
 
-<h2>Key Points (Q&A)</h2>
+<h3>Good practice</h3>
 <ul>
-    <li><strong>How do I calculate area and length?</strong> Field Calculator: <code>$area</code>, <code>$length</code> and <code>$perimeter</code>.</li>
-    <li><strong>How do I get hectares or kilometres?</strong> <code>$area / 10000</code> gives hectares; <code>$length / 1000</code> gives kilometres.</li>
-    <li><strong>$area or area($geometry)?</strong> <code>$area</code> follows the project ellipsoid; <code>area($geometry)</code> is flat, in CRS units.</li>
-    <li><strong>Where are ellipsoid and units set?</strong> Project &gt; Properties &gt; General.</li>
-    <li><strong>How do I add values without editing the source?</strong> Add Geometry Attributes writes them into a new layer.</li>
-    <li><strong>How should the fields be named?</strong> With their unit, e.g. <code>area_ha</code> or <code>length_km</code>.</li>
+    <li><code>$area</code> follows the project ellipsoid; <code>area($geometry)</code> is flat, in CRS units.</li>
+    <li>Set the ellipsoid and units in Project › Properties › General.</li>
+    <li>Add Geometry Attributes writes values into a new layer without editing the source.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Name fields with their unit, for example <code>area_ha</code> or <code>length_km</code>.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Name fields with their unit, for example area_ha or length_km.</p>
 </div>

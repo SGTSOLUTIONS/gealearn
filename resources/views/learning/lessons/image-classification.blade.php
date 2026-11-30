@@ -1,32 +1,30 @@
-{{-- resources/views/learning/lessons/6-10-image-classification.blade.php --}}
-{{-- CONTENT ONLY --}}
-
 <p>
-    Image classification assigns every pixel to a class, such as water, forest, or urban, and produces a thematic map.
+    Image classification assigns every pixel to a class, such as water, forest or urban, and produces a thematic map.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand the goal of image classification</li>
-    <li>Compare pixel-based and object-based approaches</li>
-    <li>Know how to check classification accuracy</li>
+    <li>Explain image classification</li>
+    <li>Name the main approaches</li>
+    <li>Know typical input data</li>
+    <li>Know how results are checked</li>
 </ul>
 
-<h2>Visual Guide: From Pixels to Thematic Map</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 30%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Satellite Image</div>
-        <div style="padding: 6px; background: #fff;">Pixel values (continuous data)</div>
+<h3>Visual Guide: From Pixels to Thematic Map</h3>
+<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="width: 30%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 8px; font-weight: bold;">Satellite Image</div>
+        <div style="padding: 10px; background: #fff; flex: 1;">Pixel values (continuous data)</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 30%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Classification</div>
-        <div style="padding: 6px; background: #fff;">Sort pixels by spectral values</div>
+    <div style="display: flex; align-items: center; font-size: 20px; color: #FF9800;">&rarr;</div>
+    <div style="width: 30%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 8px; font-weight: bold;">Classification</div>
+        <div style="padding: 10px; background: #fff; flex: 1;">Sort pixels by spectral values</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 30%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Thematic Map</div>
-        <div style="padding: 6px; background: #fff;">Water, Forest, Cropland, Urban, Bare soil</div>
+    <div style="display: flex; align-items: center; font-size: 20px; color: #FF9800;">&rarr;</div>
+    <div style="width: 30%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 8px; font-weight: bold;">Thematic Map</div>
+        <div style="padding: 10px; background: #fff; flex: 1;">Water, Forest, Cropland, Urban, Bare soil</div>
     </div>
 </div>
 
@@ -34,27 +32,30 @@
     &larr; Continuous &rarr; Categorical &rarr; Map &rarr;
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Pixel-based</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Object-based (OBIA)</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Confusion Matrix</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Semi-Automatic Classification Plugin (QGIS)</div>
-</div>
-
 <p>
     The diagram shows the transition from a raw satellite image to a thematic map. The classification process groups pixels with similar spectral values into land cover classes. Accuracy assessment with independent reference points and a confusion matrix is essential to verify the result.
 </p>
 
-<h2>Key Points (Q&A)</h2>
+<h3>Approaches and tools</h3>
+<div style="border-radius:8px; overflow:hidden; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Item</th>
+            <th style="padding:10px; text-align:left;">Detail</th>
+        </tr>
+        <tr><td style="padding:10px;">Approaches</td><td style="padding:10px;">Supervised, unsupervised, object-based (OBIA)</td></tr>
+        <tr><td style="padding:10px;">Input data</td><td style="padding:10px;">Bands, indices such as NDVI, texture and elevation</td></tr>
+        <tr><td style="padding:10px;">Tools</td><td style="padding:10px;">QGIS (Semi-Automatic Classification Plugin), Orfeo Toolbox, SAGA</td></tr>
+        <tr><td style="padding:10px;">Accuracy</td><td style="padding:10px;">Independent reference points and a confusion matrix</td></tr>
+    </table>
+</div>
+
+<h3>Pixel-based and object-based</h3>
 <ul>
-    <li><strong>What is image classification?</strong> Sorting pixels into classes by their spectral values to make a thematic map.</li>
-    <li><strong>Pixel-based or object-based?</strong> Pixel-based labels each pixel. Object-based first groups pixels into segments, then classifies the segments.</li>
-    <li><strong>How do I check the result?</strong> Accuracy assessment with independent reference points and a confusion matrix.</li>
-    <li><strong>What are the main approaches?</strong> Supervised, unsupervised, and object-based image analysis (OBIA).</li>
-    <li><strong>What input data is used?</strong> Bands, indices such as NDVI, texture, and elevation.</li>
-    <li><strong>Which tools can I use?</strong> QGIS (for example the Semi-Automatic Classification Plugin), Orfeo Toolbox, and SAGA.</li>
+    <li>Pixel-based – labels each pixel on its own.</li>
+    <li>Object-based (OBIA) – first groups pixels into segments, then classifies the segments.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Define a simple class list before you start; too many similar classes lowers accuracy.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Define a simple class list before you start; too many similar classes lowers accuracy.</p>
 </div>

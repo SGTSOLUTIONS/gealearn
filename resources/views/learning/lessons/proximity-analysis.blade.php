@@ -1,58 +1,50 @@
-{{-- resources/views/learning/lessons/5-12-proximity.blade.php --}}
-{{-- CONTENT ONLY --}}
-
 <p>
     Proximity analysis measures how near features are to each other.
-    It is useful for finding the closest facility or creating distance zones.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Find the nearest facility</li>
-    <li>Create multiple ring buffers</li>
-    <li>Understand the difference between straight-line and travel distance</li>
+    <li>Find the nearest feature and its distance</li>
+    <li>Create zones at several distances</li>
+    <li>Measure distances between points</li>
+    <li>Know the limits of straight-line distance</li>
 </ul>
 
-<h2>Visual Guide: Proximity Tools</h2>
-<div style="display: flex; justify-content: space-between; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 45%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Nearest facility</strong>
-        <div style="height: 80px; position: relative; background: #f9f9f9; margin-top: 8px; border-radius: 4px;">
-            <div style="position: absolute; top: 10px; left: 10px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 50px; left: 20px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 30px; left: 50px; width: 15px; height: 15px; background: #d9534f; border-radius: 3px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 10px;">+</div>
-            <div style="position: absolute; top: 15px; left: 18px; width: 30px; height: 1px; border-top: 1px dashed #d9534f; transform: rotate(45deg);"></div>
-            <div style="position: absolute; top: 40px; left: 25px; width: 25px; height: 1px; border-top: 1px dashed #d9534f;"></div>
-        </div>
-        <div style="color: #666; margin-top: 5px;">Join attributes by nearest</div>
+<h3>Proximity methods</h3>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#282A35; color:white; padding:10px; font-weight:bold;">Nearest facility</div>
+        <div style="padding:15px; font-size:14px;">Join attributes by nearest.</div>
     </div>
-    <div style="width: 45%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Multiple ring buffer</strong>
-        <div style="height: 80px; position: relative; background: #f9f9f9; margin-top: 8px; border-radius: 4px;">
-            <div style="position: absolute; top: 25px; left: 30px; width: 40px; height: 40px; border: 1px solid #2196F3; border-radius: 50%; background: rgba(33, 150, 243, 0.05);"></div>
-            <div style="position: absolute; top: 15px; left: 20px; width: 60px; height: 60px; border: 1px solid #2196F3; border-radius: 50%; background: rgba(33, 150, 243, 0.05);"></div>
-            <div style="position: absolute; top: 5px; left: 10px; width: 80px; height: 80px; border: 1px solid #2196F3; border-radius: 50%; background: rgba(33, 150, 243, 0.05);"></div>
-            <div style="position: absolute; top: 30px; left: 40px; font-size: 10px; font-weight: bold;">500m</div>
-            <div style="position: absolute; top: 45px; left: 20px; font-size: 10px; font-weight: bold;">1km</div>
-        </div>
-        <div style="color: #666; margin-top: 5px;">Multiple ring buffer (constant distance)</div>
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#04AA6D; color:white; padding:10px; font-weight:bold;">Multiple ring buffer</div>
+        <div style="padding:15px; font-size:14px;">Zones at 500 m, 1 km and 2 km.</div>
+    </div>
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#2196F3; color:white; padding:10px; font-weight:bold;">Distance matrix</div>
+        <div style="padding:15px; font-size:14px;">Distances between points and neighbours.</div>
     </div>
 </div>
 
-<p>
-    The diagram shows two proximity tools: finding the nearest facility (left) and creating multiple ring buffers (right). The left diagram connects points to their closest facility. The right diagram creates concentric zones at set distances.
-</p>
+<h3>Proximity tools</h3>
+<div style="border-radius:8px; overflow:hidden; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Tool</th>
+            <th style="padding:10px; text-align:left;">Result</th>
+        </tr>
+        <tr><td style="padding:10px;">Join Attributes by Nearest</td><td style="padding:10px;">Finds the closest feature and its distance</td></tr>
+        <tr><td style="padding:10px;">Multiple Ring Buffer</td><td style="padding:10px;">Zones at set distances, e.g. 500 m, 1 km and 2 km</td></tr>
+        <tr><td style="padding:10px;">Distance Matrix</td><td style="padding:10px;">Lists distances between points and their nearest neighbours</td></tr>
+        <tr><td style="padding:10px;">Nearest Neighbour Analysis</td><td style="padding:10px;">Shows whether points are clustered or spread out</td></tr>
+    </table>
+</div>
 
-<h2>Key Points (Q&A)</h2>
+<h3>A warning about distance</h3>
 <ul>
-    <li><strong>What does proximity analysis measure?</strong> How near features are to each other.</li>
-    <li><strong>What is Multiple Ring Buffer?</strong> Zones at set distances, e.g. 500 m, 1 km and 2 km.</li>
-    <li><strong>What does Join Attributes by Nearest do?</strong> Finds the closest feature and its distance.</li>
-    <li><strong>What does Distance Matrix do?</strong> Lists distances between points and their nearest neighbours.</li>
-    <li><strong>What does Nearest Neighbour Analysis show?</strong> Whether points are clustered or spread out.</li>
-    <li><strong>Is straight-line distance travel distance?</strong> No. Use network analysis for roads.</li>
+    <li>Straight-line distance is not travel distance; use network analysis for roads.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Straight-line distance is not travel distance — use network analysis for roads.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Straight-line distance is not travel distance – use network analysis for roads.</p>
 </div>

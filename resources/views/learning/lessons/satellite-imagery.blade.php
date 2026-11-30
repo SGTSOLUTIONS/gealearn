@@ -1,80 +1,79 @@
+<?php
+// Topic 6.2: Satellite Imagery
+$topic_6_2 = <<<'HTML'
 <p>
-   Satellite imagery is a picture of the Earth recorded by sensors on orbiting satellites. Each image is a raster of pixels with one or more bands.
+    Satellite imagery is a picture of the Earth recorded by sensors on orbiting satellites. Each image is a raster of pixels with one or more bands.
 </p>
 
-<div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; margin: 30px 0; padding: 40px 30px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 40px;">
-    
-    <!-- Left Side: Orbit Diagram -->
-    <div style="position: relative; width: 250px; height: 200px; display: flex; align-items: center; justify-content: center;">
-        
-        <!-- Dashed Orbit -->
-        <div style="position: absolute; width: 180px; height: 160px; border: 2px dashed #94a3b8; border-radius: 50%; transform: rotate(-15deg);"></div>
-        
-        <!-- Earth -->
-        <div style="position: absolute; width: 130px; height: 130px; background: #d6eaf8; border-radius: 50%; border: 1px solid #1e3a5f; display: flex; align-items: center; justify-content: center;">
-            <!-- Landmass 1 -->
-            <div style="width: 25px; height: 25px; background: #a9dfbf; border-radius: 50%; position: absolute; top: 25px; left: 30px;"></div>
-            <!-- Landmass 2 -->
-            <div style="width: 20px; height: 20px; background: #a9dfbf; border-radius: 50%; position: absolute; bottom: 30px; right: 25px;"></div>
-        </div>
-
-        <!-- Satellite Label -->
-        <div style="position: absolute; top: 10px; right: 35px; font-weight: bold; color: #1e3a5f;">Satellite</div>
-        
-        <!-- Satellite Graphic (Angled) -->
-        <div style="position: absolute; top: 35px; right: 50px; display: flex;">
-            <div style="width: 25px; height: 12px; background: #1e3a5f; border-radius: 2px; transform: rotate(35deg);"></div>
-            <div style="width: 15px; height: 8px; background: #1e3a5f; margin-left: -5px; margin-top: 10px; transform: rotate(35deg);"></div>
-        </div>
-
-        <!-- Orbit Label -->
-        <div style="position: absolute; top: 45px; left: 0px; color: #64748b;">orbit</div>
-        
-    </div>
-
-    <!-- Right Side: Common Sources -->
-    <div style="display: flex; flex-direction: column; align-items: flex-start; flex-grow: 1; max-width: 500px;">
-        <div style="font-weight: bold; color: #1e3a5f; margin-bottom: 15px;">Common sources (pixel size and revisit time)</div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 100%;">
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px;">
-                <div style="font-weight: bold; color: #1e3a5f; margin-bottom: 5px;">Landsat 8/9</div>
-                <div style="color: #333;">30 m pixels</div>
-                <div style="color: #333; margin-bottom: 8px;">revisit 16 days</div>
-                <span style="background: #1bba85; color: white; padding: 2px 10px; border-radius: 12px; font-weight: bold;">Free</span>
-            </div>
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px;">
-                <div style="font-weight: bold; color: #1e3a5f; margin-bottom: 5px;">Sentinel-2</div>
-                <div style="color: #333;">10 m pixels</div>
-                <div style="color: #333; margin-bottom: 8px;">revisit about 5 days</div>
-                <span style="background: #1bba85; color: white; padding: 2px 10px; border-radius: 12px; font-weight: bold;">Free</span>
-            </div>
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px;">
-                <div style="font-weight: bold; color: #1e3a5f; margin-bottom: 5px;">MODIS</div>
-                <div style="color: #333;">250 m - 1 km pixels</div>
-                <div style="color: #333; margin-bottom: 8px;">revisit daily</div>
-                <span style="background: #1bba85; color: white; padding: 2px 10px; border-radius: 12px; font-weight: bold;">Free</span>
-            </div>
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px;">
-                <div style="font-weight: bold; color: #1e3a5f; margin-bottom: 5px;">Commercial</div>
-                <div style="color: #333;">0.3 - 3 m pixels</div>
-                <div style="color: #333; margin-bottom: 8px;">on request (tasking)</div>
-                <span style="background: #f39c12; color: white; padding: 2px 10px; border-radius: 12px; font-weight: bold;">Paid</span>
-            </div>
-        </div>
-    </div>
-
-</div>
-
-<h3>Quick Q&A</h3>
-<ul style="list-style: none; padding-left: 0; margin: 0;">
-    <li style="margin-bottom: 20px; line-height: 1.5;"><span style="font-weight: 600; display: block; margin-bottom: 4px;">Q. What is satellite imagery?</span><span style="font-weight: 400; display: block;">A. Raster images of the Earth recorded by sensors on orbiting satellites.</span></li>
-    <li style="margin-bottom: 20px; line-height: 1.5;"><span style="font-weight: 600; display: block; margin-bottom: 4px;">Q. Where can I get free imagery?</span><span style="font-weight: 400; display: block;">A. USGS EarthExplorer (Landsat), the Copernicus browser (Sentinel) and NASA Earthdata (MODIS).</span></li>
-    <li style="margin-bottom: 20px; line-height: 1.5;"><span style="font-weight: 600; display: block; margin-bottom: 4px;">Q. What orbit types exist?</span><span style="font-weight: 400; display: block;">A. Polar sun-synchronous orbits pass at the same local time each day. Geostationary orbits stay over one spot (weather satellites).</span></li>
-    <li style="margin-bottom: 20px; line-height: 1.5;"><span style="font-weight: 600; display: block; margin-bottom: 4px;">Q. Which satellites are common?</span><span style="font-weight: 400; display: block;">A. Landsat (30 m), Sentinel-2 (10 m) and MODIS (250 m to 1 km). Commercial satellites reach about 0.3 to 3 m.</span></li>
-    <li style="margin-bottom: 20px; line-height: 1.5;"><span style="font-weight: 600; display: block; margin-bottom: 4px;">Q. What is a swath?</span><span style="font-weight: 400; display: block;">A. The strip of ground a satellite records on one pass of its orbit.</span></li>
-    <li style="margin-bottom: 20px; line-height: 1.5;"><span style="font-weight: 600; display: block; margin-bottom: 4px;">Q. What should I check first?</span><span style="font-weight: 400; display: block;">A. Date, cloud cover, resolution and processing level before you download.</span></li>
+<h3>Learning goals</h3>
+<ul>
+    <li>Describe satellite imagery</li>
+    <li>Compare common image sources</li>
+    <li>Know where to download free images</li>
+    <li>Check a scene before downloading</li>
 </ul>
 
-<div style="background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px 24px; margin-top: 40px; border-left: 6px solid #6b7280;">
-    <strong>Quick tip:</strong> Filter by cloud cover below 10% when searching, then check the preview before downloading.
+<h3>Visual Guide: Orbit, Swath &amp; Scene Acquisition</h3>
+<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Fixed Orbit</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Satellite circles Earth along a predictable orbital path</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Ground Swath</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Sensor scans a continuous strip of ground on one pass</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Revisit Cycle</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Returns over the same spot every 1 to 16 days</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="width: 22%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Scene Tile</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Swath sliced into indexed grid tiles for download</div>
+    </div>
 </div>
+
+<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+    &larr; Orbital path &rarr; Strip scanning &rarr; Temporal repeat &rarr; Archive delivery &rarr;
+</div>
+
+<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
+    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Sun-Synchronous (Polar)</div>
+    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Geostationary (Fixed Spot)</div>
+    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">USGS EarthExplorer</div>
+    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Copernicus Browser</div>
+</div>
+
+<h3>Common sources (pixel size and revisit time)</h3>
+<div style="border-radius:8px; overflow:hidden; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Source</th>
+            <th style="padding:10px; text-align:left;">Pixel size</th>
+            <th style="padding:10px; text-align:left;">Revisit</th>
+            <th style="padding:10px; text-align:left;">Cost</th>
+        </tr>
+        <tr><td style="padding:10px;">Landsat 8/9</td><td style="padding:10px;">30 m</td><td style="padding:10px;">16 days</td><td style="padding:10px;">Free</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">Sentinel-2</td><td style="padding:10px;">10 m</td><td style="padding:10px;">About 5 days</td><td style="padding:10px;">Free</td></tr>
+        <tr><td style="padding:10px;">MODIS</td><td style="padding:10px;">250 m &ndash; 1 km</td><td style="padding:10px;">Daily</td><td style="padding:10px;">Free</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">Commercial</td><td style="padding:10px;">0.3 &ndash; 3 m</td><td style="padding:10px;">On request (tasking)</td><td style="padding:10px;">Paid</td></tr>
+    </table>
+</div>
+
+<h3>Before you download</h3>
+<ul>
+    <li>Free sources &ndash; USGS EarthExplorer (Landsat), the Copernicus browser (Sentinel) and NASA Earthdata (MODIS).</li>
+    <li>Orbits &ndash; polar sun-synchronous orbits pass at the same local time each day; geostationary orbits stay over one spot (weather satellites).</li>
+    <li>Check first &ndash; date, cloud cover, resolution and processing level.</li>
+</ul>
+
+<div class="tip">
+    <p style="margin:0"><strong>Practical tip:</strong> Filter by cloud cover below 10% when searching, then check the preview before downloading.</p>
+</div>
+HTML;
+
+echo $topic_6_2;
+?>

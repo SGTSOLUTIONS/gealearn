@@ -16,37 +16,72 @@
 
 <h3>Types of GIS software</h3>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Desktop GIS</div>
-        <div style="padding:15px;">
-            <p>Full analysis, editing and map making on your own computer.</p>
-            <p><strong>Examples:</strong></p>
-            <ul><li>QGIS</li><li>ArcGIS Pro</li></ul>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; margin:25px 0;">
+    <!-- Desktop GIS -->
+    <div style="border:1px solid #e2e8f0; border-radius:8px; overflow:hidden; background:#ffffff; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+        <div style="background:#245b83; color:white; padding:15px; font-weight:bold; text-align:center; font-size:16px;">Desktop GIS software</div>
+        <div style="padding:20px;">
+            <p style="margin-top:0; color:#334155; line-height:1.5;">Full analysis, editing and map making on your own computer.</p>
+            <div style="background:#f8fafc; border-radius:6px; padding:15px; margin-top:20px; border-left:4px solid #245b83;">
+                <p style="margin:0 0 10px 0; font-size:14px; font-weight:bold; color:#245b83;">Examples:</p>
+                <ul style="margin:0; padding-left:20px; font-size:13px; color:#475569; line-height:1.8;">
+                    <li>MapInfo Pro</li>
+                    <li>Global Mapper</li>
+                    <li>AutoCAD Map 3D</li>
+                    <li>GE Smallworld</li>
+                    <li>GRASS GIS</li>
+                    <li>SAGA GIS</li>
+                </ul>
+            </div>
         </div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Web / Server GIS</div>
-        <div style="padding:15px;">
-            <p>Publishes maps and data online so others can view and use them.</p>
-            <p><strong>Examples:</strong></p>
-            <ul><li>GeoServer</li><li>ArcGIS Online</li></ul>
+
+    <!-- Web / Server GIS -->
+    <div style="border:1px solid #e2e8f0; border-radius:8px; overflow:hidden; background:#ffffff; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+        <div style="background:#198754; color:white; padding:15px; font-weight:bold; text-align:center; font-size:16px;">Web / Server GIS</div>
+        <div style="padding:20px;">
+            <p style="margin-top:0; color:#334155; line-height:1.5;">Publishes maps and data online so others can view and use them.</p>
+            <div style="background:#f8fafc; border-radius:6px; padding:15px; margin-top:20px; border-left:4px solid #198754;">
+                <p style="margin:0 0 10px 0; font-size:14px; font-weight:bold; color:#198754;">Examples:</p>
+                <ul style="margin:0; padding-left:20px; font-size:13px; color:#475569; line-height:1.8;">
+                    <li>GeoServer</li>
+                    <li>ArcGIS Online</li>
+                    <li>Mapbox</li>
+                    <li>Google Maps Platform</li>
+                </ul>
+            </div>
         </div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Mobile GIS</div>
-        <div style="padding:15px;">
-            <p>Collects data in the field with phones or tablets, often offline.</p>
-            <p><strong>Examples:</strong></p>
-            <ul><li>QField</li><li>Field Maps</li></ul>
+
+    <!-- Mobile GIS -->
+    <div style="border:1px solid #e2e8f0; border-radius:8px; overflow:hidden; background:#ffffff; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+        <div style="background:#b45309; color:white; padding:15px; font-weight:bold; text-align:center; font-size:16px;">Mobile GIS</div>
+        <div style="padding:20px;">
+            <p style="margin-top:0; color:#334155; line-height:1.5;">Collects data in the field with phones or tablets, often offline.</p>
+            <div style="background:#f8fafc; border-radius:6px; padding:15px; margin-top:20px; border-left:4px solid #b45309;">
+                <p style="margin:0 0 10px 0; font-size:14px; font-weight:bold; color:#b45309;">Examples:</p>
+                <ul style="margin:0; padding-left:20px; font-size:13px; color:#475569; line-height:1.8;">
+                    <li>QField</li>
+                    <li>Field Maps</li>
+                    <li>Locus GIS</li>
+                </ul>
+            </div>
         </div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#6d28d9; color:white; padding:12px; font-weight:bold; text-align:center;">GIS Libraries</div>
-        <div style="padding:15px;">
-            <p>Code-based tools for automation and batch processing.</p>
-            <p><strong>Examples:</strong></p>
-            <ul><li>GDAL</li><li>GeoPandas</li></ul>
+
+    <!-- GIS Libraries -->
+    <div style="border:1px solid #e2e8f0; border-radius:8px; overflow:hidden; background:#ffffff; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+        <div style="background:#6d28d9; color:white; padding:15px; font-weight:bold; text-align:center; font-size:16px;">GIS Libraries</div>
+        <div style="padding:20px;">
+            <p style="margin-top:0; color:#334155; line-height:1.5;">Code-based tools for automation and batch processing.</p>
+            <div style="background:#f8fafc; border-radius:6px; padding:15px; margin-top:20px; border-left:4px solid #6d28d9;">
+                <p style="margin:0 0 10px 0; font-size:14px; font-weight:bold; color:#6d28d9;">Examples:</p>
+                <ul style="margin:0; padding-left:20px; font-size:13px; color:#475569; line-height:1.8;">
+                    <li>Rasterio</li>
+                    <li>GDAL</li>
+                    <li>GeoPandas</li>
+                </ul>
+            </div>
         </div>
     </div>
 </div>

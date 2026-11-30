@@ -1,64 +1,38 @@
-{{-- resources/views/learning/lessons/5-24-gps.blade.php --}}
-{{-- CONTENT ONLY --}}
-
 <p>
-    GPS (GNSS) receivers calculate position from satellite signals. The data can be loaded into GIS as points and lines.
-    It is the most common way to capture field locations.
+    GPS data collection uses satellite constellations to record precise locations in the field. 
+    Modern smartphones and dedicated GPS devices allow you to collect spatial data (points, lines, and polygons) along with custom attributes while walking through a study area.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand how GPS works</li>
-    <li>Know the different levels of accuracy</li>
-    <li>Import GPS data into GIS</li>
+    <li>Understand GPS accuracy and the factors that degrade it</li>
+    <li>Collect points, lines (tracks), and polygons (areas)</li>
+    <li>Export GPS data for use in desktop GIS</li>
 </ul>
 
-<h2>Visual Guide: GPS Positioning and Accuracy</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 40%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Satellite signals</strong>
-        <div style="height: 80px; position: relative; margin-top: 8px; background: #f9f9f9;">
-            <div style="position: absolute; top: 5px; left: 10px; width: 20px; height: 10px; background: #2196F3; border-radius: 2px;"></div>
-            <div style="position: absolute; top: 5px; left: 50px; width: 20px; height: 10px; background: #2196F3; border-radius: 2px;"></div>
-            <div style="position: absolute; top: 5px; right: 10px; width: 20px; height: 10px; background: #2196F3; border-radius: 2px;"></div>
-            <div style="position: absolute; top: 20px; left: 20px; width: 1px; height: 50px; border-left: 1px dashed #999; transform: rotate(20deg);"></div>
-            <div style="position: absolute; top: 20px; left: 60px; width: 1px; height: 50px; border-left: 1px dashed #999;"></div>
-            <div style="position: absolute; top: 20px; right: 20px; width: 1px; height: 50px; border-left: 1px dashed #999; transform: rotate(-20deg);"></div>
-            <div style="position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); width: 20px; height: 30px; background: #282A35; border-radius: 4px;"></div>
-            <div style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 40px; border-top: 1px dashed #d9534f; border-radius: 50%; height: 10px;"></div>
-            <div style="position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); font-size: 9px; color: #d9534f; white-space: nowrap;">position &plusmn; error</div>
-        </div>
-        <div style="font-size: 10px; color: #666; margin-top: 15px;">needs 4+ satellites for a 3D fix</div>
+<h3>GPS data types</h3>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#282A35; color:white; padding:10px; font-weight:bold;">Waypoints</div>
+        <div style="padding:15px; font-size:14px;">Single points with a specific coordinate (e.g., a water sample site).</div>
     </div>
-    
-    <div style="width: 50%; display: flex; flex-direction: column; gap: 6px;">
-        <strong style="color: #282A35; font-size: 11px;">Typical accuracy</strong>
-        <div style="border-left: 6px solid #FF9800; background: #fff3cd; padding: 6px; border-radius: 4px; text-align: left; font-size: 11px;">
-            <strong>Phone GPS:</strong> about 3 &ndash; 10 m (open sky)
-        </div>
-        <div style="border-left: 6px solid #04AA6D; background: #e8f5e9; padding: 6px; border-radius: 4px; text-align: left; font-size: 11px;">
-            <strong>Handheld GNSS:</strong> about 1 &ndash; 3 m
-        </div>
-        <div style="border-left: 6px solid #2196F3; background: #e3f2fd; padding: 6px; border-radius: 4px; text-align: left; font-size: 11px;">
-            <strong>RTK / survey GNSS:</strong> centimetre level
-        </div>
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#04AA6D; color:white; padding:10px; font-weight:bold;">Tracks</div>
+        <div style="padding:15px; font-size:14px;">Continuous lines recorded as you move (e.g., a hiking trail or road).</div>
+    </div>
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#2196F3; color:white; padding:10px; font-weight:bold;">Areas</div>
+        <div style="padding:15px; font-size:14px;">Polygons recorded by walking the perimeter of a field or building.</div>
     </div>
 </div>
 
-<p>
-    The diagram shows how a GPS receiver calculates its position using signals from multiple satellites. The accuracy of the position depends on the type of receiver used, from standard phones to survey-grade RTK equipment.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Improving GPS accuracy</h3>
 <ul>
-    <li><strong>How does GPS (GNSS) work?</strong> A receiver calculates position from satellite signals; it needs 4 or more satellites for a 3D fix.</li>
-    <li><strong>Which data types exist?</strong> Waypoints (points), tracks (recorded path) and routes (planned path).</li>
-    <li><strong>What accuracy can I expect?</strong> Phone about 3&ndash;10 m, handheld 1&ndash;3 m, survey RTK centimetres.</li>
-    <li><strong>What reduces accuracy?</strong> Tree cover, tall buildings and few satellites.</li>
-    <li><strong>Which file format is used?</strong> GPX (WGS 84); open it with Layer &gt; Add Layer &gt; Add Vector Layer.</li>
-    <li><strong>What metadata should I record?</strong> Device, date, operator and accuracy.</li>
+    <li><strong>Clear sky view:</strong> Trees, buildings, and canyons block satellite signals, causing "drift".</li>
+    <li><strong>Wait time:</strong> Give the device 1-2 minutes to lock onto at least 4 satellites before saving a point.</li>
+    <li><strong>Accuracy threshold:</strong> Most apps show estimated accuracy (e.g., ±3m). Reject points with high error margins.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Wait for the fix to settle before recording and note the accuracy value shown.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Always carry a power bank. GPS antennas drain phone batteries very quickly in the field.</p>
 </div>

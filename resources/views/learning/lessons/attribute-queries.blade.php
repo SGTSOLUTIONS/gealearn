@@ -24,7 +24,7 @@
             <th style="padding:10px; text-align:left;">Purpose</th>
             <th style="padding:10px; text-align:left;">Operators</th>
         </tr>
-        <tr><td style="padding:10px;">Compare</td><td style="padding:10px;"><code>=, &lt;&gt;, &gt;, &lt;, &gt;=, &lt;=</code></td></tr>
+        <tr><td style="padding:10px;">Compare</td><td style="padding:10px;"><code>=</code>, <code>&lt;&gt;</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></td></tr>
         <tr><td style="padding:10px;">Logic</td><td style="padding:10px;">AND, OR, NOT</td></tr>
         <tr><td style="padding:10px;">Text</td><td style="padding:10px;"><code>LIKE 'Ward%'</code></td></tr>
         <tr><td style="padding:10px;">List</td><td style="padding:10px;"><code>IN ('A', 'B')</code></td></tr>
@@ -41,7 +41,5 @@
 </ul>
 
 <div class="tip">
-    <p style="margin:0">
-        <strong>Practical tip:</strong> Field names go in "double" quotes, text values in 'single' quotes – mixing them up is the most common error.
-    </p>
+    <p style="margin:0"><strong>Practical tip:</strong> Field names go in "double" quotes, text values in 'single' quotes – mixing them up is the most common error.</p>
 </div>

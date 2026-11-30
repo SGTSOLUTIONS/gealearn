@@ -1,53 +1,57 @@
-{{-- resources/views/learning/lessons/5-7-union.blade.php --}}
-{{-- CONTENT ONLY --}}
-
 <p>
     Union combines two layers into one, keeping all areas and splitting features where they overlap.
-    It is the opposite of Intersection: nothing is discarded.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand what Union keeps</li>
-    <li>Identify the three types of output features</li>
-    <li>Compare Union with Merge and Dissolve</li>
+    <li>Describe the three kinds of output piece</li>
+    <li>Handle NULL attributes</li>
+    <li>Find overlaps inside one layer</li>
+    <li>Tell Union from Merge and Dissolve</li>
 </ul>
 
-<h2>Visual Guide: Union Operation</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 40%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Layer A + Layer B</strong>
-        <div style="height: 100px; position: relative; background: #f9f9f9; margin-top: 8px; border-radius: 4px;">
-            <div style="position: absolute; top: 10px; left: 10px; width: 60px; height: 60px; background: #c8e6c9; border: 1px solid #04AA6D;"></div>
-            <div style="position: absolute; top: 30px; left: 50px; width: 60px; height: 60px; background: #ffe0b2; border: 1px solid #FF9800;"></div>
-        </div>
+<h3>Pieces in the output</h3>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#282A35; color:white; padding:10px; font-weight:bold;">A only</div>
+        <div style="padding:15px; font-size:14px;">Attributes of layer A; layer B is NULL.</div>
     </div>
-    <div style="width: 15%; text-align: center; font-size: 14px; color: #FF9800; font-weight: bold;">Union<br><span style="font-size: 20px;">&rarr;</span></div>
-    <div style="width: 40%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Output: every area, split at the overlap</strong>
-        <div style="height: 100px; position: relative; background: #f9f9f9; margin-top: 8px; border-radius: 4px;">
-            <div style="position: absolute; top: 10px; left: 10px; width: 40px; height: 40px; background: #c8e6c9; border: 1px solid #04AA6D; display: flex; align-items: center; justify-content: center; font-size: 10px;">A only</div>
-            <div style="position: absolute; top: 30px; left: 50px; width: 40px; height: 40px; background: #ffe0b2; border: 1px solid #FF9800; display: flex; align-items: center; justify-content: center; font-size: 10px;">B only</div>
-            <div style="position: absolute; top: 30px; left: 30px; width: 40px; height: 40px; background: #dcedc8; border: 1px solid #4caf50; display: flex; align-items: center; justify-content: center; font-size: 10px;">A + B</div>
-        </div>
-        <div style="font-size: 11px; color: #d9534f; margin-top: 5px;">3 kinds of piece, attributes from both layers</div>
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#04AA6D; color:white; padding:10px; font-weight:bold;">A + B</div>
+        <div style="padding:15px; font-size:14px;">The overlap, with both sets of attributes.</div>
+    </div>
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#2196F3; color:white; padding:10px; font-weight:bold;">B only</div>
+        <div style="padding:15px; font-size:14px;">Attributes of layer B; layer A is NULL.</div>
     </div>
 </div>
 
-<p>
-    The diagram shows that Union keeps everything: areas that belong only to A, areas that belong only to B, and the overlapping area (A + B). The output contains all three types of pieces with attributes from both layers.
-</p>
+<h3>Union rules</h3>
+<div style="border-radius:8px; overflow:hidden; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Question</th>
+            <th style="padding:10px; text-align:left;">Answer</th>
+        </tr>
+        <tr><td style="padding:10px;">Which inputs are allowed?</td><td style="padding:10px;">Both must have the same geometry type (polygon with polygon)</td></tr>
+        <tr><td style="padding:10px;">NULL values?</td><td style="padding:10px;">A-only pieces have NULL for layer B because it has nothing there</td></tr>
+        <tr><td style="padding:10px;">Overlaps inside one layer?</td><td style="padding:10px;">Leave the overlay layer empty</td></tr>
+    </table>
+</div>
 
-<h2>Key Points (Q&A)</h2>
-<ul>
-    <li><strong>What does Union do?</strong> It combines two layers into one, keeping all areas and splitting features where they overlap.</li>
-    <li><strong>What pieces does the output contain?</strong> A only, B only and A + B.</li>
-    <li><strong>What attributes do A-only pieces have for layer B?</strong> NULL, because layer B has nothing there.</li>
-    <li><strong>Which inputs are allowed?</strong> Both must have the same geometry type (polygon with polygon).</li>
-    <li><strong>How do I find overlaps inside one layer?</strong> Leave the overlay layer empty.</li>
-    <li><strong>Union, Merge or Dissolve?</strong> Merge stacks layers, Dissolve joins by attribute value, Union splits at overlaps.</li>
-</ul>
+<h3>Union, Merge or Dissolve?</h3>
+<div style="border-radius:8px; overflow:hidden; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Tool</th>
+            <th style="padding:10px; text-align:left;">What it does</th>
+        </tr>
+        <tr><td style="padding:10px;">Union</td><td style="padding:10px;">Splits features at overlaps</td></tr>
+        <tr><td style="padding:10px;">Merge</td><td style="padding:10px;">Stacks layers</td></tr>
+        <tr><td style="padding:10px;">Dissolve</td><td style="padding:10px;">Joins features by attribute value</td></tr>
+    </table>
+</div>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Union is not Merge (stacks layers) and not Dissolve (joins by attribute value).</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Union is not Merge (stacks layers) and not Dissolve (joins by attribute value).</p>
 </div>

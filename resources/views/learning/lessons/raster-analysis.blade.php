@@ -1,100 +1,55 @@
-{{-- resources/views/learning/lessons/5-15-raster-analysis.blade.php --}}
-{{-- CONTENT ONLY --}}
-
 <p>
     Raster analysis works on grids of cells. Tools differ in how many cells they use for each result cell.
-    Understanding this difference is key to choosing the right tool.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand local, focal, zonal, and global operations</li>
-    <li>Choose the right resampling method</li>
-    <li>Ensure rasters align correctly</li>
+    <li>Tell local, focal, zonal and global operations apart</li>
+    <li>Name the main raster tools</li>
+    <li>Prepare input rasters</li>
+    <li>Choose a resampling method</li>
 </ul>
 
-<h2>Visual Guide: Raster Analysis Operations</h2>
-<div style="display: flex; justify-content: space-between; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 23%; border: 1px solid #ccc; border-radius: 6px; padding: 8px; background: #fff;">
-        <strong style="color: #282A35;">Local</strong>
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 8px;">
-            <div style="background: #e0e0e0; height: 20px;"></div>
-            <div style="background: #e0e0e0; height: 20px;"></div>
-            <div style="background: #e0e0e0; height: 20px;"></div>
-            <div style="background: #e0e0e0; height: 20px;"></div>
-            <div style="background: #ffeb3b; height: 20px;"></div>
-            <div style="background: #e0e0e0; height: 20px;"></div>
-            <div style="background: #e0e0e0; height: 20px;"></div>
-            <div style="background: #e0e0e0; height: 20px;"></div>
-            <div style="background: #e0e0e0; height: 20px;"></div>
-        </div>
-        <div style="margin-top: 5px; color: #282A35; font-weight: bold;">each cell alone</div>
-        <div style="color: #666; font-size: 10px;">reclassify, calculator</div>
+<h3>Four kinds of operation</h3>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#282A35; color:white; padding:10px; font-weight:bold;">Local</div>
+        <div style="padding:15px; font-size:14px;">Each cell alone: reclassify, calculator.</div>
     </div>
-    <div style="width: 23%; border: 1px solid #ccc; border-radius: 6px; padding: 8px; background: #fff;">
-        <strong style="color: #282A35;">Focal</strong>
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 8px; border: 2px solid #FF9800;">
-            <div style="background: #ffe0b2; height: 20px;"></div>
-            <div style="background: #ffe0b2; height: 20px;"></div>
-            <div style="background: #ffe0b2; height: 20px;"></div>
-            <div style="background: #ffe0b2; height: 20px;"></div>
-            <div style="background: #ffeb3b; height: 20px;"></div>
-            <div style="background: #ffe0b2; height: 20px;"></div>
-            <div style="background: #e0e0e0; height: 20px;"></div>
-            <div style="background: #e0e0e0; height: 20px;"></div>
-            <div style="background: #e0e0e0; height: 20px;"></div>
-        </div>
-        <div style="margin-top: 5px; color: #282A35; font-weight: bold;">cell + neighbours</div>
-        <div style="color: #666; font-size: 10px;">smoothing, slope</div>
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#04AA6D; color:white; padding:10px; font-weight:bold;">Focal</div>
+        <div style="padding:15px; font-size:14px;">A cell and its neighbours: smoothing, slope.</div>
     </div>
-    <div style="width: 23%; border: 1px solid #ccc; border-radius: 6px; padding: 8px; background: #fff;">
-        <strong style="color: #282A35;">Zonal</strong>
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 8px;">
-            <div style="background: #bbdefb; height: 20px;"></div>
-            <div style="background: #bbdefb; height: 20px;"></div>
-            <div style="background: #ffe0b2; height: 20px;"></div>
-            <div style="background: #bbdefb; height: 20px;"></div>
-            <div style="background: #bbdefb; height: 20px;"></div>
-            <div style="background: #ffe0b2; height: 20px;"></div>
-            <div style="background: #bbdefb; height: 20px;"></div>
-            <div style="background: #bbdefb; height: 20px;"></div>
-            <div style="background: #ffe0b2; height: 20px;"></div>
-        </div>
-        <div style="margin-top: 5px; color: #282A35; font-weight: bold;">cells inside a zone</div>
-        <div style="color: #666; font-size: 10px;">mean per ward</div>
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#2196F3; color:white; padding:10px; font-weight:bold;">Zonal</div>
+        <div style="padding:15px; font-size:14px;">Cells inside a zone: mean elevation per ward.</div>
     </div>
-    <div style="width: 23%; border: 1px solid #ccc; border-radius: 6px; padding: 8px; background: #fff;">
-        <strong style="color: #282A35;">Global</strong>
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 8px;">
-            <div style="background: #0d47a1; height: 20px;"></div>
-            <div style="background: #1976d2; height: 20px;"></div>
-            <div style="background: #42a5f5; height: 20px;"></div>
-            <div style="background: #1976d2; height: 20px;"></div>
-            <div style="background: #42a5f5; height: 20px;"></div>
-            <div style="background: #90caf9; height: 20px;"></div>
-            <div style="background: #42a5f5; height: 20px;"></div>
-            <div style="background: #90caf9; height: 20px;"></div>
-            <div style="background: #bbdefb; height: 20px;"></div>
-        </div>
-        <div style="margin-top: 5px; color: #282A35; font-weight: bold;">whole raster</div>
-        <div style="color: #666; font-size: 10px;">distance surfaces</div>
+    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
+        <div style="background:#FF9800; color:white; padding:10px; font-weight:bold;">Global</div>
+        <div style="padding:15px; font-size:14px;">The whole raster: distance surfaces.</div>
     </div>
 </div>
 
-<p>
-    The diagram shows the four types of raster operations. Local operations work on one cell at a time. Focal operations use a neighbourhood of cells. Zonal operations summarize cells within defined zones. Global operations use the entire raster.
-</p>
+<h3>Main tools</h3>
+<div style="border-radius:8px; overflow:hidden; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Tool</th>
+            <th style="padding:10px; text-align:left;">Use</th>
+        </tr>
+        <tr><td style="padding:10px;">Raster Calculator</td><td style="padding:10px;">Maths and logic on cells</td></tr>
+        <tr><td style="padding:10px;">Reclassify by table</td><td style="padding:10px;">Group values into classes</td></tr>
+        <tr><td style="padding:10px;">Zonal statistics</td><td style="padding:10px;">Summarise cells per polygon</td></tr>
+        <tr><td style="padding:10px;">Raster proximity</td><td style="padding:10px;">Distance surfaces</td></tr>
+    </table>
+</div>
 
-<h2>Key Points (Q&A)</h2>
+<h3>Preparing rasters</h3>
 <ul>
-    <li><strong>What is a local operation?</strong> Each cell on its own (reclassify, calculator).</li>
-    <li><strong>What is a focal operation?</strong> A cell and its neighbours (smoothing, slope).</li>
-    <li><strong>What is a zonal operation?</strong> Cells inside a zone summarised, e.g. mean elevation per ward.</li>
-    <li><strong>What is a global operation?</strong> The whole raster at once, e.g. distance surfaces.</li>
-    <li><strong>What should input rasters share?</strong> The same CRS, extent and cell size.</li>
-    <li><strong>Which resampling method?</strong> Nearest neighbour for categories, bilinear for continuous values.</li>
+    <li>Input rasters should share the same CRS, extent and cell size.</li>
+    <li>Resampling: nearest neighbour for categories, bilinear for continuous values.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Resampling: nearest neighbour for categories, bilinear for continuous values.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Resampling: nearest neighbour for categories, bilinear for continuous values.</p>
 </div>
