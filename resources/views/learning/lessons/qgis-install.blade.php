@@ -46,7 +46,7 @@
     </table>
 </div>
 
-<h3>Before you install</h3>
+<h3>Before installation</h3>
 <ul>
     <li>Use a supported 64-bit operating system with enough free disk space.</li>
     <li>On Windows you may need administrator rights to complete the install.</li>

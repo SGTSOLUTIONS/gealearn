@@ -39,6 +39,7 @@
             <li>Rainfall distribution maps</li>
             <li>Temperature maps</li>
             <li>Vegetation index maps</li>
+            <li>Drone orthomosaic</li>
         </ul>
 
         <h2>2. How Raster Data Works</h2>
@@ -48,7 +49,22 @@
         <h2>3. Raster Resolution</h2>
         <p>Raster resolution refers to the ground area represented by each pixel or cell. Smaller cells generally provide more spatial detail, while larger cells provide less detail.</p>
         <p>For example, a raster with <strong>10-metre cells</strong> represents the ground in smaller units than a raster with <strong>100-metre cells</strong>. However, the actual level of detail also depends on the quality of the source data and how it was collected.</p>
-
+<h3>Common GIS Raster formats</h3>
+<div style="border-radius:8px; overflow:hidden; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Format</th>
+            <th style="padding:10px; text-align:left;">Extension</th>
+            <th style="padding:10px; text-align:left;">Description</th>
+        </tr>
+        <tr><td style="padding:10px;"><code>GeoTIFF</code></td><td style="padding:10px;">.tif, .tiff</td><td style="padding:10px;">Satellite and drone imagery</td></tr>
+        <tr><td style="padding:10px;"><code>JPEG</code></td><td style="padding:10px;">.jpg, .jpeg</td><td style="padding:10px;">Georeferenced imagery when accompanied by spatial metadata</td></tr>
+        <tr><td style="padding:10px;"><code>PNG</code></td><td style="padding:10px;">.png</td><td style="padding:10px;">Map images and visual layers</td></tr>
+        <tr><td style="padding:10px;"><code>IMG</code></td><td style="padding:10px;">.img</td><td style="padding:10px;">Raster and remote sensing data</td></tr>
+        <tr><td style="padding:10px;"><code>NetCDF</code></td><td style="padding:10px;">.nc</td><td style="padding:10px;">Climate, rainfall and environmental data</td></tr>
+        <tr><td style="padding:10px;"><code>HDF</code></td><td style="padding:10px;">.hdf, .h5</td><td style="padding:10px;">Scientific and satellite datasets</td></tr>
+    </table>
+</div>
         <h2>Uses of Raster Data</h2>
         <p>Raster data supports several important applications, including:</p>
         <ul>

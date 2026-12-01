@@ -18,10 +18,11 @@
         </p>
 
         <h2>Learning goals</h2>
+        <p>Represents geographical features using coordinates.</p>
         <ul>
-            <li>Understand the three basic geometry types: Point, Line, and Polygon</li>
-            <li>Identify real-world examples and practical applications for each type</li>
-            <li>Recognise the overall importance of vector data in GIS</li>
+            <li>Point – Well, borewell, school, building location</li>
+            <li>Line – Roads, rivers, pipelines</li>
+            <li>Polygon – Land parcels, wards, lakes, administrative boundaries</li>
         </ul>
 
         <div class="note">
@@ -51,6 +52,24 @@
             <li><strong>Examples:</strong> Lakes and ponds, Forest areas, Land parcels, District and state boundaries, Agricultural fields, Buildings and property boundaries, Protected wildlife areas.</li>
             <li><strong>Practical application:</strong> Polygons can be used to calculate the area of agricultural fields, map forest coverage, identify land ownership boundaries, and determine the areas covered by lakes or administrative districts.</li>
         </ul>
+
+        <h3>Common GIS vector formats</h3>
+<div style="border-radius:8px; overflow:hidden; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Format</th>
+            <th style="padding:10px; text-align:left;">Extension</th>
+            <th style="padding:10px; text-align:left;">Description</th>
+        </tr>
+        <tr><td style="padding:10px;"><code>Shapefile</code></td><td style="padding:10px;">.shp</td><td style="padding:10px;">Common GIS vector format</td></tr>
+        <tr><td style="padding:10px;"><code>GeoJSON</code></td><td style="padding:10px;">.geojson, .json</td><td style="padding:10px;">JSON-based geographic data format</td></tr>
+        <tr><td style="padding:10px;"><code>KML</code></td><td style="padding:10px;">.kml</td><td style="padding:10px;">Geographic data for Google Earth</td></tr>
+        <tr><td style="padding:10px;"><code>GeoPackage</code></td><td style="padding:10px;">.gpkg</td><td style="padding:10px;">SQLite-based spatial database file</td></tr>
+        <tr><td style="padding:10px;"><code>GeoDatabase</code></td><td style="padding:10px;">.gdb</td><td style="padding:10px;">Esri geodatabase format</td></tr>
+        <tr><td style="padding:10px;"><code>CSV with coordinates</code></td><td style="padding:10px;">.csv</td><td style="padding:10px;">Tabular data containing latitude and longitude</td></tr>
+        <tr><td style="padding:10px;"><code>GeoParquet</code></td><td style="padding:10px;">.parquet</td><td style="padding:10px;">Columnar format for large-scale spatial data</td></tr>
+    </table>
+</div>
 
         <h2>Importance of Vector Data</h2>
         <p>Vector data is widely used in GIS because it represents geographic features with clearly defined locations, paths, and boundaries. It supports several important applications, including:</p>

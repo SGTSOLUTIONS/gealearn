@@ -23,6 +23,8 @@
         <tr><td style="padding:10px;"><code>.dbf</code></td><td style="padding:10px;">Attribute table</td><td style="padding:10px;">Required</td></tr>
         <tr><td style="padding:10px;"><code>.prj</code></td><td style="padding:10px;">CRS definition</td><td style="padding:10px;">Optional, recommended</td></tr>
         <tr><td style="padding:10px;"><code>.cpg</code></td><td style="padding:10px;">Text encoding</td><td style="padding:10px;">Optional, recommended</td></tr>
+        <tr><td style="padding:10px;"><code>.sbn</code></td><td style="padding:10px;">Spatial index of the features</td><td style="padding:10px;">Optional</td></tr>
+        <tr><td style="padding:10px;"><code>.sbx</code></td><td style="padding:10px;">Spatial index of the features</td><td style="padding:10px;">Optional</td></tr>
     </table>
 </div>
 

@@ -1,5 +1,5 @@
 <p>
-    A data format is the file type used to store spatial data. It decides what can be stored and which software can open it.
+    GIS (Geographic Information System) data formats are file formats used to store, manage, analyse and visualize geographical information. They contain spatial information such as locations, boundaries, roads, buildings, rivers and other geographic features.
 </p>
 
 <h3>Learning goals</h3>
@@ -11,7 +11,7 @@
 </ul>
 
 <h3>Spatial data families</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0; font-size: 13px">
     <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
         <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Vector</div>
         <div style="padding:15px; text-align:center;">
@@ -38,22 +38,31 @@
     </div>
 </div>
 
-<h3>Choosing a format</h3>
+
+<h3>GIS Data Formats & Applications</h3>
 <div style="border-radius:8px; overflow:hidden; margin:15px 0;">
     <table style="width:100%; border-collapse:collapse; font-size:14px;">
         <tr style="background:#eef3f8;">
-            <th style="padding:10px; text-align:left;">Format</th>
+            <th style="padding:10px; text-align:left;">Recommended Applications</th>
             <th style="padding:10px; text-align:left;">Type</th>
-            <th style="padding:10px; text-align:left;">Best for</th>
+            <th style="padding:10px; text-align:left;">Format</th>
+            <th style="padding:10px; text-align:left;">Use Case</th>
         </tr>
-        <tr><td style="padding:10px;">Shapefile</td><td style="padding:10px;">Vector</td><td style="padding:10px;">Exchange with older software</td></tr>
-        <tr><td style="padding:10px;">GeoJSON</td><td style="padding:10px;">Vector</td><td style="padding:10px;">Web maps</td></tr>
-        <tr><td style="padding:10px;">KML / KMZ</td><td style="padding:10px;">Vector</td><td style="padding:10px;">Viewing in Google Earth</td></tr>
-        <tr><td style="padding:10px;">GeoPackage</td><td style="padding:10px;">Vector + raster</td><td style="padding:10px;">Everyday storage and analysis</td></tr>
-        <tr><td style="padding:10px;">GeoTIFF</td><td style="padding:10px;">Raster</td><td style="padding:10px;">Imagery and elevation</td></tr>
+        <tr><td style="padding:10px;">QGIS, ArcGIS</td><td style="padding:10px;">Vector</td><td style="padding:10px;"><code>Shapefile (SHP)</code></td><td style="padding:10px;">Exchange with older software</td></tr>
+        <tr><td style="padding:10px;">QGIS, ArcGIS, Leaflet, OpenLayers, Laravel GIS</td><td style="padding:10px;">Vector</td><td style="padding:10px;"><code>GeoJSON</code></td><td style="padding:10px;">Suitable for Leaflet, OpenLayers and web-based mapping</td></tr>
+        <tr><td style="padding:10px;">Google Earth</td><td style="padding:10px;">Vector</td><td style="padding:10px;"><code>KML / KMZ</code></td><td style="padding:10px;">Viewing in Google Earth</td></tr>
+        <tr><td style="padding:10px;">QGIS, OpenLayers (via server)</td><td style="padding:10px;">Vector + Raster</td><td style="padding:10px;"><code>GeoPackage (GPKG)</code></td><td style="padding:10px;">Everyday storage and analysis</td></tr>
+        <tr><td style="padding:10px;">QGIS, ArcGIS, OpenLayers (via suitable services), Drone mapping</td><td style="padding:10px;">Raster</td><td style="padding:10px;"><code>GeoTIFF</code></td><td style="padding:10px;">Imagery and elevation</td></tr>
+        <tr><td style="padding:10px;">ArcGIS</td><td style="padding:10px;">Vector + Raster</td><td style="padding:10px;"><code>File Geodatabase (GDB)</code></td><td style="padding:10px;">Native ArcGIS storage</td></tr>
+        <tr><td style="padding:10px;">Leaflet</td><td style="padding:10px;">Raster</td><td style="padding:10px;"><code>Raster tiles</code></td><td style="padding:10px;">Fast web base maps</td></tr>
+        <tr><td style="padding:10px;">PostgreSQL/PostGIS, Laravel GIS (MySQL spatial data)</td><td style="padding:10px;">Database</td><td style="padding:10px;"><code>Spatial Tables</code></td><td style="padding:10px;">Large datasets & multi-user access</td></tr>
+        <tr><td style="padding:10px;">Drone mapping</td><td style="padding:10px;">Raster / Point Cloud</td><td style="padding:10px;"><code>DSM / DEM / LAS / LAZ</code></td><td style="padding:10px;">3D surface modeling and elevation</td></tr>
+                <tr><td style="padding:10px;">QGIS, ArcGIS</td><td style="padding:10px;">Vector + Raster / Vector</td><td style="padding:10px;"><code>GeoPackage (GPKG)</code> and <code>Shapefile (SHP)</code></td><td style="padding:10px;">Everyday storage, analysis, and exchanging with older software</td></tr>
+        <tr><td style="padding:10px;">QGIS, ArcGIS, Drone mapping</td><td style="padding:10px;">Raster</td><td style="padding:10px;"><code>GeoTIFF</code></td><td style="padding:10px;">Georeferenced raster data (imagery and elevation)</td></tr>
+        <tr><td style="padding:10px;">Enterprise GIS applications</td><td style="padding:10px;">Database</td><td style="padding:10px;"><code>PostgreSQL + PostGIS</code></td><td style="padding:10px;">Managing large spatial datasets and multi-user access</td></tr>
+                <tr><td style="padding:10px;">Leaflet, OpenLayers, Laravel GIS</td><td style="padding:10px;">Vector / Raster</td><td style="padding:10px;"><code>GeoJSON</code>, <code>Raster tiles</code>, <code>KML/KMZ</code>, <code>GPKG</code> (via server)</td><td style="padding:10px;">Interactive web maps, fast base maps, and online data sharing</td></tr>
     </table>
 </div>
-
 <h3>Open and vendor-controlled formats</h3>
 <ul>
     <li><strong>Open</strong> – GeoPackage, GeoJSON and GeoTIFF are documented standards that any software can read.</li>
