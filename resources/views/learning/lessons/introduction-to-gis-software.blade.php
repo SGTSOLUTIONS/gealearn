@@ -16,7 +16,7 @@
 
 <h3>Types of GIS software</h3>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; margin:25px 0;">
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(28px,1fr)); gap:20px; margin:25px 0;">
     <!-- Desktop GIS -->
     <div style="border:1px solid #e2e8f0; border-radius:8px; overflow:hidden; background:#ffffff; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
         <div style="background:#245b83; color:white; padding:15px; font-weight:bold; text-align:center; font-size:16px;">Desktop GIS software</div>
