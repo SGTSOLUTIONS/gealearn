@@ -115,15 +115,6 @@
     <p style="margin:0"><strong>Golden Rule:</strong> "Work on a copy." Never run geoprocessing tools directly on your raw, original data. Always make a duplicate or backup first, as these tools permanently alter the geometry.</p>
 </div>
 
-<h2>Distance and Network Analysis</h2>
-<p>
-    When you ask "How far is it?", you must choose the right method:
-</p>
-<ul>
-    <li><strong>Straight-line distance (Euclidean):</strong> Measures distance "as the crow flies." It is quick but often incorrect for travel because it ignores roads, rivers, and buildings.</li>
-    <li><strong>Network Analysis:</strong> Finds the shortest path or service area along actual connected lines (like a road network). It calculates the real travel distance or time based on the cost of the network.</li>
-</ul>
-<p><strong>Note:</strong> Network analysis is the only correct way to find a true travel distance.</p>
 
 <h2>Locating Data (Geocoding)</h2>
 <p>

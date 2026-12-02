@@ -46,6 +46,7 @@
 
     <!-- Page-specific JavaScript -->
     @stack('scripts')
+<script src="{{ asset('js/w3learn-sidebar.js') }}"></script>
 
 </body>
 </html>
