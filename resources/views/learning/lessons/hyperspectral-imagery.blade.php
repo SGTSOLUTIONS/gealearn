@@ -72,4 +72,5 @@ $topic_6_8 = <<<'HTML'
 HTML;
 
 echo $topic_6_8;
+    
 ?>

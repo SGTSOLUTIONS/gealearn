@@ -1,85 +1,81 @@
-{{-- resources/views/learning/lessons/7-2-spatial-statistics.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 7.2: Spatial Statistics
+$topic_7_2 = <<<'HTML'
 <p>
     Spatial statistics test whether a pattern in your data is real or could have happened by chance.
-    They take location into account to see if clustering, dispersion, or randomness is statistically significant.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Identify clustered, random, and dispersed patterns</li>
-    <li>Understand the nearest neighbour ratio</li>
-    <li>Use Moran's I and hot spot analysis</li>
+    <li>Read the nearest neighbour ratio</li>
+    <li>Explain spatial autocorrelation and Moran's I</li>
+    <li>Tell hot spot analysis from a heat map</li>
+    <li>Name tools for spatial statistics</li>
 </ul>
 
-<h2>Visual Guide: Spatial Patterns</h2>
-<div style="display: flex; justify-content: space-between; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 32%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #d9534f;">Clustered</strong>
-        <div style="height: 60px; position: relative; background: #f9f9f9; margin-top: 8px; border-radius: 4px;">
-            <div style="position: absolute; top: 20px; left: 20px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 25px; left: 30px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 15px; left: 35px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 40px; left: 60px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 45px; left: 70px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-        </div>
-        <div style="color: #d9534f; font-weight: bold; margin-top: 5px;">NN ratio below 1</div>
-        <div style="color: #666; font-size: 10px;">points group together</div>
+<h3>Visual Guide: Point Patterns &amp; Cluster Tests</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Clustered</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">NN ratio below 1: points group together</div>
     </div>
-    <div style="width: 32%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #FF9800;">Random</strong>
-        <div style="height: 60px; position: relative; background: #f9f9f9; margin-top: 8px; border-radius: 4px;">
-            <div style="position: absolute; top: 10px; left: 15px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 40px; left: 40px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 20px; left: 65px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 50px; left: 20px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 30px; left: 50px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-        </div>
-        <div style="color: #FF9800; font-weight: bold; margin-top: 5px;">NN ratio about 1</div>
-        <div style="color: #666; font-size: 10px;">no pattern</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&harr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Random</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">NN ratio about 1: no spatial pattern</div>
     </div>
-    <div style="width: 32%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #04AA6D;">Dispersed</strong>
-        <div style="height: 60px; position: relative; background: #f9f9f9; margin-top: 8px; border-radius: 4px;">
-            <div style="position: absolute; top: 15px; left: 10px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 15px; left: 40px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 15px; left: 70px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 45px; left: 10px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 45px; left: 40px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 45px; left: 70px; width: 8px; height: 8px; background: #2196F3; border-radius: 50%;"></div>
-        </div>
-        <div style="color: #04AA6D; font-weight: bold; margin-top: 5px;">NN ratio above 1</div>
-        <div style="color: #666; font-size: 10px;">evenly spaced</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&harr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Dispersed</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">NN ratio above 1: evenly spaced</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Moran's I</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Similar values cluster (+), 0 random, (&minus;) dispersed</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Hot Spot Gi*</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Significant high/low value clusters</div>
     </div>
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9; width: 30%;">
-        <strong>Nearest neighbour</strong><br>pattern of points
-    </div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9; width: 30%;">
-        <strong>Moran's I</strong><br>do similar values cluster?
-    </div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9; width: 30%;">
-        <strong>Hot spot (Gi*)</strong><br>where are significant clusters?
-    </div>
+<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+    &larr; Observed / expected distance &rarr; Spatial autocorrelation &rarr; Statistical significance &rarr;
 </div>
 
-<p>
-    The diagram shows the three patterns of spatial distribution: clustered (NN ratio below 1), random (NN ratio about 1), and dispersed (NN ratio above 1).
-</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px; margin-bottom: 20px; font-size: 11px; text-align: center;">
+    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Heat Map = Concentration Only</div>
+    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">QGIS: Nearest Neighbour &amp; Heatmap</div>
+    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Plugins / Python (PySAL) / ArcGIS Pro</div>
+</div>
 
-<h2>Key Points (Q&A)</h2>
+<h3>Three common tests</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Test</th>
+            <th style="padding:10px; text-align:left;">Question it answers</th>
+        </tr>
+        <tr><td style="padding:10px;">Nearest neighbour</td><td style="padding:10px;">What is the pattern of the points?</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">Moran's I</td><td style="padding:10px;">Do similar values cluster? Positive = cluster, near 0 = random, negative = dispersed</td></tr>
+        <tr><td style="padding:10px;">Hot spot (Gi*)</td><td style="padding:10px;">Where are significant clusters of high (hot) or low (cold) values?</td></tr>
+    </table>
+</div>
+
+<h3>Ratios, heat maps and tools</h3>
 <ul>
-    <li><strong>What is spatial statistics?</strong> Statistics that take location into account to test whether a pattern is real or just random.</li>
-    <li><strong>What is spatial autocorrelation?</strong> Nearby features tend to have similar values. Moran's I measures it: positive = similar values cluster, near 0 = random, negative = dispersed.</li>
-    <li><strong>What is the nearest neighbour ratio?</strong> Observed mean distance divided by expected distance: below 1 clustered, about 1 random, above 1 dispersed.</li>
-    <li><strong>What is hot spot analysis?</strong> It finds statistically significant clusters of high (hot) or low (cold) values, e.g. Getis-Ord Gi*.</li>
-    <li><strong>Heat map or hot spot analysis?</strong> A heat map only shows concentration; hot spot analysis also tests significance.</li>
-    <li><strong>Which tools can I use?</strong> QGIS: Nearest Neighbour Analysis and Heatmap. Moran's I and Gi* via plugins or Python (PySAL). ArcGIS Pro has a Spatial Statistics toolbox.</li>
+    <li>The NN ratio is the observed mean distance divided by the expected distance.</li>
+    <li>A heat map only shows concentration; hot spot analysis also tests significance.</li>
+    <li>QGIS: Nearest Neighbour Analysis and Heatmap; Moran's I and Gi* through plugins or Python (PySAL).</li>
+    <li>ArcGIS Pro has a Spatial Statistics toolbox.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> A pretty cluster on a map is not proof — test it with a statistic.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> A pretty cluster on a map is not proof &mdash; test it with a statistic.</p>
 </div>
+HTML;
+
+echo $topic_7_2;
+?>

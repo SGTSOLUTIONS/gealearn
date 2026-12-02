@@ -1,74 +1,80 @@
-{{-- resources/views/learning/lessons/7-9-flood-risk.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 7.9: Flood Risk Mapping
+$topic_7_9 = <<<'HTML'
 <p>
     Flood risk maps combine how likely a flood is with what it would affect and how badly.
-    Risk is a function of hazard, exposure, and vulnerability.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand the flood risk equation</li>
-    <li>Identify hazard, exposure, and vulnerability layers</li>
-    <li>Combine factors into a risk map</li>
+    <li>Define hazard, exposure and vulnerability</li>
+    <li>Score and combine the factors</li>
+    <li>Classify risk into low, medium and high</li>
+    <li>Know the limits of a simple DEM method</li>
 </ul>
 
-<h2>Visual Guide: Flood Risk Components</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 20%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Hazard</strong>
-        <div style="height: 60px; margin-top: 8px; background: #bbdefb; border-radius: 4px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1px;">
-            <div style="background: #2196f3;"></div><div style="background: #bbdefb;"></div>
-            <div style="background: #bbdefb;"></div><div style="background: #2196f3;"></div>
-        </div>
-        <div style="font-size: 10px; color: #666; margin-top: 5px;">score 1 (low) to 3 (high)</div>
+<h3>Visual Guide: Hazard &times; Exposure &times; Vulnerability</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Hazard (1&ndash;3)</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Flood extent/depth from river, rain or DEM</div>
     </div>
-    <div style="width: 5%; font-size: 16px; color: #d9534f; font-weight: bold;">&times;</div>
-    <div style="width: 20%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Exposure</strong>
-        <div style="height: 60px; margin-top: 8px; background: #ffe0b2; border-radius: 4px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1px;">
-            <div style="background: #ff9800;"></div><div style="background: #ffe0b2;"></div>
-            <div style="background: #ffe0b2;"></div><div style="background: #ff9800;"></div>
-        </div>
-        <div style="font-size: 10px; color: #666; margin-top: 5px;">score 1 (low) to 3 (high)</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&times;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Exposure (1&ndash;3)</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Buildings, roads, people &amp; land in zone</div>
     </div>
-    <div style="width: 5%; font-size: 16px; color: #d9534f; font-weight: bold;">&times;</div>
-    <div style="width: 20%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Vulnerability</strong>
-        <div style="height: 60px; margin-top: 8px; background: #e1bee7; border-radius: 4px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1px;">
-            <div style="background: #9c27b0;"></div><div style="background: #e1bee7;"></div>
-            <div style="background: #e1bee7;"></div><div style="background: #9c27b0;"></div>
-        </div>
-        <div style="font-size: 10px; color: #666; margin-top: 5px;">score 1 (low) to 3 (high)</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&times;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Vulnerability (1&ndash;3)</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Susceptibility to harm (building, age, income)</div>
     </div>
-    <div style="width: 5%; font-size: 20px; color: #FF9800; font-weight: bold;">=</div>
-    <div style="width: 20%; border: 2px solid #04AA6D; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Risk</strong>
-        <div style="height: 60px; margin-top: 8px; border-radius: 4px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1px;">
-            <div style="background: #d9534f;"></div><div style="background: #ffeb3b;"></div>
-            <div style="background: #c8e6c9;"></div><div style="background: #d9534f;"></div>
-        </div>
-        <div style="font-size: 10px; color: #666; margin-top: 5px;">Low, medium, high</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Risk Score</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">3&times;2&times;3=18 | 2&times;3&times;1=6 | 1&times;1&times;2=2</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Risk Classes</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">High (12+), Medium (5&ndash;11), Low (&lt;5)</div>
     </div>
 </div>
-<div style="text-align: center; background: #f1f1f1; padding: 8px; border-radius: 4px; margin-bottom: 20px; font-size: 12px; font-weight: bold; color: #d9534f;">
-    Risk = hazard &times; exposure &times; vulnerability
+
+<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+    &larr; Risk = Hazard &times; Exposure &times; Vulnerability &rarr; Overlay / intersect exposure &rarr; Classify severity &rarr;
 </div>
 
-<p>
-    The diagram shows how flood risk is calculated by multiplying hazard (how likely and deep), exposure (what is in its way), and vulnerability (how easily it is harmed).
-</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px; margin-bottom: 20px; font-size: 11px; text-align: center;">
+    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">High Risk = 12 and above</div>
+    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Medium Risk = 5 to 11</div>
+    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Low Risk = Below 5</div>
+</div>
 
-<h2>Key Points (Q&A)</h2>
+<h3>The three factors</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Factor</th>
+            <th style="padding:10px; text-align:left;">What it represents</th>
+        </tr>
+        <tr><td style="padding:10px;">Hazard</td><td style="padding:10px;">Flood extent or depth from river, rainfall or DEM modelling</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">Exposure</td><td style="padding:10px;">Buildings, roads, people and land use inside the hazard zone</td></tr>
+        <tr><td style="padding:10px;">Vulnerability</td><td style="padding:10px;">How easily people or assets suffer damage: building type, income, age</td></tr>
+    </table>
+</div>
+
+<h3>Combining and simple methods</h3>
 <ul>
-    <li><strong>What is flood risk?</strong> Hazard &times; exposure &times; vulnerability: how likely and deep the flood, what is in its way, and how easily it is harmed.</li>
-    <li><strong>What is the hazard layer?</strong> Flood extent or depth from river, rainfall or DEM-based modelling.</li>
-    <li><strong>What is exposure?</strong> The buildings, roads, people and land use inside the hazard zone (overlay or intersect).</li>
-    <li><strong>What is vulnerability?</strong> How easily people or assets suffer damage, e.g. building type, income, age.</li>
-    <li><strong>How do I combine them?</strong> Score each factor (1&ndash;3), multiply or weight, then classify into low, medium and high.</li>
-    <li><strong>Is there a simple DEM method?</strong> Flag DEM cells below a chosen water level with the Raster Calculator. It is only an approximation.</li>
+    <li>Score each factor 1 (low) to 3 (high), multiply or weight, then classify into low, medium and high.</li>
+    <li>Exposure is found with overlay or intersect tools.</li>
+    <li>A simple DEM method flags cells below a chosen water level with the Raster Calculator; it is only an approximation.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Hazard alone is not risk: an empty floodplain is hazardous but low risk.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Hazard alone is not risk: an empty floodplain is hazardous but low risk.</p>
 </div>
+HTML;
+
+echo $topic_7_9;
+?>

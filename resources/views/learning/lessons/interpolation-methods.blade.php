@@ -1,59 +1,80 @@
-{{-- resources/views/learning/lessons/7-4-interpolation.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 7.4: Interpolation Methods
+$topic_7_4 = <<<'HTML'
 <p>
-    Interpolation turns scattered sample points into a continuous surface by estimating values in between.
-    It is the foundation for creating surfaces from point data.
+    Interpolation turns scattered sample points into a continuous surface by estimating values at unsampled places.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand the main interpolation methods</li>
-    <li>Compare IDW, Kriging, TIN, and Spline</li>
-    <li>Choose the right method for your data</li>
+    <li>Explain interpolation</li>
+    <li>Describe IDW, kriging, TIN, spline and nearest neighbour</li>
+    <li>Choose a method for a purpose</li>
+    <li>Find the tools in QGIS</li>
 </ul>
 
-<h2>Visual Guide: Interpolation Workflow</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 30%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Sample points</strong>
-        <div style="height: 80px; position: relative; background: #f9f9f9; margin-top: 8px; border-radius: 4px;">
-            <div style="position: absolute; top: 10px; left: 10px; width: 12px; height: 12px; background: #FF9800; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 10px; right: 10px; width: 12px; height: 12px; background: #FF9800; border-radius: 50%;"></div>
-            <div style="position: absolute; bottom: 10px; left: 10px; width: 12px; height: 12px; background: #FF9800; border-radius: 50%;"></div>
-            <div style="position: absolute; bottom: 10px; right: 10px; width: 12px; height: 12px; background: #FF9800; border-radius: 50%;"></div>
-            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; background: #FF9800; border-radius: 50%;"></div>
-        </div>
+<h3>Visual Guide: Sample Points to Continuous Surface</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 IDW</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Nearer points have more influence</div>
     </div>
-    <div style="width: 10%; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 25%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff; display: flex; flex-direction: column; gap: 5px;">
-        <div style="background: #e3f2fd; padding: 4px; border-radius: 3px; font-size: 11px;">IDW</div>
-        <div style="background: #e3f2fd; padding: 4px; border-radius: 3px; font-size: 11px;">Kriging</div>
-        <div style="background: #e3f2fd; padding: 4px; border-radius: 3px; font-size: 11px;">TIN</div>
-        <div style="background: #e3f2fd; padding: 4px; border-radius: 3px; font-size: 11px;">Spline</div>
-        <div style="background: #e3f2fd; padding: 4px; border-radius: 3px; font-size: 11px;">Nearest neighbour</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Kriging</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Variogram weights + error estimate</div>
     </div>
-    <div style="width: 10%; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 25%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #e8f5e9;">
-        <strong style="color: #282A35;">Continuous surface</strong>
-        <div style="height: 80px; margin-top: 8px; border-radius: 4px; background: linear-gradient(135deg, #bbdefb 0%, #2196f3 100%);"></div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 TIN</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Triangles join points; linear inside</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Spline</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Smooth curve for gentle surfaces</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Nearest</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Closest sample value per cell</div>
     </div>
 </div>
 
-<p>
-    The diagram shows how scattered sample points are transformed into a continuous surface using one of several interpolation methods.
-</p>
+<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+    &larr; Scattered sample points &rarr; Spatial estimation rule &rarr; Continuous surface output &rarr;
+</div>
 
-<h2>Key Points (Q&A)</h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px; margin-bottom: 20px; font-size: 11px; text-align: center;">
+    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">QGIS Processing &rarr; Interpolation</div>
+    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">IDW &amp; TIN Built-In</div>
+    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Kriging via Extra Providers/Plugins</div>
+</div>
+
+<h3>Choosing a method</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Need</th>
+            <th style="padding:10px; text-align:left;">Method</th>
+        </tr>
+        <tr><td style="padding:10px;">A quick result</td><td style="padding:10px;">IDW</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">Accuracy and an error estimate</td><td style="padding:10px;">Kriging</td></tr>
+        <tr><td style="padding:10px;">Elevation surfaces</td><td style="padding:10px;">TIN or spline</td></tr>
+    </table>
+</div>
+
+<h3>Interpolation methods and tools</h3>
 <ul>
-    <li><strong>What is interpolation?</strong> Estimating values at unsampled places from known sample points to create a continuous surface.</li>
-    <li><strong>What is IDW?</strong> Inverse Distance Weighting: nearer points have more influence on the estimate.</li>
-    <li><strong>What is Kriging?</strong> A method that weights points using a variogram and can also estimate prediction error.</li>
-    <li><strong>What is a TIN?</strong> A Triangulated Irregular Network joins points into triangles; values change linearly inside each triangle.</li>
-    <li><strong>What is a spline?</strong> A smooth curve fitted through the points; good for gently varying surfaces such as elevation.</li>
-    <li><strong>Where are the tools in QGIS?</strong> Processing Toolbox &gt; Interpolation (IDW, TIN). Kriging needs extra providers or plugins.</li>
+    <li>IDW (Inverse Distance Weighting) &ndash; nearer points have more influence; spline fits a smooth curve (good for gently varying surfaces like elevation); nearest neighbour assigns the closest sample value.</li>
+    <li>Kriging &ndash; weights from a variogram and estimates prediction error; TIN joins points into triangles with linear change inside each triangle.</li>
+    <li>Tools &ndash; Processing Toolbox &rarr; Interpolation (IDW, TIN); kriging needs extra providers or plugins.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Pick the method by data and purpose: IDW for quick results, kriging for accuracy, TIN for elevation.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Pick the method by data and purpose: IDW for quick results, kriging for accuracy, TIN for elevation.</p>
 </div>
+HTML;
+
+echo $topic_7_4;
+?>
