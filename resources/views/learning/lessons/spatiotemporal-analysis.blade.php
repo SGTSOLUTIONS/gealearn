@@ -1,61 +1,58 @@
-{{-- resources/views/learning/lessons/7-16-spatiotemporal.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic: Spatiotemporal Analysis
+$topic_spatiotemporal = <<<'HTML'
 <p>
-    Spatiotemporal analysis studies how patterns move and change across space and time together.
-    It moves beyond static snapshots to understand dynamic processes.
+    Spatiotemporal analysis examines how space and time interact simultaneously—such as movement trajectories, shifting hot spots, and space-time change. Analyzing location and time together reveals patterns that static maps or non-spatial time charts miss. Controlling for sampling shifts, boundary edits, and seasonal cycles keeps conclusions reliable.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand the space-time cube</li>
-    <li>Analyse trajectories</li>
-    <li>Identify emerging hot spots</li>
+    <li>Analyze how spatial patterns evolve over time across places</li>
+    <li>Work with trajectories, change detection, and space-time comparisons</li>
+    <li>Identify confounding factors like changing boundaries or observation effort</li>
 </ul>
 
-<h2>Visual Guide: Space-Time Analysis</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 45%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff; position: relative;">
-        <strong style="color: #282A35;">Space-time cube</strong>
-        <div style="height: 120px; position: relative; margin-top: 10px; perspective: 200px;">
-            <div style="position: absolute; bottom: 10px; left: 10px; width: 100px; height: 30px; background: #bbdefb; transform: skewX(30deg); border: 1px solid #2196f3;"></div>
-            <div style="position: absolute; bottom: 30px; left: 10px; width: 100px; height: 30px; background: #c8e6c9; transform: skewX(30deg); border: 1px solid #4caf50;"></div>
-            <div style="position: absolute; bottom: 50px; left: 10px; width: 100px; height: 30px; background: #ffe0b2; transform: skewX(30deg); border: 1px solid #ff9800;"></div>
-            <div style="position: absolute; bottom: 70px; left: 10px; width: 100px; height: 30px; background: #ffcdd2; transform: skewX(30deg); border: 1px solid #f44336;"></div>
-            <div style="position: absolute; bottom: 10px; left: 20px; width: 2px; height: 90px; border-left: 2px dotted #d9534f;"></div>
-            <div style="position: absolute; top: 5px; left: 0; font-size: 10px; font-weight: bold;">t4</div>
-            <div style="position: absolute; top: 25px; left: 0; font-size: 10px; font-weight: bold;">t3</div>
-            <div style="position: absolute; top: 45px; left: 0; font-size: 10px; font-weight: bold;">t2</div>
-            <div style="position: absolute; top: 65px; left: 0; font-size: 10px; font-weight: bold;">t1</div>
-        </div>
+<h3>Visual Guide: Space + Time Interaction</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Where &amp; When</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Pair geometry/location with timestamp</div>
     </div>
-    <div style="width: 45%; display: flex; flex-direction: column; gap: 8px; text-align: left; font-size: 11px;">
-        <div style="border: 2px solid #282A35; border-radius: 6px; padding: 8px; background: #fff;">
-            <strong>Trajectories</strong><br>GPS tracks with timestamps
-        </div>
-        <div style="border: 2px solid #04AA6D; border-radius: 6px; padding: 8px; background: #fff;">
-            <strong>Space-time cube</strong><br>one area stacked by time step
-        </div>
-        <div style="border: 2px solid #FF9800; border-radius: 6px; padding: 8px; background: #fff;">
-            <strong>Emerging hot spots</strong><br>clusters that appear or fade
-        </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Pattern Type</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Tracks, diffusion, hot spots or change</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Confounders</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Boundary changes, effort &amp; season</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Validate</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Compare baselines &amp; rate metrics</div>
     </div>
 </div>
 
-<p>
-    The diagram shows a space-time cube where each layer is the same area at a different time step. A trajectory (dotted line) traces movement across these layers.
-</p>
-
-<h2>Key Points (Q&A)</h2>
-<ul>
-    <li><strong>What is spatiotemporal analysis?</strong> Analysis of patterns across space and time together.</li>
-    <li><strong>What is a space-time cube?</strong> Layers of the same area stacked by time step, so each cell holds a time series.</li>
-    <li><strong>What are trajectories?</strong> Movement paths with timestamps, e.g. animals, vehicles, people.</li>
-    <li><strong>Give examples.</strong> Disease spread, traffic peaks, migration, monthly crime hot spots.</li>
-    <li><strong>What patterns are sought?</strong> Trends, emerging hot spots and clusters that exist in both place and time.</li>
-    <li><strong>Which tools help?</strong> QGIS Temporal Controller and trajectory plugins, Python (MovingPandas), ArcGIS Space Time Pattern Mining.</li>
-</ul>
+<h3>Common spatiotemporal patterns</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Pattern</th>
+            <th style="padding:10px; text-align:left;">What You Observe</th>
+            <th style="padding:10px; text-align:left;">Example Application</th>
+        </tr>
+        <tr><td style="padding:10px;">Trajectories / Movement</td><td style="padding:10px;">Ordered paths, speed, stops, and origins/destinations</td><td style="padding:10px;">Fleet routing, wildlife migration, commuter flows</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">Spread &amp; Diffusion</td><td style="padding:10px;">Extent expanding, contracting, or jumping across locations</td><td style="padding:10px;">Urban growth, wildfire fronts, disease clusters</td></tr>
+        <tr><td style="padding:10px;">Space-Time Change</td><td style="padding:10px;">Persistent vs. emerging or shifting clusters across periods</td><td style="padding:10px;">Seasonal water extent, land-cover transitions</td></tr>
+    </table>
+</div>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Decide the time step (hour, day, month) before building a space-time cube.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Normalize counts by exposure, population, or observation effort so a spike in reporting is not mistaken for a physical surge.</p>
 </div>
+HTML;
+
+echo $topic_spatiotemporal;
+?>

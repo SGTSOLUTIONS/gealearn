@@ -1,65 +1,58 @@
-{{-- resources/views/learning/lessons/7-17-automation.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic: GIS Automation
+$topic_automation = <<<'HTML'
 <p>
-    GIS automation lets scripts and models do repetitive work so it is faster, repeatable and less error-prone.
-    It is essential for processing large datasets and maintaining consistency.
+    GIS automation turns repetitive manual geoprocessing steps into repeatable, documented, and error-free workflows. Automating tasks like batch reprojection, clipping, and table updates saves time and ensures identical logic across datasets. Clear naming, input checks, and output logs keep automated runs easy to maintain and debug.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand why automation is useful</li>
-    <li>Identify the main automation tools</li>
-    <li>Apply best practices for automation</li>
+    <li>Identify repetitive GIS tasks suited for automation</li>
+    <li>Design deterministic, reproducible processing workflows</li>
+    <li>Handle inputs, outputs, errors, and logs safely</li>
 </ul>
 
-<h2>Visual Guide: Automation Workflow</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 20%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">50 input files</strong>
-        <div style="height: 40px; margin-top: 8px; background: #f9f9f9; border: 1px dashed #999; border-radius: 4px; position: relative;">
-            <div style="position: absolute; top: 5px; left: 5px; width: 20px; height: 25px; background: #fff; border: 1px solid #ccc;"></div>
-            <div style="position: absolute; top: 5px; left: 15px; width: 20px; height: 25px; background: #fff; border: 1px solid #ccc;"></div>
-            <div style="position: absolute; top: 5px; left: 25px; width: 20px; height: 25px; background: #fff; border: 1px solid #ccc;"></div>
-        </div>
+<h3>Visual Guide: Automating a GIS Workflow</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Manual Steps</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Test once &amp; record exact logic</div>
     </div>
-    <div style="width: 10%; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 20%; border: 2px solid #282A35; border-radius: 6px; padding: 10px; background: #282A35; color: #fff;">
-        <strong>script / model</strong>
-        <div style="margin-top: 8px; font-size: 20px;">&#9881;</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Parameterize</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Expose inputs, CRS &amp; thresholds</div>
     </div>
-    <div style="width: 10%; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 20%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">50 results</strong>
-        <div style="height: 40px; margin-top: 8px; background: #e8f5e9; border: 1px solid #4caf50; border-radius: 4px; position: relative;">
-            <div style="position: absolute; top: 5px; left: 5px; width: 20px; height: 25px; background: #c8e6c9; border: 1px solid #4caf50;"></div>
-            <div style="position: absolute; top: 5px; left: 15px; width: 20px; height: 25px; background: #c8e6c9; border: 1px solid #4caf50;"></div>
-            <div style="position: absolute; top: 5px; left: 25px; width: 20px; height: 25px; background: #c8e6c9; border: 1px solid #4caf50;"></div>
-        </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Batch / Guard</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Check CRS, nulls &amp; overwrite rules</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Verify Log</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Inspect outputs &amp; keep run history</div>
     </div>
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Model Builder<br>drag-and-drop workflow</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Batch process<br>one tool, many inputs</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Python<br>PyQGIS &bull; ArcPy</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Scheduler<br>runs automatically</div>
+<h3>Automation best practices</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Practice</th>
+            <th style="padding:10px; text-align:left;">Why It Matters</th>
+            <th style="padding:10px; text-align:left;">Example</th>
+        </tr>
+        <tr><td style="padding:10px;">Keep Raw Data Untouched</td><td style="padding:10px;">Prevents accidental overwrite or corruption of source files</td><td style="padding:10px;">Write results to a separate processed folder/database</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">Use Explicit Parameters</td><td style="padding:10px;">Avoids hard-coded paths that break on other machines/dates</td><td style="padding:10px;">Pass target EPSG code and buffer distance as inputs</td></tr>
+        <tr><td style="padding:10px;">Validate Early</td><td style="padding:10px;">Fails fast on empty layers, bad CRSs, or invalid geometry</td><td style="padding:10px;">Check feature count and CRS before running heavy overlays</td></tr>
+    </table>
 </div>
-
-<p>
-    The diagram shows how automation transforms many input files into many results through a single script or model, without manual steps.
-</p>
-
-<h2>Key Points (Q&A)</h2>
-<ul>
-    <li><strong>What is GIS automation?</strong> Letting scripts or models repeat GIS tasks without manual steps.</li>
-    <li><strong>Why automate?</strong> It saves time, avoids mistakes and makes work repeatable.</li>
-    <li><strong>Which options exist?</strong> Model Builder, batch processing, Python (PyQGIS, ArcPy) and scheduled scripts.</li>
-    <li><strong>Which tasks should I automate first?</strong> Repetitive ones: the same steps on many files, or monthly updates.</li>
-    <li><strong>What is good practice?</strong> Parameterise inputs, keep originals untouched and log errors.</li>
-    <li><strong>How do I batch in QGIS?</strong> Right-click a Processing tool &gt; Execute as Batch Process.</li>
-</ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Automate a task only after you have done it correctly by hand once.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Test your automated workflow on a small sample subset first before running it across dozens or hundreds of files.</p>
 </div>
+HTML;
+
+echo $topic_automation;
+?>

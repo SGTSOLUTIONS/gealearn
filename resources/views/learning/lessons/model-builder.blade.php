@@ -1,63 +1,58 @@
-{{-- resources/views/learning/lessons/7-18-model-builder.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic: Model Builder
+$topic_model_builder = <<<'HTML'
 <p>
-    Model Builder links Processing tools into a single visual workflow that you can reuse and share.
-    It is a powerful way to automate multi-step analyses without writing code.
+    Model Builder visually links GIS inputs, processing algorithms, and outputs into a connected flow diagram. It lets you chain multi-step spatial operations without writing code and run them as a single reusable tool. Clear node labels, intermediate cleanup, and exposed parameters keep complex models readable.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand the parts of a model</li>
-    <li>Build a simple model</li>
-    <li>Use parameters and batch processing</li>
+    <li>Connect inputs, algorithms, and outputs in a visual GIS model</li>
+    <li>Configure model parameters, preconditions, and intermediate outputs</li>
+    <li>Debug failing steps and share a clean, reusable model</li>
 </ul>
 
-<h2>Visual Guide: Model Builder Workflow</h2>
-<div style="border: 1px solid #ccc; border-radius: 6px; padding: 15px; background: #fff; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 10px;">
-        <div style="display: flex; align-items: center; gap: 5px;"><div style="width: 12px; height: 12px; background: #2196f3;"></div> input</div>
-        <div style="display: flex; align-items: center; gap: 5px;"><div style="width: 12px; height: 12px; background: #04AA6D;"></div> algorithm</div>
-        <div style="display: flex; align-items: center; gap: 5px;"><div style="width: 12px; height: 12px; background: #FF9800;"></div> output</div>
+<h3>Visual Guide: Anatomy of a Visual GIS Model</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Inputs</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Layers, tables, numbers &amp; strings</div>
     </div>
-    
-    <div style="display: flex; justify-content: space-between; align-items: center;">
-        <div style="width: 25%; display: flex; flex-direction: column; gap: 10px;">
-            <div style="border: 2px solid #2196f3; border-radius: 6px; padding: 8px; background: #e3f2fd;"><strong>Rivers</strong><br>(vector layer)</div>
-            <div style="border: 2px solid #2196f3; border-radius: 6px; padding: 8px; background: #e3f2fd;"><strong>Distance</strong><br>(number)</div>
-        </div>
-        <div style="width: 10%; font-size: 16px; color: #999;">&rarr;</div>
-        <div style="width: 20%; border: 2px solid #04AA6D; border-radius: 6px; padding: 15px; background: #e8f5e9;"><strong>Buffer</strong></div>
-        <div style="width: 10%; font-size: 16px; color: #999;">&rarr;</div>
-        <div style="width: 20%; border: 2px solid #04AA6D; border-radius: 6px; padding: 15px; background: #e8f5e9;"><strong>Clip</strong></div>
-        <div style="width: 10%; font-size: 16px; color: #999;">&rarr;</div>
-        <div style="width: 20%; border: 2px solid #04AA6D; border-radius: 6px; padding: 15px; background: #e8f5e9;"><strong>Dissolve</strong></div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Algorithms</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Reproject, clip, buffer, join, calc</div>
     </div>
-    
-    <div style="display: flex; justify-content: flex-end; margin-top: 10px; gap: 10px;">
-        <div style="border: 2px solid #2196f3; border-radius: 6px; padding: 8px; background: #e3f2fd; width: 20%;"><strong>Study area</strong><br>(polygon layer)</div>
-        <div style="font-size: 16px; color: #999;">&uarr;</div>
-        <div style="border: 2px solid #FF9800; border-radius: 6px; padding: 8px; background: #fff3cd; width: 20%;"><strong>Flood zone</strong><br>(output)</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Flow &amp; Params</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Expose user prompts &amp; order</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Final Outputs</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Mark only key deliverables as output</div>
     </div>
 </div>
-<div style="text-align: center; background: #f1f1f1; padding: 8px; border-radius: 4px; margin-bottom: 20px; font-size: 12px;">
-    <strong>Tool:</strong> Processing &gt; Graphical Modeler &nbsp;|&nbsp; <strong>Saved as:</strong> .model3 file
+
+<h3>Model design checklist</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Element</th>
+            <th style="padding:10px; text-align:left;">Good Model Habit</th>
+            <th style="padding:10px; text-align:left;">Common Mistake</th>
+        </tr>
+        <tr><td style="padding:10px;">Node Naming</td><td style="padding:10px;">Rename steps to describe what each stage produces</td><td style="padding:10px;">Leaving dozens of generic "Clipped" or "Output" names</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">Outputs</td><td style="padding:10px;">Flag only final layers/tables as model outputs</td><td style="padding:10px;">Saving every temporary step to disk by default</td></tr>
+        <tr><td style="padding:10px;">Parameters</td><td style="padding:10px;">Expose inputs and key thresholds as parameters</td><td style="padding:10px;">Burying changeable values deep inside tool dialogs</td></tr>
+    </table>
 </div>
-
-<p>
-    The diagram shows a model that takes rivers and a distance, buffers them, clips the result to a study area, and dissolves the output into a flood zone.
-</p>
-
-<h2>Key Points (Q&A)</h2>
-<ul>
-    <li><strong>What is Model Builder?</strong> A drag-and-drop tool that chains Processing tools into one reusable workflow (the Graphical Modeler).</li>
-    <li><strong>What are the parts of a model?</strong> Inputs (layers, numbers), algorithms and outputs.</li>
-    <li><strong>Where is it in QGIS?</strong> Processing &gt; Graphical Modeler.</li>
-    <li><strong>How is a model saved?</strong> As a .model3 file; it then appears in the Processing Toolbox under Models.</li>
-    <li><strong>Why use parameters?</strong> So the same model works with different layers or distances.</li>
-    <li><strong>Can a model run in batch?</strong> Yes: right-click it &gt; Execute as Batch Process.</li>
-</ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Name inputs clearly and test the model on a small dataset first.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Group related steps into sub-models or clearly labeled sections so teammates can follow the data flow at a glance.</p>
 </div>
+HTML;
+
+echo $topic_model_builder;
+?>

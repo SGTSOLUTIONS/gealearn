@@ -1,69 +1,58 @@
-{{-- resources/views/learning/lessons/7-14-3d-buildings.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic: 3D Building Modeling
+$topic_3d_building = <<<'HTML'
 <p>
-    3D building models are made by lifting footprints to a height, then adding roof shapes and details as needed.
-    This is called extrusion.
+    3D building modeling represents structures with height, roof geometry, and architectural or semantic detail across levels of detail. Workflows range from attribute-driven footprint extrusions to detailed roof models, lidar-derived surfaces, and CityGML/BIM standards. Accurate building heights and ground elevations support urban planning, solar potential, and shadow analysis.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand the Levels of Detail (LOD)</li>
-    <li>Extrude a footprint to a height</li>
-    <li>Document the LOD and height source</li>
+    <li>Compare building extrusions with detailed 3D building models</li>
+    <li>Understand Levels of Detail (LoD) and key height attributes</li>
+    <li>Apply 3D buildings to shadow, line-of-sight, and urban studies</li>
 </ul>
 
-<h2>Visual Guide: Levels of Detail (LOD)</h2>
-<div style="display: flex; justify-content: space-between; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 23%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <div style="height: 60px; display: flex; align-items: flex-end; justify-content: center;">
-            <div style="width: 50px; height: 15px; background: #90a4ae; border: 1px solid #546e7a; transform: skewY(-10deg);"></div>
-        </div>
-        <strong style="color: #282A35;">LOD0</strong><br><span style="color: #666; font-size: 10px;">footprint</span>
+<h3>Visual Guide: From 2D Footprints to 3D Buildings</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Footprints</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Clean polygons + base &amp; height fields</div>
     </div>
-    <div style="width: 23%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <div style="height: 60px; display: flex; align-items: flex-end; justify-content: center;">
-            <div style="width: 40px; height: 40px; background: #b0bec5; border: 1px solid #78909c; transform: skewY(-10deg);"></div>
-        </div>
-        <strong style="color: #282A35;">LOD1</strong><br><span style="color: #666; font-size: 10px;">block with height</span>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Extrude / LoD</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Flat blocks, pitched roofs or 3D meshes</div>
     </div>
-    <div style="width: 23%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <div style="height: 60px; display: flex; align-items: flex-end; justify-content: center;">
-            <div style="width: 40px; height: 30px; background: #b0bec5; border: 1px solid #78909c; transform: skewY(-10deg); position: relative;">
-                <div style="position: absolute; top: -15px; left: 0; width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-bottom: 15px solid #d9534f;"></div>
-            </div>
-        </div>
-        <strong style="color: #282A35;">LOD2</strong><br><span style="color: #666; font-size: 10px;">roof shape</span>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Ground Anchor</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Sit cleanly on terrain DEM without floating</div>
     </div>
-    <div style="width: 23%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <div style="height: 60px; display: flex; align-items: flex-end; justify-content: center;">
-            <div style="width: 40px; height: 30px; background: #b0bec5; border: 1px solid #78909c; transform: skewY(-10deg); position: relative;">
-                <div style="position: absolute; top: -15px; left: 0; width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-bottom: 15px solid #d9534f;"></div>
-                <div style="position: absolute; bottom: 5px; left: 10px; width: 8px; height: 10px; background: #64b5f6;"></div>
-                <div style="position: absolute; bottom: 5px; right: 10px; width: 8px; height: 10px; background: #64b5f6;"></div>
-            </div>
-        </div>
-        <strong style="color: #282A35;">LOD3</strong><br><span style="color: #666; font-size: 10px;">windows, doors</span>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Urban Use</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Solar roofs, shadows, views &amp; density</div>
     </div>
 </div>
-<div style="text-align: center; font-size: 11px; color: #666; margin-bottom: 20px;">
-    Height comes from an attribute field, LiDAR, photogrammetry or OSM building levels
+
+<h3>Modeling approaches compared</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Approach</th>
+            <th style="padding:10px; text-align:left;">Detail Level</th>
+            <th style="padding:10px; text-align:left;">Best Fit</th>
+        </tr>
+        <tr><td style="padding:10px;">Attribute Extrusion</td><td style="padding:10px;">Flat-topped block polygons driven by height or floor count</td><td style="padding:10px;">Rapid citywide massing, zoning, and overview visuals</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">Roof &amp; LoD Models</td><td style="padding:10px;">Pitched/complex roofs, wall/roof surfaces, and semantic tags</td><td style="padding:10px;">Rooftop solar modeling, urban climate, and 3D city twins</td></tr>
+        <tr><td style="padding:10px;">Detailed Mesh / BIM</td><td style="padding:10px;">Fine architectural facades, interior/exterior elements</td><td style="padding:10px;">Site-level design reviews and facility management</td></tr>
+    </table>
 </div>
-
-<p>
-    The diagram shows the four Levels of Detail (LOD0 to LOD3) for 3D buildings, progressing from a simple flat footprint to a detailed model with windows and doors.
-</p>
-
-<h2>Key Points (Q&A)</h2>
-<ul>
-    <li><strong>How are 3D buildings made from footprints?</strong> By extrusion: each polygon is lifted to a height taken from an attribute.</li>
-    <li><strong>What is LOD?</strong> Level of Detail: LOD0 footprint, LOD1 block, LOD2 roof shapes, LOD3 openings and details.</li>
-    <li><strong>Where do heights come from?</strong> LiDAR, photogrammetry, survey data, OpenStreetMap levels, or estimated floors &times; storey height.</li>
-    <li><strong>How do I extrude in QGIS?</strong> In the 3D view settings of the polygon layer set the Extrusion / Height field or expression.</li>
-    <li><strong>Which exchange formats exist?</strong> CityGML for city models; 3D Tiles for the web (Module 12).</li>
-    <li><strong>What should I document?</strong> The LOD and the source of the heights.</li>
-</ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Use the lowest LOD that answers the question; higher LOD means more data and slower maps.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Check whether your height attribute is height above ground or elevation above sea level so buildings do not float or sink on sloping terrain.</p>
 </div>
+HTML;
+
+echo $topic_3d_building;
+?>

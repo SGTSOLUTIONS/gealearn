@@ -1,6 +1,5 @@
 <p>
-    Spatial analysis uses the location of features to answer questions and reveal patterns that a plain table cannot show.
-    It moves you from simply viewing a map to understanding what the data means geographically.
+Spatial analysis is the process of examining the locations, shapes, distances and spatial relationships of geographic features to identify patterns, understand relationships and solve real-world problems that cannot be easily identified using ordinary tabular data.
 </p>
 
 <h3>Learning goals</h3>
@@ -9,6 +8,7 @@
     <li>Follow the four-step workflow</li>
     <li>Know the tool groups of this module</li>
     <li>Choose a CRS for measuring</li>
+    
 </ul>
 
 <h3>The analysis workflow</h3>
@@ -52,6 +52,9 @@
     <li>Find the tools in the Processing Toolbox (Ctrl+Alt+T) and in the Vector and Raster menus.</li>
     <li>Use a projected CRS (metres) whenever you measure.</li>
 </ul>
+<h3>Example</h3>
+
+<ul><li>Identifying which schools are located within 5 km of a village using GIS mapping.</li></ul>
 
 <div class="tip">
     <p style="margin:0"><strong>Practical tip:</strong> Write the question in one sentence first – it tells you which tool to use.</p>

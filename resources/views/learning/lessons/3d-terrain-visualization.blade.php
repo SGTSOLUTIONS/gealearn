@@ -1,49 +1,72 @@
-{{-- resources/views/learning/lessons/7-13-3d-terrain.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 7.13: 3D Terrain Visualization
+$topic_7_13 = <<<'HTML'
 <p>
-    3D terrain visualisation drapes imagery or maps over a DEM to show relief realistically.
-    It helps communicate the shape of the land and the impact of new developments.
+    3D terrain visualization renders elevation models as shaded, textured three-dimensional landscapes for intuitive landform inspection.
+    Combining hillshade, elevation color ramps, and draped imagery highlights ridges and valleys while controlled exaggeration avoids false steepness.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand how terrain is drawn in 3D</li>
-    <li>Use vertical exaggeration</li>
-    <li>Configure terrain in QGIS</li>
+    <li>Explain draping on a DEM</li>
+    <li>Define vertical exaggeration</li>
+    <li>Set terrain in QGIS</li>
+    <li>Keep navigation smooth</li>
 </ul>
-
-<h2>Visual Guide: Vertical Exaggeration</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 45%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Vertical exaggeration 1x</strong>
-        <div style="height: 100px; position: relative; margin-top: 8px; background: #f9f9f9;">
-            <div style="position: absolute; bottom: 10px; left: 10%; width: 80%; height: 40px; background: #a5d6a7; clip-path: polygon(0 100%, 30% 0, 70% 0, 100% 100%); border: 1px solid #4caf50;"></div>
-        </div>
+<h3>Visual Guide: Building &amp; Scaling a 3D Terrain View</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 DEM Surface</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Supplies 3D elevation shape</div>
     </div>
-    <div style="width: 45%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Vertical exaggeration 3x</strong>
-        <div style="height: 100px; position: relative; margin-top: 8px; background: #f9f9f9;">
-            <div style="position: absolute; bottom: 10px; left: 10%; width: 80%; height: 80px; background: #a5d6a7; clip-path: polygon(0 100%, 30% 0, 70% 0, 100% 100%); border: 1px solid #4caf50;"></div>
-        </div>
-        <div style="color: #d9534f; font-size: 10px; margin-top: 5px;">Exaggeration distorts slopes: state it on the map</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Drape Layers</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Imagery, topo maps &amp; vector lines</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Exaggeration</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">1x true scale vs. 1.5&ndash;3x relief boost</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Smooth Nav</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Tune terrain resolution &amp; tile size</div>
     </div>
 </div>
-
+<h3>Draping on a DEM</h3>
 <p>
-    The diagram shows how vertical exaggeration multiplies the height of the terrain, making relief easier to see but distorting the real slopes.
+    A DEM supplies the underlying 3D elevation shape while imagery, topographic maps, or vector lines drape over it.
+    In the QGIS 3D view, open Configure and assign your DEM as the terrain surface.
 </p>
 
-<h2>Key Points (Q&A)</h2>
-<ul>
-    <li><strong>How is terrain drawn in 3D?</strong> A DEM gives the surface and an image or map is draped over it as a texture.</li>
-    <li><strong>What is vertical exaggeration?</strong> A multiplier on heights (e.g. 2x) that makes relief easier to see.</li>
-    <li><strong>What is the downside?</strong> It distorts real slopes, so state the exaggeration on the map.</li>
-    <li><strong>How do I set terrain in QGIS?</strong> In the 3D view open Configure and set the terrain to your DEM.</li>
-    <li><strong>Which layers can be draped?</strong> Aerial imagery, topographic maps and vector lines.</li>
-    <li><strong>How do I keep navigation smooth?</strong> Lower the terrain resolution or tile size.</li>
-</ul>
+<h3>Vertical Exaggeration &amp; Smooth Navigation</h3>
+<p>
+    Vertical exaggeration scales heights (such as 2x or 3x) to make subtle relief easier to read while distorting true slopes.
+    Lower the terrain resolution or tile size when needed to keep 3D pan and zoom smooth.
+</p>
+
+
+
+<h3>Building a terrain view</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Item</th>
+            <th style="padding:10px; text-align:left;">Detail</th>
+        </tr>
+        <tr><td style="padding:10px;">Surface</td><td style="padding:10px;">A DEM supplies the terrain shape</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">Draped layers</td><td style="padding:10px;">Aerial imagery, topographic maps, and vector lines</td></tr>
+        <tr><td style="padding:10px;">QGIS setting</td><td style="padding:10px;">In the 3D view, open Configure and set the terrain to your DEM</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">Smooth navigation</td><td style="padding:10px;">Lower the terrain resolution or tile size</td></tr>
+    </table>
+</div>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> A small exaggeration (1.5&ndash;2x) usually reads better than a large one.</p>
-</div>  
+    <p style="margin:0"><strong>Practical tip:</strong> A small exaggeration (1.5&ndash;2x) usually reads better than a large one.</p>
+</div>
+HTML;
+
+echo $topic_7_13;
+?>

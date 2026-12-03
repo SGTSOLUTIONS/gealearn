@@ -1,5 +1,5 @@
 <p>
-    An attribute query selects features by the values in their attribute table, without using location.
+    An attribute query is a GIS operation that selects geographic features based on specific values or conditions in their attribute tables, without considering their geographic location.
 </p>
 
 <h3>Learning goals</h3>
@@ -39,7 +39,9 @@
     <li>LIKE uses % as a wildcard; use IN for lists.</li>
     <li>To show only matching features, right-click the layer &gt; Filter.</li>
 </ul>
+<h3>Example</h3>
 
+<ul><li>Selecting all schools where the school type is "Matriculation" or all buildings with an area greater than 1,000 sq. ft.</li></ul>
 <div class="tip">
     <p style="margin:0"><strong>Practical tip:</strong> Field names go in "double" quotes, text values in 'single' quotes – mixing them up is the most common error.</p>
 </div>
