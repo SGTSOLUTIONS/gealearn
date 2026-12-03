@@ -1,63 +1,76 @@
-{{-- resources/views/learning/lessons/9-11-sql-where-conditions.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 9.11: SQL Where Conditions
+$topic_9_11 = <<<'HTML'
+<p>WHERE keeps only the rows that match your conditions. You can compare values, match text patterns, check ranges, and test for NULL to filter your results precisely.</p>
 
-<p>
-    WHERE keeps only the rows that match your conditions.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Filter rows with comparison and logic operators</li>
-    <li>Match text patterns and test lists/ranges</li>
-    <li>Test for NULL values</li>
+    <li>Filter rows</li>
+    <li>Compare values</li>
+    <li>Match text and ranges</li>
+    <li>Test for NULL</li>
 </ul>
 
-<h2>Visual Guide: Building Blocks of a Condition</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
+<h3>Visual Guide: Building blocks of a condition</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
         <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Compare</div>
-        <div style="padding: 6px; background: #fff;">= &lt;&gt; &gt; &lt; &gt;= &lt;=</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">= &lt;&gt; &gt; &lt; &gt;= &lt;=</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
         <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Logic</div>
-        <div style="padding: 6px; background: #fff;">AND OR NOT</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">AND OR NOT</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
         <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Match</div>
-        <div style="padding: 6px; background: #fff;">LIKE IN BETWEEN</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">LIKE IN BETWEEN</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
         <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">Missing</div>
-        <div style="padding: 6px; background: #fff;">IS NULL IS NOT NULL</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">IS NULL IS NOT NULL</div>
     </div>
 </div>
 
 <div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
-    &larr; Numbers &rarr; Logic &rarr; Text/List &rarr; Null &rarr;
+    &larr; combine them with brackets &rarr;
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">LIKE 'Ward%' (% is any text)</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">= NULL never matches</div>
+<h3>SQL Query</h3>
+<div style="background:#1e1e1e; color:#d4d4d4; border-radius:6px; padding:12px; font-family:'Courier New', monospace; font-size:12px; overflow-x:auto; margin:15px 0;">
+    <div style="color:#6a9955; margin-bottom:6px;">-- where.sql</div>
+    <div><span style="color:#569cd6;">SELECT</span> * <span style="color:#569cd6;">FROM</span> wards</div>
+    <div><span style="color:#569cd6;">WHERE</span> pop &gt; <span style="color:#b5cea8;">5000</span></div>
+    <div><span style="color:#569cd6;">AND</span> name <span style="color:#569cd6;">LIKE</span> <span style="color:#ce9178;">'Ward%'</span></div>
+    <div><span style="color:#569cd6;">AND</span> type <span style="color:#569cd6;">IN</span> (<span style="color:#ce9178;">'Urban'</span>, <span style="color:#ce9178;">'Peri'</span>);</div>
 </div>
 
-<p>
-    The diagram shows the building blocks of a WHERE condition. Combine them with brackets when mixing AND with OR; AND is evaluated first. Use LIKE 'Ward%' for text patterns (% is any text, _ is one character). ILIKE ignores case in PostgreSQL.
-</p>
+<h3>Common conditions</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Condition</th>
+            <th style="padding:10px; text-align:left;">Meaning</th>
+        </tr>
+        <tr><td style="padding:10px;"><code>pop &lt;&gt; 5000</code></td><td style="padding:10px;">Not equal to 5000</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;"><code>name LIKE 'Ward%'</code></td><td style="padding:10px;">Starts with Ward</td></tr>
+        <tr><td style="padding:10px;"><code>type IN ('A', 'B')</code></td><td style="padding:10px;">Is A or B</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;"><code>pop BETWEEN 1000 AND 5000</code></td><td style="padding:10px;">In range, ends included</td></tr>
+        <tr><td style="padding:10px;"><code>pop IS NULL</code></td><td style="padding:10px;">Value is missing</td></tr>
+    </table>
+</div>
 
-<h2>Key Points (Q&A)</h2>
+<h3>Good to know</h3>
 <ul>
-    <li><strong>How do I filter rows?</strong> With a WHERE clause after FROM.</li>
-    <li><strong>Which comparison operators exist?</strong> = &lt;&gt; &gt; &lt; &gt;= &lt;= (&lt;&gt; means not equal).</li>
-    <li><strong>How do I match text patterns?</strong> LIKE 'Ward%' (% is any text, _ is one character). ILIKE ignores case in PostgreSQL.</li>
-    <li><strong>How do I test a list or range?</strong> IN ("A", "B") and BETWEEN 1000 AND 5000.</li>
-    <li><strong>How do I test for NULL?</strong> IS NULL or IS NOT NULL; = NULL never matches.</li>
-    <li><strong>How do I combine conditions?</strong> With AND, OR, and NOT; use brackets to be clear.</li>
+    <li>% is any text and _ is one character; ILIKE ignores capital letters in PostgreSQL.</li>
+    <li>Never write = NULL: it never matches. Use brackets to make combined conditions clear.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Add brackets when mixing AND with OR; AND is evaluated first.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Add brackets when mixing AND with OR; AND is evaluated first.</p>
 </div>
+HTML;
+echo $topic_9_11;
+?>

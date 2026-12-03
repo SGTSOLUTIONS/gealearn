@@ -129,9 +129,6 @@
     <li><strong>Jupyter Notebook:</strong> Run code in separate cells and explore data analysis results.</li>
     <li><strong>Command Line:</strong> Execute scripts and automate processing tasks through a terminal.</li>
 </ul>
-
-
-
 <div class="tip">
     <p style="margin:0"><strong>Tip:</strong> Script any task you will do more than twice.</p>
 </div>

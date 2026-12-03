@@ -1,53 +1,67 @@
-{{-- resources/views/learning/lessons/9-5-tables-rows-columns.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 9.5: Tables, Rows and Columns
+$topic_9_5 = <<<'HTML'
+<p>A table holds records as rows, where each row represents one feature, and each column holds one kind of value or property. In a spatial table, one special column called <code>geom</code> holds the shapes (points, lines, or polygons) that make the table mappable.</p>
 
-<p>
-    A table holds records (rows); each column holds one kind of value.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand rows and columns</li>
-    <li>Know common column types</li>
-    <li>Understand NULL values and spatial tables</li>
+    <li>Tell rows from columns</li>
+    <li>Choose a data type</li>
+    <li>Understand NULL</li>
+    <li>Know a spatial table</li>
 </ul>
 
-<h2>Visual Guide: Rows and Columns in a Spatial Table</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 45%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Row</div>
-        <div style="padding: 6px; background: #fff;">One feature (one ward)</div>
-    </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 45%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Column</div>
-        <div style="padding: 6px; background: #fff;">One field (name, pop, geom)</div>
-    </div>
+<h3>Visual Guide: Row = one feature, column = one field</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">ward_id</th>
+            <th style="padding:10px; text-align:left;">name</th>
+            <th style="padding:10px; text-align:left;">pop</th>
+            <th style="padding:10px; text-align:left;">geom</th>
+        </tr>
+        <tr><td style="padding:10px;">1</td><td style="padding:10px;">Ward A</td><td style="padding:10px;">5400</td><td style="padding:10px;">POLYGON (...)</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">2</td><td style="padding:10px;">Ward B</td><td style="padding:10px;">4100</td><td style="padding:10px;">POLYGON (...)</td></tr>
+        <tr><td style="padding:10px;">3</td><td style="padding:10px;">Ward C</td><td style="padding:10px;">7800</td><td style="padding:10px;">POLYGON (...)</td></tr>
+    </table>
 </div>
 
 <div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
-    &larr; Record &rarr; Field &rarr;
+    &larr; the geom column holds the shapes &rarr;
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">INTEGER, NUMERIC, TEXT, DATE</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">GEOMETRY(Polygon, 4326)</div>
+<h3>SQL Query</h3>
+<div style="background:#1e1e1e; color:#d4d4d4; border-radius:6px; padding:12px; font-family:'Courier New', monospace; font-size:12px; overflow-x:auto; margin:15px 0;">
+    <div style="color:#6a9955; margin-bottom:6px;">-- table.sql</div>
+    <div style="color:#6a9955; margin-bottom:6px;">-- row = one ward, column = one property</div>
+    <div><span style="color:#569cd6;">SELECT</span> name, pop</div>
+    <div><span style="color:#569cd6;">FROM</span> wards;</div>
 </div>
 
-<p>
-    The diagram shows a spatial table. The row is one feature (one ward). The column is one property. The geom column holds the shapes. Pick the right type: numbers belong in numeric columns, not text.
-</p>
+<h3>Common data types</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Type</th>
+            <th style="padding:10px; text-align:left;">Stores</th>
+            <th style="padding:10px; text-align:left;">Example</th>
+        </tr>
+        <tr><td style="padding:10px;">INTEGER</td><td style="padding:10px;">Whole numbers</td><td style="padding:10px;">5400</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">NUMERIC</td><td style="padding:10px;">Decimal numbers</td><td style="padding:10px;">12.75</td></tr>
+        <tr><td style="padding:10px;">TEXT / VARCHAR</td><td style="padding:10px;">Words</td><td style="padding:10px;">Ward A</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">DATE / BOOLEAN</td><td style="padding:10px;">Dates / true or false</td><td style="padding:10px;">2026-01-15 / true</td></tr>
+    </table>
+</div>
 
-<h2>Key Points (Q&A)</h2>
+<h3>Good to know</h3>
 <ul>
-    <li><strong>What is a row?</strong> One record, such as one ward (a feature in GIS).</li>
-    <li><strong>What is a column?</strong> One field with a fixed data type.</li>
-    <li><strong>Which column types are common?</strong> INTEGER, NUMERIC, TEXT or VARCHAR, DATE, BOOLEAN, and geometry.</li>
-    <li><strong>What is NULL?</strong> A missing or unknown value; it is not zero or empty text.</li>
-    <li><strong>What is a spatial table?</strong> A table that has a geometry column.</li>
-    <li><strong>How do I see a table's structure?</strong> \d wards in psql, or query information_schema.columns.</li>
+    <li><strong>NULL</strong> is a missing or unknown value: it is not zero or empty text.</li>
+    <li>A <strong>spatial table</strong> is a table with a geometry column. See a table's structure with <code>\d wards</code> in psql.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Pick the right type: numbers belong in numeric columns, not text.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Pick the right type: numbers belong in numeric columns, not text.</p>
 </div>
+HTML;
+echo $topic_9_5;
+?>

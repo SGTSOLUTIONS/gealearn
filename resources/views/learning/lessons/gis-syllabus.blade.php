@@ -27,7 +27,7 @@
             </ul>
         </div>
     </div>
-
+ 
     <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 2px;">&rarr;</div>
 
     <!-- Box 2: Levels -->
@@ -1021,3 +1021,32 @@
 <div class="tip">
     <p style="margin:0"><strong>Tip:</strong> Complete the practice checklist to reinforce the learning roadmap.</p>
 </div>
+
+<style>
+@media (max-width: 800px) {
+    /* 1. Force the outer container to not overflow the screen */
+    .w3-article div[style*="display: flex; justify-content: center;"] {
+        width: 100% !important;
+        max-width: 100vw !important;
+        padding: 0 !important;
+        margin: 15px 0 !important;
+        overflow: hidden !important; /* Prevents horizontal scrolling */
+    }
+
+    /* 2. Force the inner box to fit the screen */
+    .w3-article div[style*="background: #f4f7f6;"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 3. Force the SVG to actually shrink to fit the box */
+    .w3-article div[style*="background: #f4f7f6;"] svg {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        display: block !important;
+    }
+}
+</style>

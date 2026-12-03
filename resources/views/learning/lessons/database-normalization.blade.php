@@ -1,54 +1,69 @@
-{{-- resources/views/learning/lessons/9-14-database-normalization.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 9.14: Database Normalization
+$topic_9_14 = <<<'HTML'
+<p>Normalization organises tables so that each fact is stored only once. This reduces data duplication, prevents update errors, and keeps the database smaller and more consistent.</p>
 
-<p>
-    Normalization organises tables so that each fact is stored only once.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand the normal forms (1NF, 2NF, 3NF)</li>
-    <li>Recognize repeated data</li>
+    <li>Explain normalization</li>
+    <li>Recognise 1NF, 2NF and 3NF</li>
+    <li>Split a wide table</li>
     <li>Know when to denormalise</li>
 </ul>
 
-<h2>Visual Guide: Before and After Normalization</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 45%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Before</div>
-        <div style="padding: 6px; background: #fff;">One wide table: schools(name, ward, ward_pop)</div>
+<h3>Visual Guide: The normal forms</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1NF</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">One value per cell and no repeating groups.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 45%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">After</div>
-        <div style="padding: 6px; background: #fff;">Two tables: wards(ward_id, name, pop), schools(school_id, name, ward_id)</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2NF</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Every column depends on the whole primary key.</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3NF</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Columns depend only on the key, not on other non-key columns.</div>
     </div>
 </div>
 
 <div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
-    &larr; Data repeated &rarr; Data stored once &rarr;
+    &larr; each fact stored once &rarr;
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">1NF: One value per cell</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">2NF: Depends on whole key</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">3NF: No non-key dependencies</div>
+<h3>Before: ward data repeats in every row</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">school</th>
+            <th style="padding:10px; text-align:left;">ward</th>
+            <th style="padding:10px; text-align:left;">ward_pop</th>
+        </tr>
+        <tr><td style="padding:10px;">School 1</td><td style="padding:10px;">Ward A</td><td style="padding:10px;">5400</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">School 2</td><td style="padding:10px;">Ward A</td><td style="padding:10px;">5400</td></tr>
+        <tr><td style="padding:10px;">School 3</td><td style="padding:10px;">Ward B</td><td style="padding:10px;">4100</td></tr>
+    </table>
 </div>
 
-<p>
-    The diagram shows the before and after of normalization. Before, ward data repeats in every row. After, the ward data is stored once in the wards table. This reduces duplication, update errors, and database size. Aim for third normal form, then denormalise only where speed needs it.
-</p>
+<h3>SQL Query</h3>
+<div style="background:#1e1e1e; color:#d4d4d4; border-radius:6px; padding:12px; font-family:'Courier New', monospace; font-size:12px; overflow-x:auto; margin:15px 0;">
+    <div style="color:#6a9955; margin-bottom:6px;">-- normalize.txt</div>
+    <div>before: schools(name, ward, ward_pop)</div>
+    <div>after: wards(ward_id, name, pop)</div>
+    <div>schools(school_id, name, ward_id)</div>
+</div>
 
-<h2>Key Points (Q&A)</h2>
+<h3>Good to know</h3>
 <ul>
-    <li><strong>What is normalization?</strong> Organising tables to remove repeated data.</li>
-    <li><strong>Why do it?</strong> Less duplication, fewer update errors, and a smaller database.</li>
-    <li><strong>What is 1NF?</strong> One value per cell and no repeating groups.</li>
-    <li><strong>What is 2NF?</strong> Every column depends on the whole primary key.</li>
-    <li><strong>What is 3NF?</strong> Columns depend only on the key, not on other non-key columns.</li>
-    <li><strong>Should I always normalise?</strong> Mostly. Denormalise on purpose for speed, for example in reporting tables.</li>
+    <li>Normalizing means less duplication, fewer update errors and a smaller database.</li>
+    <li>Mostly normalise; denormalise on purpose for speed, for example in reporting tables.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Aim for third normal form, then denormalise only where speed needs it.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Aim for third normal form, then denormalise only where speed needs it.</p>
 </div>
+HTML;
+echo $topic_9_14;
+?>

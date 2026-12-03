@@ -19,7 +19,10 @@
         margin: 30px 0;
         font-family: sans-serif;
         text-align: center;
+        width: 100%;
+        box-sizing: border-box;
     }
+    
     .gis-top-row {
         display: flex;
         justify-content: space-between;
@@ -28,6 +31,7 @@
         margin-bottom: 25px;
         position: relative;
     }
+    
     .gis-box {
         flex: 1;
         border-radius: 8px;
@@ -36,16 +40,21 @@
         box-sizing: border-box;
         font-size: 14px;
         box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        width: 100%;
     }
+    
     .gis-box h4 {
         margin: 0 0 8px 0;
         font-size: 16px;
     }
+    
     .gis-box p {
         margin: 0;
         font-size: 13px;
         color: #333;
+        line-height: 1.4;
     }
+    
     /* Specific Box Colors matching your image */
     .box-hardware { background-color: #e6f0fa; border: 1px solid #b3d1f2; }
     .box-data { background-color: #faede6; border: 1px solid #f2cbb3; }
@@ -64,14 +73,39 @@
         border-radius: 8px;
         padding: 15px;
         text-align: center;
+        width: 100%;
+        box-sizing: border-box;
     }
+    
     .gis-methods-box h4 {
         margin: 0 0 5px 0;
         font-size: 16px;
     }
+    
     .gis-methods-box p {
         margin: 0;
         font-size: 13px;
+        line-height: 1.4;
+    }
+
+    /* MOBILE RESPONSIVE FIX */
+    @media (max-width: 768px) {
+        .gis-top-row {
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        /* Change horizontal arrow to vertical arrow on mobile */
+        .gis-arrow {
+            transform: rotate(90deg);
+            margin: 5px 0;
+        }
+        
+        .gis-box {
+            min-height: auto;
+            padding: 15px;
+        }
     }
 </style>
 
