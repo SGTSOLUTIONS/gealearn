@@ -1,68 +1,67 @@
-{{-- resources/views/learning/lessons/10-12-cesiumjs-introduction.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 10.12: CesiumJS Introduction
+$topic_10_12 = <<<'HTML'
+<p>CesiumJS is a JavaScript library for 3D globes and maps, with terrain, buildings and time-based data.</p>
 
-<p>
-    CesiumJS is a JavaScript library for 3D globes and maps, with terrain, buildings, and time-based data.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand the core parts of Cesium</li>
-    <li>Move the camera and set positions</li>
-    <li>Know when a token is needed</li>
+    <li>Create a Cesium viewer</li>
+    <li>Move the camera</li>
+    <li>Explain 3D Tiles and tokens</li>
 </ul>
 
-<h2>Visual Guide: Core Cesium Parts</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; font-size: 11px;">
-    <!-- Left side: Code block -->
-    <div style="width: 48%; background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; font-family: monospace; font-size: 11px; line-height: 1.8; text-align: left; overflow-x: auto;">
-        <span style="color: #4fc1e9;">cesium_map.js</span><br><br>
-        Cesium.Ion.defaultAccessToken = <span style="color: #ce9178;">'TOKEN'</span>;<br><br>
-        <span style="color: #569cd6;">const</span> viewer =<br>
-        &nbsp;&nbsp;<span style="color: #569cd6;">new</span> <span style="color: #4ec9b0;">Cesium.Viewer</span>(<span style="color: #ce9178;">'cesiumContainer'</span>);<br><br>
-        viewer.camera.flyTo({<br>
-        &nbsp;&nbsp;destination: Cesium.Cartesian3<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;.fromDegrees(<span style="color: #b5cea8;">80.27</span>, <span style="color: #b5cea8;">13.08</span>, <span style="color: #b5cea8;">5000</span>)<br>
-        });
-    </div>
+<h3>A Cesium globe</h3>
+<p>The Viewer widget gives a ready-made 3D globe, and the camera can fly to any position given as longitude, latitude and height.</p>
 
-    <!-- Right side: Visual Boxes -->
-    <div style="width: 48%; display: flex; flex-direction: column; justify-content: center;">
-        <div style="text-align: center; font-weight: bold; margin-bottom: 8px; color: #005a70; font-size: 13px;">Core Cesium parts</div>
-        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #005a70; padding: 10px;">
-                <strong style="color: #005a70;">Viewer</strong><br><span style="color: #666;">the 3D globe widget</span>
-            </div>
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #f07b24; padding: 10px;">
-                <strong style="color: #005a70;">Camera</strong><br><span style="color: #666;">flyTo, lookAt</span>
-            </div>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">cesium_map.js</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>Cesium.Ion.defaultAccessToken = 'TOKEN';
+const viewer = new Cesium.Viewer('cesiumContainer');
+viewer.camera.flyTo({
+  destination: Cesium.Cartesian3.fromDegrees(80.27, 13.08, 5000)
+});</code></pre>
+</div>
+
+<h3>Core Cesium parts</h3>
+<p>Cesium replaces the flat map with a globe, and its main parts handle the widget, the view, the ground and large 3D datasets.</p>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Viewer</div>
+        <div style="padding:15px; text-align:center;">
+            <p>The 3D globe widget.</p>
         </div>
-        <div style="display: flex; justify-content: space-between;">
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #f07b24; padding: 10px;">
-                <strong style="color: #005a70;">Terrain</strong><br><span style="color: #666;">real elevation</span>
-            </div>
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #005a70; padding: 10px;">
-                <strong style="color: #005a70;">3D Tiles</strong><br><span style="color: #666;">buildings, point clouds</span>
-            </div>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Camera</div>
+        <div style="padding:15px; text-align:center;">
+            <p>flyTo, lookAt.</p>
         </div>
-        <div style="text-align: center; font-size: 11px; color: #d9534f; margin-top: 10px;">a globe instead of a flat map</div>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Terrain</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Real elevation.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">3D Tiles</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Buildings, point clouds.</p>
+        </div>
     </div>
 </div>
 
-<p>
-    The diagram shows the core Cesium parts. The Viewer is the ready-made widget with globe, controls, and timeline. Use the Camera to move around. Cesium ion data and terrain need a free access token; your own data does not. Cesium uses lon, lat, height in metres: the same order as GeoJSON.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Tokens and positions</h3>
+<p>Cesium works in longitude, latitude and height in metres, and some of its data services, such as terrain from Cesium ion, need a free access token.</p>
 <ul>
-    <li><strong>What is CesiumJS?</strong> An open-source JavaScript library for 3D globes and 2D maps.</li>
-    <li><strong>What is the Viewer?</strong> The ready-made widget with globe, controls, and timeline.</li>
-    <li><strong>How do I move the camera?</strong> viewer.camera.flyTo({destination: ...}).</li>
-    <li><strong>How do I set a position?</strong> Cesium.Cartesian3.fromDegrees(lon, lat, height).</li>
-    <li><strong>What are 3D Tiles?</strong> A streaming format for large 3D datasets such as cities and point clouds.</li>
-    <li><strong>Do I need a token?</strong> Cesium ion data and terrain need a free access token; your own data does not.</li>
+    <li>3D Tiles is a streaming format for large 3D datasets such as cities and point clouds.</li>
+    <li>Cesium ion data and terrain need a free access token; your own data does not.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Cesium uses lon, lat, height in metres: the same order as GeoJSON.</p>
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Cesium uses lon, lat, height in metres: the same order as GeoJSON.</p>
 </div>
+HTML;
+echo $topic_10_12;
+?>

@@ -1,5 +1,5 @@
 <p>
-    Intersection keeps only the areas where two layers overlap and combines the attributes of both.
+    Intersection is a GIS overlay operation that combines two or more spatial layers and retains only the overlapping geographic areas, along with the attribute information from the input layers.
 </p>
 
 <h3>Learning goals</h3>

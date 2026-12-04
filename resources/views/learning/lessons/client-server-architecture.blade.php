@@ -1,58 +1,77 @@
-{{-- resources/views/learning/lessons/10-2-client-server-architecture.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 10.2: Client-Server Architecture
+$topic_10_2 = <<<'HTML'
+<p>The client (browser) asks for data; the server finds it and sends the answer back. Every web map is a conversation between these two sides.</p>
 
-<p>
-    The client (browser) asks for data; the server finds it and sends the answer back.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand the three tiers of a Web GIS</li>
-    <li>Know what a request and response are</li>
-    <li>Understand why the database is separated from the browser</li>
+    <li>Define client and server</li>
+    <li>Describe request and response</li>
+    <li>Explain the three tiers</li>
 </ul>
 
-<h2>Visual Guide: Three Tiers of a Web GIS</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; font-size: 11px;">
-    <div style="width: 48%; background: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 10px; line-height: 1.5; text-align: left; overflow-x: auto;">
-        <span style="color: #569cd6;">client.js</span><br><br>
-        <span style="color: #6a9955;">// the browser asks, the server answers</span><br>
-        <span style="color: #dcdcaa;">fetch</span>(<span style="color: #ce9178;">'/api/wards.php'</span>)<br>
-        &nbsp;&nbsp;.<span style="color: #dcdcaa;">then</span>(r =&gt; r.<span style="color: #dcdcaa;">json</span>())<br>
-        &nbsp;&nbsp;.<span style="color: #dcdcaa;">then</span>(data =&gt; console.<span style="color: #dcdcaa;">log</span>(data));
-    </div>
+<h3>The browser asks, the server answers</h3>
+<p>Client-side code sends a request to a server address and receives data back; fetch() is the standard way to do this in JavaScript.</p>
 
-    <div style="width: 48%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #f4f7f6; padding: 10px; border-radius: 6px;">
-        <div style="text-align: center; font-weight: bold; margin-bottom: 8px; color: #005a70;">Three tiers of a Web GIS</div>
-        <div style="width: 90%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #f07b24; padding: 8px; margin-bottom: 4px; text-align: center;">
-            <strong style="color: #005a70;">Client (browser)</strong><br><span style="color: #666;">HTML, CSS, JavaScript</span>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">client.js</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>// the browser asks, the server answers
+fetch('/api/wards.php')
+  .then(r =&gt; r.json())
+  .then(data =&gt; console.log(data));</code></pre>
+</div>
+
+<h3>Three tiers of a Web GIS</h3>
+<p>A tier is one layer of the system. The request goes down from the browser to the database, and the response comes back up.</p>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Client (browser)</div>
+        <div style="padding:15px; text-align:center;">
+            <p>HTML, CSS, JavaScript.</p>
         </div>
-        <div style="color: #f07b24; font-size: 16px; line-height: 1;">&darr;</div>
-        <div style="width: 90%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #005a70; padding: 8px; margin-bottom: 4px; text-align: center;">
-            <strong style="color: #005a70;">Web server</strong><br><span style="color: #666;">Apache or Nginx, PHP</span>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Web server</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Apache or Nginx, PHP.</p>
         </div>
-        <div style="color: #f07b24; font-size: 16px; line-height: 1;">&darr;</div>
-        <div style="width: 90%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #005a70; padding: 8px; text-align: center;">
-            <strong style="color: #005a70;">Spatial database</strong><br><span style="color: #666;">PostGIS</span>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Spatial database</div>
+        <div style="padding:15px; text-align:center;">
+            <p>PostGIS.</p>
         </div>
-        <div style="text-align: center; font-size: 10px; color: #d9534f; margin-top: 8px;">request goes down, response comes back</div>
     </div>
 </div>
 
-<p>
-    The diagram shows the three tiers. The client asks for data, the web server finds it, and the spatial database holds it. Never put database passwords in browser code; keep them on the server. The browser never talks to the database directly.
-</p>
+<h3>Requests and responses</h3>
+<p>Every exchange is a request from the client and a response from the server that carries data plus a status code such as 200.</p>
 
-<h2>Key Points (Q&A)</h2>
-<ul>
-    <li><strong>What is a client?</strong> The program that asks for data, here the web browser.</li>
-    <li><strong>What is a server?</strong> The computer or program that answers requests and holds the data.</li>
-    <li><strong>What is a request?</strong> A message from the client, such as GET /api/wards.</li>
-    <li><strong>What is a response?</strong> The server's answer: data plus a status code such as 200.</li>
-    <li><strong>Why separate the database?</strong> Security and speed: the browser never talks to the database directly.</li>
-    <li><strong>What is a map server?</strong> Software such as GeoServer that publishes map images and features (Module 11).</li>
-</ul>
-
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Never put database passwords in browser code; keep them on the server.</p>
+<div style="border-radius:8px; overflow:hidden; margin:15px 0; border:1px solid #ddd;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#4a4a4a; color:white;">
+            <th style="padding:12px 15px; text-align:left;">Term</th>
+            <th style="padding:12px 15px; text-align:left;">Meaning</th>
+        </tr>
+        <tr style="border-bottom:1px solid #ddd;">
+            <td style="padding:12px 15px; background:#f5f7f9; font-weight:bold; width:30%;">Request</td>
+            <td style="padding:12px 15px; background:#f5f7f9;">A message from the client, such as GET /api/wards</td>
+        </tr>
+        <tr>
+            <td style="padding:12px 15px; background:#ffffff; font-weight:bold;">Response</td>
+            <td style="padding:12px 15px; background:#ffffff;">The server's answer: data plus a status code</td>
+        </tr>
+        <tr style="border-top:1px solid #ddd;">
+            <td style="padding:12px 15px; background:#f5f7f9; font-weight:bold;">Map server</td>
+            <td style="padding:12px 15px; background:#f5f7f9;">Software such as GeoServer that publishes map images and features (Module 11)</td>
+        </tr>
+    </table>
 </div>
+
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Never put database passwords in browser code; keep them on the server.</p>
+</div>
+HTML;
+echo $topic_10_2;
+?>

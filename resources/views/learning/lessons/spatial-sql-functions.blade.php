@@ -1,64 +1,62 @@
-{{-- resources/views/learning/lessons/9-21-spatial-sql-functions.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 9.21: Spatial SQL Functions
+$topic_9_21 = <<<'HTML'
+<p>Spatial SQL functions operate on geometries and return numbers, booleans, geometries or text. They include measurement functions (ST_Area, ST_Length), relationship tests (ST_Intersects, ST_Within), constructors (ST_MakePoint) and output functions (ST_AsText).</p>
 
-<p>
-    PostGIS adds hundreds of ST_ functions to measure, create, test, and convert geometries.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Know the four groups of spatial functions</li>
-    <li>Measure and create geometries</li>
-    <li>Test relationships between geometries</li>
+    <li>Use measurement functions</li>
+    <li>Use relationship tests</li>
+    <li>Create and convert geometries</li>
+    <li>Read function names</li>
 </ul>
 
-<h2>Visual Guide: Four Groups of Functions</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
+<h3>Visual Guide: Function families</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
         <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Measure</div>
-        <div style="padding: 6px; background: #fff;">ST_Area, ST_Length, ST_Distance</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">ST_Area, ST_Length, ST_Distance.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Create</div>
-        <div style="padding: 6px; background: #fff;">ST_Buffer, ST_Centroid, ST_Union</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Relationship</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">ST_Intersects, ST_Within, ST_Contains.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Relate</div>
-        <div style="padding: 6px; background: #fff;">ST_Intersects, ST_Within, ST_DWithin</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Constructor</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">ST_MakePoint, ST_GeomFromText.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">Convert</div>
-        <div style="padding: 6px; background: #fff;">ST_Transform, ST_AsText, ST_AsGeoJSON</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">Output</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">ST_AsText, ST_AsGeoJSON.</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
-    &larr; Size &rarr; New Geometry &rarr; Tests &rarr; Formats &rarr;
+<h3>SQL Query</h3>
+<div style="background:#1e1e1e; color:#d4d4d4; border-radius:6px; padding:12px; font-family:'Courier New', monospace; font-size:12px; overflow-x:auto; margin:15px 0;">
+    <div style="color:#6a9955; margin-bottom:6px;">-- spatial_functions.sql</div>
+    <div><span style="color:#569cd6;">SELECT</span> name, <span style="color:#dcdcaa;">ST_Area</span>(geom) <span style="color:#569cd6;">AS</span> area</div>
+    <div><span style="color:#569cd6;">FROM</span> wards</div>
+    <div><span style="color:#569cd6;">ORDER BY</span> area <span style="color:#569cd6;">DESC</span>;</div>
+    <div style="margin-top:6px;"><span style="color:#569cd6;">SELECT</span> w.name, s.name</div>
+    <div><span style="color:#569cd6;">FROM</span> wards w</div>
+    <div><span style="color:#569cd6;">JOIN</span> schools s <span style="color:#569cd6;">ON</span> <span style="color:#dcdcaa;">ST_Within</span>(s.geom, w.geom);</div>
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">All start with ST_</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">ST_SetSRID(ST_MakePoint(lon, lat), 4326)</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">ST_Union and ST_Collect aggregate</div>
-</div>
-
-<p>
-    The diagram shows the four groups of spatial functions. They all start with ST_. Check the PostGIS reference for each function's units and argument order. ST_Union and ST_Collect merge many rows into one geometry.
-</p>
-
-<h2>Key Points (Q&A)</h2>
-<ul>
-    <li><strong>How are spatial functions named?</strong> They start with ST_ (spatial type).</li>
-    <li><strong>How do I measure?</strong> ST_Area, ST_Length, ST_Perimeter, and ST_Distance.</li>
-    <li><strong>How do I create new geometry?</strong> ST_Buffer, ST_Centroid, ST_Union, and ST_Intersection.</li>
-    <li><strong>How do I test relationships?</strong> ST_Intersects, ST_Contains, ST_Within, ST_Touches, and ST_DWithin.</li>
-    <li><strong>How do I make a point?</strong> ST_SetSRID(ST_MakePoint(lon, lat), 4326)</li>
-    <li><strong>Which functions aggregate?</strong> ST_Union and ST_Collect merge many rows into one geometry.</li>
-</ul>
+<h3>Function families</h3>
+<table style="border-collapse: collapse; width: 100%; font-size: 12px; margin: 15px 0;">
+    <tr style="background:#282A35; color:#fff;"><th style="padding:6px; border:1px solid #ddd; text-align:left;">Family</th><th style="padding:6px; border:1px solid #ddd; text-align:left;">Examples</th></tr>
+    <tr><td style="padding:6px; border:1px solid #ddd;">Measurement</td><td style="padding:6px; border:1px solid #ddd;"><code>ST_Area</code>, <code>ST_Length</code>, <code>ST_Perimeter</code>, <code>ST_Distance</code></td></tr>
+    <tr><td style="padding:6px; border:1px solid #ddd;">Relationship</td><td style="padding:6px; border:1px solid #ddd;"><code>ST_Intersects</code>, <code>ST_Within</code>, <code>ST_Contains</code>, <code>ST_Touches</code></td></tr>
+    <tr><td style="padding:6px; border:1px solid #ddd;">Constructors</td><td style="padding:6px; border:1px solid #ddd;"><code>ST_MakePoint</code>, <code>ST_GeomFromText</code>, <code>ST_SetSRID</code></td></tr>
+    <tr><td style="padding:6px; border:1px solid #ddd;">Output</td><td style="padding:6px; border:1px solid #ddd;"><code>ST_AsText</code>, <code>ST_AsGeoJSON</code>, <code>ST_AsBinary</code></td></tr>
+</table>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Check the PostGIS reference for each function's units and argument order.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Check whether a measurement function returns units in the SRID’s units; for 4326 the result is in degrees, not metres.</p>
 </div>
+HTML;
+echo $topic_9_21;
+?>

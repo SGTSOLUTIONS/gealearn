@@ -1,89 +1,55 @@
-{{-- resources/views/learning/lessons/10-8-rest-api-fundamentals.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 10.8: REST API Fundamentals
+$topic_10_8 = <<<'HTML'
+<p>A REST API lets the browser work with data through simple web addresses and standard methods.</p>
 
-<p>
-    A REST API lets the browser work with data through simple web addresses and standard methods.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand REST principles and HTTP methods</li>
+    <li>Read REST URLs and methods</li>
     <li>Know common status codes</li>
-    <li>Understand query parameters and CORS</li>
+    <li>Understand CORS</li>
 </ul>
 
-<h2>Visual Guide: Common API Methods and Status Codes</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; font-size: 11px; padding: 15px;">
-    <!-- Left side: Code block -->
-    <div style="width: 48%; background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; font-family: monospace; font-size: 11px; line-height: 1.8; text-align: left; overflow-x: auto;">
-        <span style="color: #4fc1e9;">api.txt</span><br><br>
-        GET &nbsp;&nbsp;&nbsp;&nbsp;/api/wards &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list<br>
-        GET &nbsp;&nbsp;&nbsp;&nbsp;/api/wards/5 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;one ward<br>
-        POST &nbsp;&nbsp;&nbsp;/api/wards &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;create<br>
-        PUT &nbsp;&nbsp;&nbsp;&nbsp;/api/wards/5 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;update<br>
-        DELETE /api/wards/5 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;remove
-    </div>
+<h3>Methods and addresses</h3>
+<p>REST uses a URL for each kind of thing and an HTTP method for each action, so the same address can read, create, update or delete.</p>
 
-    <!-- Right side: The Table -->
-    <div style="width: 30%; display: flex; flex-direction: column; justify-content: center;">
-        <div style="text-align: center; font-weight: bold; margin-bottom: 8px; color: #005a70; font-size: 13px; padding-right: 20%;">Common status codes</div>
-        
-        <!-- Centered wrapper for the table to keep it compact -->
-        <div style="display: flex; justify-content: center; width: 100%;">
-            <table style=" border-collapse: collapse; text-align: center; font-family: sans-serif; font-size: 12px;">
-                <thead>
-                    <tr>
-                        <th style="background: #f07b24; color: white; padding: 8px 20px; border: 1px solid #e0e0e0; font-weight: bold;">code</th>
-                        <th style="background: #005a70; color: white; padding: 8px 30px; border: 1px solid #e0e0e0; font-weight: bold;">meaning</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #fdebd0;">200</td>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">OK</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #fdebd0;">201</td>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">Created</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #fdebd0;">400</td>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">Bad request</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #fdebd0;">401</td>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">Not logged in</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #fdebd0;">404</td>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">Not found</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #fdebd0;">500</td>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">Server error</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        
-        <div style="text-align: center; font-size: 11px; color: #d9534f; margin-top: 10px; padding-right: 20%;">the browser checks the code first</div>
-    </div>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">api.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>GET    /api/wards    list
+GET    /api/wards/5  one ward
+POST   /api/wards    create
+PUT    /api/wards/5  update
+DELETE /api/wards/5  remove</code></pre>
 </div>
 
-<p>
-    The diagram shows the API methods and status codes. A REST API uses URLs for things and HTTP methods for actions. GET reads, POST creates, PUT or PATCH updates, DELETE removes. Design clear URLs first: nouns for data, methods for actions. Query parameters, such as ?type=Urban, are used for filtering.
-</p>
+<h3>Common status codes</h3>
+<p>A status code is a number in every response that tells the browser whether the request worked, so it should be checked first.</p>
 
-<h2>Key Points (Q&A)</h2>
+<div style="border-radius:8px; overflow:hidden; margin:15px 0; border:1px solid #ddd;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#4a4a4a; color:white;">
+            <th style="padding:12px 15px; text-align:left; width:20%;">Code</th>
+            <th style="padding:12px 15px; text-align:left;">Meaning</th>
+        </tr>
+        <tr style="border-bottom:1px solid #ddd;"><td style="padding:12px 15px; background:#f5f7f9; font-weight:bold;">200</td><td style="padding:12px 15px; background:#f5f7f9;">OK</td></tr>
+        <tr><td style="padding:12px 15px; background:#ffffff; font-weight:bold;">201</td><td style="padding:12px 15px; background:#ffffff;">Created</td></tr>
+        <tr style="border-top:1px solid #ddd;"><td style="padding:12px 15px; background:#f5f7f9; font-weight:bold;">400</td><td style="padding:12px 15px; background:#f5f7f9;">Bad request</td></tr>
+        <tr><td style="padding:12px 15px; background:#ffffff; font-weight:bold;">401</td><td style="padding:12px 15px; background:#ffffff;">Not logged in</td></tr>
+        <tr style="border-top:1px solid #ddd;"><td style="padding:12px 15px; background:#f5f7f9; font-weight:bold;">404</td><td style="padding:12px 15px; background:#f5f7f9;">Not found</td></tr>
+        <tr><td style="padding:12px 15px; background:#ffffff; font-weight:bold;">500</td><td style="padding:12px 15px; background:#ffffff;">Server error</td></tr>
+    </table>
+</div>
+
+<h3>Formats and limits</h3>
+<p>APIs mostly exchange JSON, and a browser rule called CORS decides whether a page may call a server on another domain.</p>
 <ul>
-    <li><strong>What is an API?</strong> A set of addresses and rules that programs use to exchange data.</li>
-    <li><strong>Which methods are used?</strong> GET reads, POST creates, PUT or PATCH updates, DELETE removes.</li>
-    <li><strong>What are query parameters?</strong> Extras in the URL such as ?type=Urban, used for filtering.</li>
-    <li><strong>What is REST?</strong> A style of API that uses URLs for things and HTTP methods for actions.</li>
-    <li><strong>What format is used?</strong> Mostly JSON, and GeoJSON for features.</li>
-    <li><strong>What is CORS?</strong> A browser rule that blocks calls to another domain unless the server allows it.</li>
+    <li>Query parameters such as <code>?type=Urban</code> filter the data; GeoJSON carries the features.</li>
+    <li>CORS blocks calls to another domain unless the server allows it.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Design clear URLs first: nouns for data, methods for actions.</p>
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Design clear URLs first: nouns for data, methods for actions.</p>
 </div>
+HTML;
+echo $topic_10_8;
+?>

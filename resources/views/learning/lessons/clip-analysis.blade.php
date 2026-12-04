@@ -1,5 +1,5 @@
 <p>
-    Clip cuts the input layer to the shape of a mask layer, like a cookie cutter.
+    Clip is a GIS overlay operation that cuts one input layer using the boundary of another layer (mask layer), retaining only the features or portions of features that fall within the mask boundary.
 </p>
 
 <h3>Learning goals</h3>
@@ -32,6 +32,14 @@
     <li>Features crossing the mask edge are physically cut, not just selected.</li>
     <li>The raster version is Raster &gt; Extraction &gt; Clip Raster by Mask Layer.</li>
     <li>Smaller data makes every later tool run faster.</li>
+</ul>
+<h3>Example</h3>
+<ul>
+    <li>Clipping a road network layer using a village boundary to display only the roads located within that village.</li>
+</ul>
+<h3>Remember</h3>
+<ul>
+    <li>Clip = Input Layer + Mask Boundary = Selected Area Only.</li>
 </ul>
 
 <div class="tip">

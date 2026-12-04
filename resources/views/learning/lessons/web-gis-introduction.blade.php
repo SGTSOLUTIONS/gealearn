@@ -1,88 +1,55 @@
-{{-- resources/views/learning/lessons/10-1-web-gis-introduction.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 10.1: Web GIS Introduction
+$topic_10_1 = <<<'HTML'
+<p>Web GIS puts maps and spatial analysis in a web browser, so many people can use shared data without installing GIS software. It connects a browser client, a web server, and a spatial database to deliver live, interactive maps.</p>
 
-<p>
-    Web GIS puts maps and spatial analysis in a web browser, so many people can use shared data without installing GIS software.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand what Web GIS is and why it is useful</li>
-    <li>Compare desktop GIS with Web GIS</li>
-    <li>Identify the main parts of a Web GIS system</li>
+    <li>Say what Web GIS is</li>
+    <li>Name its main parts</li>
+    <li>Compare desktop and Web GIS</li>
 </ul>
 
-<h2>Visual Guide: Desktop GIS vs Web GIS</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; font-size: 11px;">
-    <!-- Left side: Code block -->
-    <div style="width: 48%; background: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 10px; line-height: 1.5; text-align: left; overflow-x: auto;">
-        <span style="color: #569cd6;">index.html</span><br><br>
-        &lt;<span style="color: #569cd6;">div</span> <span style="color: #9cdcfe;">id</span>=<span style="color: #ce9178;">"map"</span>&gt;&lt;/<span style="color: #569cd6;">div</span>&gt;<br>
-        &lt;<span style="color: #569cd6;">script</span>&gt;<br>
-        &nbsp;&nbsp;<span style="color: #569cd6;">const</span> map = L.map(<span style="color: #ce9178;">'map'</span>);<br>
-        &nbsp;&nbsp;map.setView([<span style="color: #b5cea8;">13.08</span>, <span style="color: #b5cea8;">80.27</span>], <span style="color: #b5cea8;">11</span>);<br>
-        &lt;/<span style="color: #569cd6;">script</span>&gt;
-    </div>
+<h3>A first web map</h3>
+<p>This short page builds a Leaflet map inside a browser: a div holds the map and a few lines of JavaScript centre it on a chosen place.</p>
 
-    <!-- Right side: The Table -->
-    <div style="width: 35%; display: flex; flex-direction: column; justify-content: center;">
-        <div style="text-align: left; font-weight: bold; margin-bottom: 8px; color: #005a70;">Desktop GIS vs Web GIS</div>
-        <table style="width: 100%; border-collapse: collapse; text-align: center; font-family: sans-serif;">
-            <thead>
-                <tr>
-                    <th style="background: #005a70; color: white; padding: 8px; border: 1px solid #e0e0e0; font-weight: normal;"></th>
-                    <th style="background: #005a70; color: white; padding: 8px; border: 1px solid #e0e0e0;">Desktop GIS</th>
-                    <th style="background: #f07b24; color: white; padding: 8px; border: 1px solid #e0e0e0;">Web GIS</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">Users</td>
-                    <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">one</td>
-                    <td style="padding: 8px; border: 1px solid #e0e0e0; background: #fdf0e0; font-weight: bold;">many</td>
-                </tr>
-                <tr>
-                    <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">Install</td>
-                    <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">needed</td>
-                    <td style="padding: 8px; border: 1px solid #e0e0e0; background: #fdf0e0; font-weight: bold;">none</td>
-                </tr>
-                <tr>
-                    <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">Data</td>
-                    <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">local files</td>
-                    <td style="padding: 8px; border: 1px solid #e0e0e0; background: #fdf0e0; font-weight: bold;">shared server</td>
-                </tr>
-                <tr>
-                    <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">Updates</td>
-                    <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">manual</td>
-                    <td style="padding: 8px; border: 1px solid #e0e0e0; background: #fdf0e0; font-weight: bold;">live</td>
-                </tr>
-            </tbody>
-        </table>
-        <div style="text-align: left; font-size: 10px; color: #d9534f; margin-top: 8px;">the browser is the GIS client</div>
-    </div>
+<div style="background:#1e1e1e; color:#d4d4d4; border-radius:6px; padding:12px; font-family:'Courier New', monospace; font-size:13px; overflow-x:auto; margin:15px 0;">
+    <div style="color:#6a9955; margin-bottom:6px;">index.html</div>
+    <div>&lt;<span style="color:#569cd6;">div</span> id=<span style="color:#ce9178;">"map"</span>&gt;&lt;/<span style="color:#569cd6;">div</span>&gt;</div>
+    <div>&lt;<span style="color:#569cd6;">script</span>&gt;</div>
+    <div><span style="color:#569cd6;">const</span> map = <span style="color:#dcdcaa;">L.map</span>(<span style="color:#ce9178;">'map'</span>);</div>
+    <div>map.<span style="color:#dcdcaa;">setView</span>([<span style="color:#b5cea8;">13.08</span>, <span style="color:#b5cea8;">80.27</span>], <span style="color:#b5cea8;">11</span>);</div>
+    <div>&lt;/<span style="color:#569cd6;">script</span>&gt;</div>
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Browser client</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Web server</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Spatial database (PostGIS)</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Map server (optional)</div>
+<h3>Desktop GIS vs Web GIS</h3>
+<p>Desktop GIS is an installed program used by one person, while Web GIS runs in the browser as a shared service for many users at once.</p>
+
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Criteria</th>
+            <th style="padding:10px; text-align:left;">Desktop GIS</th>
+            <th style="padding:10px; text-align:left;">Web GIS</th>
+        </tr>
+        <tr><td style="padding:10px;">Users</td><td style="padding:10px;">One</td><td style="padding:10px;">Many</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">Install</td><td style="padding:10px;">Needed</td><td style="padding:10px;">None</td></tr>
+        <tr><td style="padding:10px;">Data</td><td style="padding:10px;">Local files</td><td style="padding:10px;">Shared server</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">Updates</td><td style="padding:10px;">Manual</td><td style="padding:10px;">Live</td></tr>
+    </table>
 </div>
 
-<p>
-    The diagram shows the difference between desktop GIS and Web GIS. Web GIS is best for sharing and simple tools; desktop GIS stays best for heavy analysis. Data lives in a spatial database such as PostGIS, served to the browser as GeoJSON or map services.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Parts and skills</h3>
+<p>A Web GIS is built from a few cooperating parts, and a small set of web skills is enough to build and run one, from the first page to the live service.</p>
 <ul>
-    <li><strong>What is Web GIS?</strong> GIS delivered through the web: maps, data, and tools used in a browser.</li>
-    <li><strong>Why use Web GIS?</strong> Easy sharing, no installation, one up-to-date copy of the data.</li>
-    <li><strong>Is it replacing desktop GIS?</strong> No. Desktop GIS stays best for heavy analysis; Web GIS is best for sharing and simple tools.</li>
-    <li><strong>What are its main parts?</strong> A browser client, a web server, a spatial database, and often a map server.</li>
-    <li><strong>Which skills do I need?</strong> HTML, CSS, JavaScript, a server language such as PHP, and SQL.</li>
-    <li><strong>Where does the data live?</strong> In a spatial database such as PostGIS, served to the browser as GeoJSON or map services.</li>
+    <li><strong>Parts</strong> – a browser client, a web server, a spatial database and often a map server.</li>
+    <li><strong>Skills</strong> – HTML, CSS, JavaScript, a server language such as PHP, and SQL.</li>
+    <li>Desktop GIS stays best for heavy analysis; Web GIS is best for sharing and simple tools.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Start with a small web map that shows one layer, then add features step by step.</p>
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Start with a small web map that shows one layer, then add features step by step.</p>
 </div>
+HTML;
+echo $topic_10_1;
+?>

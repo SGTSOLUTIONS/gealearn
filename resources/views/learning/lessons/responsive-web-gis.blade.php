@@ -1,68 +1,60 @@
-{{-- resources/views/learning/lessons/10-22-responsive-web-gis.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 10.22: Responsive Web GIS
+$topic_10_22 = <<<'HTML'
+<p>A responsive web map works well on phones, tablets and desktops, where the screen size and the way the user interacts change.</p>
 
-<p>
-    A responsive Web GIS works well on phones, tablets, and desktops.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Use media queries and viewport tags</li>
-    <li>Design for touch screens</li>
-    <li>Test on real devices</li>
+    <li>Use media queries</li>
+    <li>Adapt the map and controls</li>
+    <li>Resize the map after layout changes</li>
 </ul>
 
-<h2>Visual Guide: One App, Three Screens</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; font-size: 11px;">
-    <!-- Left side: Code block -->
-    <div style="width: 48%; background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; font-family: monospace; font-size: 11px; line-height: 1.8; text-align: left; overflow-x: auto;">
-        <span style="color: #4fc1e9;">responsive.css</span><br><br>
-        &lt;<span style="color: #569cd6;">meta</span> <span style="color: #9cdcfe;">name</span>=<span style="color: #ce9178;">"viewport"</span><br>
-        &nbsp;&nbsp;<span style="color: #9cdcfe;">content</span>=<span style="color: #ce9178;">"width=device-width,</span><br>
-        &nbsp;&nbsp;<span style="color: #ce9178;">initial-scale=1"</span>&gt;<br><br>
-        <span style="color: #569cd6;">@media</span> (max-width: <span style="color: #b5cea8;">600px</span>) {<br>
-        &nbsp;&nbsp;<span style="color: #d7ba7d;">#sidebar</span> { <span style="color: #9cdcfe;">display</span>: <span style="color: #ce9178;">none</span>; }<br>
-        &nbsp;&nbsp;<span style="color: #d7ba7d;">#map</span> { <span style="color: #9cdcfe;">height</span>: <span style="color: #b5cea8;">70vh</span>; }<br>
-        }
-    </div>
+<h3>A responsive rule</h3>
+<p>Media queries apply CSS only on screens of a certain size, so the same page can stack its panels on a phone and place them beside the map on a desktop.</p>
 
-    <!-- Right side: Visual Boxes -->
-    <div style="width: 48%; display: flex; flex-direction: column; justify-content: center;">
-        <div style="text-align: center; font-weight: bold; margin-bottom: 8px; color: #005a70; font-size: 13px;">One app, three screens</div>
-        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #005a70; padding: 10px;">
-                <strong style="color: #005a70;">Phone</strong><br><span style="color: #666;">full-width map, panel hidden</span>
-            </div>
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #f07b24; padding: 10px;">
-                <strong style="color: #005a70;">Tablet</strong><br><span style="color: #666;">map with slide-over panel</span>
-            </div>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">responsive.css</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>@media (max-width: 600px) {
+  #map { height: 60vh; }
+  #panel { width: 100%; }
+}</code></pre>
+</div>
+
+<h3>What changes with size</h3>
+<p>On small screens, the map, the panels and the controls all need to shrink or move so that the user can still reach the information.</p>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Layout</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Stack panels on mobile.</p>
         </div>
-        <div style="display: flex; justify-content: space-between;">
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #f07b24; padding: 10px;">
-                <strong style="color: #005a70;">Desktop</strong><br><span style="color: #666;">sidebar and map side by side</span>
-            </div>
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #005a70; padding: 10px;">
-                <strong style="color: #005a70;">Touch</strong><br><span style="color: #666;">large buttons, pinch zoom</span>
-            </div>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Map size</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Use vh units, not fixed px.</p>
         </div>
-        <div style="text-align: center; font-size: 11px; color: #d9534f; margin-top: 10px;">design small first</div>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Touch</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Bigger buttons for fingers.</p>
+        </div>
     </div>
 </div>
 
-<p>
-    The diagram shows how one app adapts to three screens. The viewport meta tag makes phones use the real screen width. A media query is a CSS rule that applies only at certain sizes, e.g. @media (max-width: 600px). Use Flexbox, grid, and relative units (%, vh, rem). Test on a real phone: it is the fastest way to find layout problems.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>After a resize</h3>
 <ul>
-    <li><strong>What does responsive mean?</strong> The layout adapts to the screen size.</li>
-    <li><strong>What is the viewport tag?</strong> A meta tag that makes phones use the real screen width.</li>
-    <li><strong>What is a media query?</strong> A CSS rule that applies only at certain sizes, e.g. @media (max-width: 600px).</li>
-    <li><strong>Which CSS tools help?</strong> Flexbox, grid, and relative units (%, vh, rem).</li>
-    <li><strong>What matters on touch screens?</strong> Big tap targets and no hover-only features.</li>
-    <li><strong>How do I test?</strong> Use the browser's device mode and a real phone.</li>
+    <li>Call map.invalidateSize() after the map container changes size; otherwise tiles may draw in the wrong place.</li>
+    <li>Test on a real phone, not only in the browser's device emulator.</li>
+    <li>Keep controls large enough to tap and avoid hover-only interactions on touch devices.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Test on a real phone: it is the fastest way to find layout problems.</p>
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> If the map looks grey after a panel opens, call invalidateSize() once the panel has finished opening.</p>
 </div>
+HTML;
+echo $topic_10_22;
+?>

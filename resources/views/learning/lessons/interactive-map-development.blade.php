@@ -1,62 +1,63 @@
-{{-- resources/views/learning/lessons/10-13-interactive-map-development.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 10.13: Interactive Map Development
+$topic_10_13 = <<<'HTML'
+<p>Interactive maps react to the user: clicks, hovering, zooming and choosing options.</p>
 
-<p>
-    Interactive maps react to the user: clicks, hovering, zooming, and choosing options.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand event handlers</li>
-    <li>Know common map events</li>
-    <li>Get clicked locations and show information</li>
+    <li>Handle map events</li>
+    <li>Read the clicked location</li>
+    <li>Show popups</li>
 </ul>
 
-<h2>Visual Guide: How an Interaction Works</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; font-size: 11px;">
-    <div style="width: 48%; background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; font-family: monospace; font-size: 11px; line-height: 1.8; text-align: left; overflow-x: auto;">
-        <span style="color: #4fc1e9;">interact.js</span><br><br>
-        map.on(<span style="color: #ce9178;">'click'</span>, e =&gt; {<br>
-        &nbsp;&nbsp;L.marker(e.latlng).addTo(map)<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;.bindPopup(<span style="color: #ce9178;">'Clicked here'</span>)<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;.openPopup();<br>
-        });<br><br>
-        map.on(<span style="color: #ce9178;">'zoomend'</span>, () =&gt; {<br>
-        &nbsp;&nbsp;console.log(map.getZoom());<br>
-        });
-    </div>
+<h3>Reacting to clicks and zoom</h3>
+<p>An event handler is a function that runs when something happens on the map, such as a click or the end of a zoom, and it can change what the map shows.</p>
 
-    <div style="width: 48%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #f4f7f6; padding: 10px; border-radius: 6px;">
-        <div style="text-align: center; font-weight: bold; margin-bottom: 8px; color: #005a70; font-size: 13px;">How an interaction works</div>
-        <div style="width: 90%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #f07b24; padding: 10px; margin-bottom: 4px; text-align: center;">
-            <strong style="color: #005a70;">User action</strong><br><span style="color: #666;">click, hover, zoom</span>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">interact.js</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>map.on('click', e =&gt; {
+  L.marker(e.latlng).addTo(map)
+  .bindPopup('Clicked here').openPopup();
+});
+map.on('zoomend', () =&gt; {
+  console.log(map.getZoom());
+});</code></pre>
+</div>
+
+<h3>How an interaction works</h3>
+<p>Every interaction follows the same pattern: the user acts, the map fires an event, and your handler function then changes the map in response.</p>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">User action</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Click, hover, zoom.</p>
         </div>
-        <div style="color: #f07b24; font-size: 16px; line-height: 1;">&darr;</div>
-        <div style="width: 90%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #005a70; padding: 10px; margin-bottom: 4px; text-align: center;">
-            <strong style="color: #005a70;">Event handler</strong><br><span style="color: #666;">your function runs</span>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Event handler</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Your function runs.</p>
         </div>
-        <div style="color: #f07b24; font-size: 16px; line-height: 1;">&darr;</div>
-        <div style="width: 90%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #005a70; padding: 10px; text-align: center;">
-            <strong style="color: #005a70;">Map updates</strong><br><span style="color: #666;">marker, popup, new layer</span>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Map updates</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Marker, popup, new layer.</p>
         </div>
-        <div style="text-align: center; font-size: 11px; color: #d9534f; margin-top: 10px;">listen, then change the map</div>
     </div>
 </div>
 
-<p>
-    The diagram shows how an interaction works. The user acts, an event handler runs, and the map updates. Keep interactions simple: one clear action per click. Use map.flyTo(...) or map.fitBounds(...) to move the view by code. Use built-in controls (zoom, scale) or build your own buttons.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Events and controls</h3>
+<p>Maps fire many kinds of events, and built-in controls or your own buttons let users change the view, show popups and reach the information they need.</p>
 <ul>
-    <li><strong>What is an event handler?</strong> A function that runs when something happens, such as map.on("click", fn).</li>
-    <li><strong>Which events are common?</strong> click, mouseover, zoomend, moveend, and layer events.</li>
-    <li><strong>How do I get the clicked location?</strong> e.latlng in Leaflet; e.coordinate in OpenLayers.</li>
-    <li><strong>How do I show information?</strong> With popups or tooltips bound to a layer.</li>
-    <li><strong>How do I move the view by code?</strong> map.flyTo(...) or map.fitBounds(...).</li>
-    <li><strong>How do I add controls?</strong> Use built-in controls (zoom, scale) or build your own buttons.</li>
+    <li>Common events: click, mouseover, zoomend, moveend; the clicked place is e.latlng (Leaflet) or e.coordinate (OpenLayers).</li>
+    <li>Move the view with map.flyTo(...) or map.fitBounds(...); show information with popups or tooltips.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Keep interactions simple: one clear action per click.</p>
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Keep interactions simple: one clear action per click.</p>
 </div>
+HTML;
+echo $topic_10_13;
+?>

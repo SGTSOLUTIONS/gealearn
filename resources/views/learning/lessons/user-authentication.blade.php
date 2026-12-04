@@ -1,67 +1,62 @@
-{{-- resources/views/learning/lessons/10-19-user-authentication.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 10.19: User Authentication
+$topic_10_19 = <<<'HTML'
+<p>Authentication proves who the user is, so that private maps and editing tools are only available to the right people.</p>
 
-<p>
-    Authentication proves who the user is, usually with a username and password.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand login steps</li>
-    <li>Store passwords safely</li>
-    <li>Use sessions or tokens</li>
+    <li>Explain login and sessions</li>
+    <li>Hash passwords safely</li>
+    <li>Protect pages and APIs</li>
 </ul>
 
-<h2>Visual Guide: Login Step by Step</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; font-size: 11px;">
-    <!-- Left side: Code block -->
-    <div style="width: 48%; background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; font-family: monospace; font-size: 11px; line-height: 1.8; text-align: left; overflow-x: auto;">
-        <span style="color: #4fc1e9;">login.php</span><br><br>
-        <span style="color: #9cdcfe;">$ok</span> = <span style="color: #dcdcaa;">password_verify</span>(<span style="color: #9cdcfe;">$pass</span>, <span style="color: #9cdcfe;">$hash</span>);<br><br>
-        <span style="color: #569cd6;">if</span> (<span style="color: #9cdcfe;">$ok</span>) {<br>
-        &nbsp;&nbsp;<span style="color: #dcdcaa;">session_start</span>();<br>
-        &nbsp;&nbsp;<span style="color: #9cdcfe;">$_SESSION</span>[<span style="color: #ce9178;">'user'</span>] = <span style="color: #9cdcfe;">$id</span>;<br>
-        } <span style="color: #569cd6;">else</span> {<br>
-        &nbsp;&nbsp;<span style="color: #dcdcaa;">http_response_code</span>(<span style="color: #b5cea8;">401</span>);<br>
-        }
-    </div>
+<h3>A login handler</h3>
+<p>The server looks up the user, checks the password against the stored hash, and starts a session so that later requests can identify the user.</p>
 
-    <!-- Right side: Visual Boxes -->
-    <div style="width: 48%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #f4f7f6; padding: 10px; border-radius: 6px;">
-        <div style="text-align: center; font-weight: bold; margin-bottom: 8px; color: #005a70; font-size: 13px;">Login step by step</div>
-        <div style="width: 90%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #f07b24; padding: 10px; margin-bottom: 4px; text-align: center;">
-            <strong style="color: #005a70;">Login form</strong><br><span style="color: #666;">username and password</span>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">login.php</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>&lt;?php
+session_start();
+$hash = get_user_hash($_POST['user']);
+if (password_verify($_POST['pass'], $hash)) {
+  $_SESSION['user'] = $_POST['user'];
+}</code></pre>
+</div>
+
+<h3>Login parts</h3>
+<p>Authentication has a few moving parts: the login form, the password check and the session that remembers the logged-in user.</p>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Login form</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Sends user and password.</p>
         </div>
-        <div style="color: #f07b24; font-size: 16px; line-height: 1;">&darr;</div>
-        <div style="width: 90%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #005a70; padding: 10px; margin-bottom: 4px; text-align: center;">
-            <strong style="color: #005a70;">Server check</strong><br><span style="color: #666;">compare with the stored hash</span>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Hash check</div>
+        <div style="padding:15px; text-align:center;">
+            <p>password_verify.</p>
         </div>
-        <div style="color: #f07b24; font-size: 16px; line-height: 1;">&darr;</div>
-        <div style="width: 90%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #005a70; padding: 10px; margin-bottom: 4px; text-align: center;">
-            <strong style="color: #005a70;">Session or token</strong><br><span style="color: #666;">issued if correct</span>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Session</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Remembers the user.</p>
         </div>
-        <div style="color: #f07b24; font-size: 16px; line-height: 1;">&darr;</div>
-        <div style="width: 90%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #f07b24; padding: 10px; text-align: center;">
-            <strong style="color: #005a70;">Later requests</strong><br><span style="color: #666;">carry the session</span>
-        </div>
-        <div style="text-align: center; font-size: 11px; color: #d9534f; margin-top: 10px;">over HTTPS only</div>
     </div>
 </div>
 
-<p>
-    The diagram shows the login steps. Always store passwords as salted hashes, e.g. password_hash() in PHP; never as plain text. Use HTTPS to encrypt passwords and sessions on the network. Never build your own encryption; use the framework's tested functions. Rate limits, strong password rules, and optional two-factor login also help.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Do it safely</h3>
 <ul>
-    <li><strong>What is authentication?</strong> Checking that a user is who they claim to be.</li>
-    <li><strong>How should passwords be stored?</strong> Only as salted hashes, e.g. password_hash() in PHP; never as plain text.</li>
-    <li><strong>What is a session?</strong> Server-side data linked to the user by a cookie.</li>
-    <li><strong>What is a token?</strong> A signed string, such as a JWT, sent with each API request.</li>
-    <li><strong>Why use HTTPS?</strong> It encrypts passwords and sessions on the network.</li>
-    <li><strong>What else helps?</strong> Rate limits, strong password rules, and optional two-factor login.</li>
+    <li>Never store plain passwords; use password_hash and password_verify.</li>
+    <li>Check the session at the top of every protected page and API route.</li>
+    <li>Use HTTPS and set the cookie flags HttpOnly and Secure.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Never build your own encryption; use the framework's tested functions.</p>
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Return a generic "login failed" message; never reveal whether the username exists.</p>
 </div>
+HTML;
+echo $topic_10_19;
+?>

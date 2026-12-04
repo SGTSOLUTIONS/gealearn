@@ -1,64 +1,60 @@
-{{-- resources/views/learning/lessons/9-17-postgis-installation.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 9.17: PostGIS Installation
+$topic_9_17 = <<<'HTML'
+<p>PostGIS is an extension that adds spatial data types, indexes and functions to PostgreSQL. After installing PostgreSQL, enable PostGIS in each spatial database with CREATE EXTENSION.</p>
 
-<p>
-    PostGIS is the extension that adds spatial types, functions, and indexes to PostgreSQL.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Install PostGIS on Windows and Linux</li>
-    <li>Enable it in a database</li>
-    <li>Verify the installation</li>
+    <li>Install PostGIS</li>
+    <li>Enable the extension</li>
+    <li>Check the version</li>
+    <li>Know platform notes</li>
 </ul>
 
-<h2>Visual Guide: Four Steps to a Spatial Database</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
+<h3>Visual Guide: Installation steps</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
         <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Install PostgreSQL</div>
-        <div style="padding: 6px; background: #fff;">installer or package manager</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Server and client tools.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
         <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Install PostGIS</div>
-        <div style="padding: 6px; background: #fff;">Stack Builder or apt</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Via package manager or installer.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 CREATE EXTENSION</div>
-        <div style="padding: 6px; background: #fff;">once per database</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Enable extension</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">CREATE EXTENSION postgis;</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Test</div>
-        <div style="padding: 6px; background: #fff;">PostGIS_Version()</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Verify</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">SELECT PostGIS_Version();</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
-    &larr; Base &rarr; Extension &rarr; Enable &rarr; Verify &rarr;
+<h3>SQL Query</h3>
+<div style="background:#1e1e1e; color:#d4d4d4; border-radius:6px; padding:12px; font-family:'Courier New', monospace; font-size:12px; overflow-x:auto; margin:15px 0;">
+    <div style="color:#6a9955; margin-bottom:6px;">-- enable_postgis.sql</div>
+    <div><span style="color:#569cd6;">CREATE EXTENSION IF NOT EXISTS</span> postgis;</div>
+    <div><span style="color:#569cd6;">SELECT</span> <span style="color:#dcdcaa;">PostGIS_Version</span>();</div>
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">CREATE EXTENSION postgis;</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">SELECT PostGIS_Version();</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">postgis_raster, postgis_topology</div>
-</div>
-
-<p>
-    The diagram shows the four steps. Run CREATE EXTENSION in every new database; it does not carry over. On Windows, use Stack Builder. On Linux, install the postgis package that matches your PostgreSQL version. Test with SELECT PostGIS_Version().
-</p>
-
-<h2>Key Points (Q&A)</h2>
-<ul>
-    <li><strong>What is PostGIS?</strong> An extension that adds geometry types, spatial functions, and indexes to PostgreSQL.</li>
-    <li><strong>How do I install it on Windows?</strong> Run the PostgreSQL installer, then add PostGIS through Stack Builder.</li>
-    <li><strong>How do I install it on Linux?</strong> Install the postgis package that matches your PostgreSQL version.</li>
-    <li><strong>How do I enable it?</strong> CREATE EXTENSION postgis; once in each database.</li>
-    <li><strong>How do I check it works?</strong> SELECT PostGIS_Version();</li>
-    <li><strong>Are there other extensions?</strong> postgis_raster and postgis_topology add raster and topology.</li>
-</ul>
+<h3>Platform notes</h3>
+<table style="border-collapse: collapse; width: 100%; font-size: 12px; margin: 15px 0;">
+    <tr style="background:#282A35; color:#fff;"><th style="padding:6px; border:1px solid #ddd; text-align:left;">Platform</th><th style="padding:6px; border:1px solid #ddd; text-align:left;">Common install</th></tr>
+    <tr><td style="padding:6px; border:1px solid #ddd;">Windows</td><td style="padding:6px; border:1px solid #ddd;">PostgreSQL installer includes PostGIS option (Stack Builder).</td></tr>
+    <tr><td style="padding:6px; border:1px solid #ddd;">Ubuntu</td><td style="padding:6px; border:1px solid #ddd;"><code>sudo apt install postgis postgresql-16-postgis-3</code></td></tr>
+    <tr><td style="padding:6px; border:1px solid #ddd;">macOS</td><td style="padding:6px; border:1px solid #ddd;">Postgres.app or Homebrew.</td></tr>
+    <tr><td style="padding:6px; border:1px solid #ddd;">Linux</td><td style="padding:6px; border:1px solid #ddd;">Install the postgis package that matches your PostgreSQL version</td></tr>
+    <tr><td style="padding:6px; border:1px solid #ddd;">Each database</td><td style="padding:6px; border:1px solid #ddd;">CREATE EXTENSION postgis; once in every database</td></tr>
+    <tr><td style="padding:6px; border:1px solid #ddd;">Other extensions</td><td style="padding:6px; border:1px solid #ddd;">postgis_raster and postgis_topology add raster and topology</td></tr>
+</table>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Run CREATE EXTENSION in every new database; it does not carry over.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Enable PostGIS in every new spatial database; it must be created once per database, not once per server.</p>
 </div>
+HTML;
+echo $topic_9_17;
+?>

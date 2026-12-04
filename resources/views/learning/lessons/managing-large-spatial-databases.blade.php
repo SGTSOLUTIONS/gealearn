@@ -1,64 +1,58 @@
-{{-- resources/views/learning/lessons/9-25-managing-large-databases.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 9.25: Managing Large Spatial Databases
+$topic_9_25 = <<<'HTML'
+<p>Large spatial databases need planning: partition big tables, vacuum regularly, keep statistics fresh and use appropriate storage. These practices keep queries fast as data grows.</p>
 
-<p>
-    Big databases need backups, sensible storage, user control, and monitoring.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Back up and restore databases</li>
-    <li>Partition and archive old data</li>
-    <li>Control access and monitor performance</li>
+    <li>Partition large tables</li>
+    <li>Run VACUUM and ANALYZE</li>
+    <li>Manage storage and backups</li>
+    <li>Monitor performance</li>
 </ul>
 
-<h2>Visual Guide: Looking After a Large Database</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Backup</div>
-        <div style="padding: 6px; background: #fff;">pg_dump, on a schedule</div>
+<h3>Visual Guide: Managing large databases</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Partition</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Split by region or date.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Partition</div>
-        <div style="padding: 6px; background: #fff;">split huge tables</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">VACUUM / ANALYZE</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Reclaim space, refresh statistics.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Archive</div>
-        <div style="padding: 6px; background: #fff;">move old data out</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Indexes</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Spatial + attribute indexes.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">Monitor</div>
-        <div style="padding: 6px; background: #fff;">size and slow queries</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">Backups</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Regular pg_dump + WAL.</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
-    &larr; Protect &rarr; Split &rarr; Clean &rarr; Watch &rarr;
+<h3>SQL Query</h3>
+<div style="background:#1e1e1e; color:#d4d4d4; border-radius:6px; padding:12px; font-family:'Courier New', monospace; font-size:12px; overflow-x:auto; margin:15px 0;">
+    <div style="color:#6a9955; margin-bottom:6px;">-- manage_large.sql</div>
+    <div><span style="color:#569cd6;">VACUUM ANALYZE</span> wards;</div>
+    <div><span style="color:#569cd6;">CREATE TABLE</span> schools_2026 <span style="color:#569cd6;">PARTITION OF</span> schools</div>
+    <div><span style="color:#569cd6;">FOR VALUES FROM</span> ('2026-01-01') <span style="color:#569cd6;">TO</span> ('2027-01-01');</div>
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">pg_dump -Fc gisdb &gt; gisdb.dump</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">pg_size_pretty(pg_total_relation_size())</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">GRANT for user control</div>
-</div>
-
-<p>
-    The diagram shows the key tasks for managing large databases. Test restoring a backup: an untested backup is not a backup. Partitioning splits a huge table into parts by region or date with PARTITION BY. Keep the original geometry and store simplified copies (ST_Simplify) for display. Replication copies data to a standby server for safety and extra read capacity.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Best practices</h3>
 <ul>
-    <li><strong>How do I back up?</strong> pg_dump for one database, pg_dumpall for all; schedule it.</li>
-    <li><strong>What is partitioning?</strong> Splitting a huge table into parts by region or date with PARTITION BY.</li>
-    <li><strong>How do I check table size?</strong> pg_size_pretty(pg_total_relation_size('wards'))</li>
-    <li><strong>How do I control access?</strong> Create roles and use GRANT; give most users read-only access.</li>
-    <li><strong>How do I handle heavy geometry?</strong> Keep the original and store simplified copies (ST_Simplify) for display.</li>
-    <li><strong>What is replication?</strong> A standby server copies the data for safety and extra read capacity.</li>
+    <li>Partition very large tables by time or region to keep queries and maintenance manageable.</li>
+    <li>Run <code>VACUUM ANALYZE</code> after big loads and deletes.</li>
+    <li>Monitor slow queries and add indexes only where needed.</li>
+    <li>Test restore procedures; a backup is only useful if it restores.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Test restoring a backup: an untested backup is not a backup.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Load data in batches and wrap large loads in transactions; avoid loading millions of rows in a single uncommitted transaction.</p>
 </div>
+HTML;
+echo $topic_9_25;
+?>

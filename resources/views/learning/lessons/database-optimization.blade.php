@@ -1,69 +1,60 @@
-{{-- resources/views/learning/lessons/9-26-database-optimization.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 9.26: Database Optimization
+$topic_9_26 = <<<'HTML'
+<p>Optimization makes queries and the database run faster. Main levers: good schema design, proper indexes, efficient SQL, fresh statistics and appropriate hardware settings.</p>
 
-<p>
-    Optimization finds why a query is slow and fixes it, usually with an index or a rewrite.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Use EXPLAIN ANALYZE to diagnose slow queries</li>
-    <li>Understand VACUUM and ANALYZE</li>
-    <li>Apply good query habits</li>
+    <li>Read EXPLAIN plans</li>
+    <li>Improve slow queries</li>
+    <li>Use indexes wisely</li>
+    <li>Keep statistics fresh</li>
 </ul>
 
-<h2>Visual Guide: The Tuning Loop</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 18%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Slow Query</div>
-        <div style="padding: 6px; background: #fff;">note the time</div>
+<h3>Visual Guide: Optimization checklist</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Explain</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Find the slow step.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">EXPLAIN ANALYZE</div>
-        <div style="padding: 6px; background: #fff;">read the plan</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Index</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Add for filtered/joined columns.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Fix</div>
-        <div style="padding: 6px; background: #fff;">add index or rewrite</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Rewrite</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Avoid SELECT *, use LIMIT, pre-filter.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">VACUUM ANALYZE</div>
-        <div style="padding: 6px; background: #fff;">refresh statistics</div>
-    </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">Re-test</div>
-        <div style="padding: 6px; background: #fff;">compare the time</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">Analyze</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Refresh statistics.</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
-    &larr; Measure &rarr; Diagnose &rarr; Fix &rarr; Refresh &rarr; Verify &rarr;
+<h3>SQL Query</h3>
+<div style="background:#1e1e1e; color:#d4d4d4; border-radius:6px; padding:12px; font-family:'Courier New', monospace; font-size:12px; overflow-x:auto; margin:15px 0;">
+    <div style="color:#6a9955; margin-bottom:6px;">-- optimize.sql</div>
+    <div><span style="color:#569cd6;">EXPLAIN ANALYZE</span></div>
+    <div><span style="color:#569cd6;">SELECT</span> name, pop</div>
+    <div><span style="color:#569cd6;">FROM</span> wards</div>
+    <div><span style="color:#569cd6;">WHERE</span> pop &gt; 5000</div>
+    <div><span style="color:#569cd6;">ORDER BY</span> pop <span style="color:#569cd6;">DESC</span>;</div>
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Seq Scan on big table = add index</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">VACUUM reclaims space</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">ANALYZE updates statistics</div>
-</div>
-
-<p>
-    The diagram shows the tuning loop. EXPLAIN ANALYZE shows the plan and the real run time. A Seq Scan on a big table means the whole table is read: add an index or fix the query. Measure before you tune: change one thing at a time and time it again. Keep one SRID so rows are not transformed on the fly; simplify heavy geometries.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Optimization notes</h3>
 <ul>
-    <li><strong>What is the first step?</strong> EXPLAIN ANALYZE shows the plan and the real run time.</li>
-    <li><strong>What does Seq Scan on a big table mean?</strong> The whole table is read: add an index or fix the query.</li>
-    <li><strong>What do VACUUM and ANALYZE do?</strong> VACUUM reclaims space; ANALYZE updates the statistics the planner uses.</li>
-    <li><strong>Which query habits help?</strong> Select only needed columns, filter early, avoid functions on indexed columns.</li>
-    <li><strong>Which settings matter?</strong> shared_buffers and work_mem in postgresql.conf.</li>
-    <li><strong>Which GIS habits help?</strong> Keep one SRID so rows are not transformed on the fly; simplify heavy geometries.</li>
+    <li>Read <code>EXPLAIN ANALYZE</code> output to see if an index is used or a sequential scan happens.</li>
+    <li>Select only needed columns; geometry columns are large.</li>
+    <li>Filter with <code>WHERE</code> before joining or aggregating when possible.</li>
+    <li>Keep statistics fresh with <code>ANALYZE</code>; the planner depends on them.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Measure before you tune: change one thing at a time and time it again.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Optimize queries, not just indexes; a small SQL rewrite often beats adding another index.</p>
 </div>
+HTML;
+echo $topic_9_26;
+?>

@@ -1,64 +1,62 @@
-{{-- resources/views/learning/lessons/9-23-spatial-queries.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 9.23: Spatial Queries
+$topic_9_23 = <<<'HTML'
+<p>Spatial queries use spatial functions in WHERE, SELECT or JOIN to answer location questions: Which schools are inside a ward? Which roads cross a flood zone? How far is each point from a station?</p>
 
-<p>
-    Spatial queries ask questions about location: what is inside, near, touching, or closest.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Write queries for inside, near, touching, and nearest</li>
-    <li>Use ST_DWithin for distance queries</li>
-    <li>Count features per polygon</li>
+    <li>Write spatial filter queries</li>
+    <li>Use ST_Within, ST_Intersects and ST_DWithin</li>
+    <li>Combine spatial and attribute filters</li>
+    <li>Return readable geometry</li>
 </ul>
 
-<h2>Visual Guide: Typical Spatial Questions</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Inside?</div>
-        <div style="padding: 6px; background: #fff;">ST_Within, ST_Contains</div>
+<h3>Visual Guide: Common spatial questions</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Inside</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Schools within a ward.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Touching?</div>
-        <div style="padding: 6px; background: #fff;">ST_Intersects</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Intersects</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Roads crossing a flood zone.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Near?</div>
-        <div style="padding: 6px; background: #fff;">ST_DWithin</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Within distance</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Points within 1 km of a station.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">Nearest?</div>
-        <div style="padding: 6px; background: #fff;">ORDER BY a &lt;-&gt; b LIMIT 1</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">Nearest</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Closest school to each ward centre.</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
-    &larr; Containment &rarr; Intersection &rarr; Distance &rarr; Ordering &rarr;
+<h3>SQL Query</h3>
+<div style="background:#1e1e1e; color:#d4d4d4; border-radius:6px; padding:12px; font-family:'Courier New', monospace; font-size:12px; overflow-x:auto; margin:15px 0;">
+    <div style="color:#6a9955; margin-bottom:6px;">-- spatial_queries.sql</div>
+    <div><span style="color:#569cd6;">SELECT</span> s.name, w.name</div>
+    <div><span style="color:#569cd6;">FROM</span> schools s</div>
+    <div><span style="color:#569cd6;">JOIN</span> wards w <span style="color:#569cd6;">ON</span> <span style="color:#dcdcaa;">ST_Within</span>(s.geom, w.geom);</div>
+    <div style="margin-top:6px;"><span style="color:#569cd6;">SELECT</span> name</div>
+    <div><span style="color:#569cd6;">FROM</span> stations</div>
+    <div><span style="color:#569cd6;">WHERE</span> <span style="color:#dcdcaa;">ST_DWithin</span>(geog,</div>
+    <div>&nbsp;&nbsp;<span style="color:#dcdcaa;">ST_GeogFromText</span>('POINT(0 0)'), 1000);</div>
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">ST_Within(point, polygon)</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">ST_DWithin(a, b, 500)</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Most use the spatial index</div>
-</div>
-
-<p>
-    The diagram shows typical spatial questions. Use ST_DWithin, not ST_Distance, in WHERE: it can use the index. The units for the distance (e.g., 500) are the SRID's units: metres in a projected CRS, degrees in 4326 geometry. To count features per polygon, join with ST_Within, then GROUP BY the polygon.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Patterns</h3>
 <ul>
-    <li><strong>How do I find points in a polygon?</strong> ST_Within(point, polygon) or ST_Contains(polygon, point).</li>
-    <li><strong>How do I find features within a distance?</strong> ST_DWithin(a, b, 500); it uses the index, unlike ST_Distance in WHERE.</li>
-    <li><strong>How do I find the nearest feature?</strong> ORDER BY a.geom &lt;-&gt; b.geom LIMIT 1</li>
-    <li><strong>What does ST_Intersects test?</strong> Whether two geometries share any space.</li>
-    <li><strong>How do I count features per polygon?</strong> Join with ST_Within, then GROUP BY the polygon.</li>
-    <li><strong>Which units does 500 use?</strong> The SRID's units: metres in a projected CRS, degrees in 4326 geometry.</li>
+    <li>Use <code>ST_Within(child.geom, parent.geom)</code> for "inside" questions.</li>
+    <li>Use <code>ST_DWithin(geog, geog, metres)</code> for radius searches.</li>
+    <li>Combine spatial and attribute filters with AND to reduce work.</li>
+    <li>Return <code>ST_AsText(geom)</code> or <code>ST_AsGeoJSON(geom)</code> for readable output.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Use ST_DWithin, not ST_Distance, in WHERE: it can use the index.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> For radius searches in metres, use geography or a projected geometry with metre units.</p>
 </div>
+HTML;
+echo $topic_9_23;
+?>

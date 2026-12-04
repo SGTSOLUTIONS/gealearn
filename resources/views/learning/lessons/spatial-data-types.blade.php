@@ -1,64 +1,59 @@
-{{-- resources/views/learning/lessons/9-18-spatial-data-types.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 9.18: Spatial Data Types
+$topic_9_18 = <<<'HTML'
+<p>PostGIS provides spatial data types: geometry and geography. Geometry types include POINT, LINESTRING, POLYGON and their MULTI and COLLECTION variants. Each geometry has a type and an SRID.</p>
 
-<p>
-    PostGIS stores shapes as geometry values: points, lines, polygons, and their multi versions.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Identify the geometry types</li>
-    <li>Understand WKT and WKB formats</li>
-    <li>Check a geometry's type</li>
+    <li>Name the spatial data types</li>
+    <li>Choose a type for a feature</li>
+    <li>Read a geometry type declaration</li>
+    <li>Understand MULTI and COLLECTION types</li>
 </ul>
 
-<h2>Visual Guide: Geometry Types</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Point</div>
-        <div style="padding: 6px; background: #fff;">one location</div>
+<h3>Visual Guide: Common spatial types</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">POINT</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">A single location, e.g. a school.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">LineString</div>
-        <div style="padding: 6px; background: #fff;">a path</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">LINESTRING</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">A line, e.g. a road.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Polygon</div>
-        <div style="padding: 6px; background: #fff;">an area</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">POLYGON</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">An area, e.g. a ward.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">Multi types</div>
-        <div style="padding: 6px; background: #fff;">several parts, e.g. island group</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">MULTI / COLLECTION</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Several shapes in one row.</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
-    &larr; Location &rarr; Path &rarr; Area &rarr; Multi-part &rarr;
+<h3>SQL Query</h3>
+<div style="background:#1e1e1e; color:#d4d4d4; border-radius:6px; padding:12px; font-family:'Courier New', monospace; font-size:12px; overflow-x:auto; margin:15px 0;">
+    <div style="color:#6a9955; margin-bottom:6px;">-- spatial_types.sql</div>
+    <div><span style="color:#569cd6;">CREATE TABLE</span> roads (</div>
+    <div>&nbsp;&nbsp;road_id <span style="color:#4ec9b0;">SERIAL</span> <span style="color:#569cd6;">PRIMARY KEY</span>,</div>
+    <div>&nbsp;&nbsp;name <span style="color:#4ec9b0;">TEXT</span>,</div>
+    <div>&nbsp;&nbsp;geom <span style="color:#4ec9b0;">GEOMETRY</span>(LineString, 4326)</div>
+    <div>);</div>
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">WKT: POINT(78.5 20.5)</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">WKB: compact binary form</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">ST_AsGeoJSON(geom)</div>
-</div>
-
-<p>
-    The diagram shows the geometry types. WKT is readable text; WKB is the compact binary form used for storage. A Multi type is one feature made of several parts. Keep one geometry type per column, e.g. GEOMETRY(Polygon, 4326).
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Type notes</h3>
 <ul>
-    <li><strong>Which types exist?</strong> POINT, LINESTRING, POLYGON, their MULTI versions, and GEOMETRYCOLLECTION.</li>
-    <li><strong>What is WKT?</strong> Well-Known Text: readable text such as POINT(78.5 20.5).</li>
-    <li><strong>What is WKB?</strong> Well-Known Binary: the compact binary form used for storage.</li>
-    <li><strong>What is a Multi type?</strong> One feature made of several parts, such as an island group.</li>
-    <li><strong>How do I get GeoJSON?</strong> ST_AsGeoJSON(geom)</li>
-    <li><strong>How do I check the type?</strong> GeometryType(geom) or ST_GeometryType(geom).</li>
+    <li><strong>Geometry</strong> types store coordinates in a chosen SRID; <strong>Geography</strong> types use lon/lat and measure on the spheroid.</li>
+    <li>Use POINT for single features, LINESTRING for linear features, POLYGON for areas, and MULTI* when a row contains several parts.</li>
+    <li>Always declare both the type and the SRID in the column, e.g. <code>GEOMETRY(Polygon, 4326)</code>.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Keep one geometry type per column, e.g. GEOMETRY(Polygon, 4326).</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Pick the simplest type that fits; storing a whole country as one MULTIPOLYGON can be slow to query.</p>
 </div>
+HTML;
+echo $topic_9_18;
+?>

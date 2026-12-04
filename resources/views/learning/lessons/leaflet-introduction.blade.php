@@ -1,65 +1,75 @@
-{{-- resources/views/learning/lessons/10-11-leaflet-introduction.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 10.11: Leaflet Introduction
+$topic_10_11 = <<<'HTML'
+<p>Leaflet is a small, easy JavaScript library for interactive web maps.</p>
 
-<p>
-    Leaflet is a small, easy JavaScript library for interactive web maps.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Create a basic Leaflet map</li>
-    <li>Add a base map and markers</li>
-    <li>Understand why teams choose Leaflet</li>
+    <li>Create a Leaflet map</li>
+    <li>Add a base map, marker and popup</li>
+    <li>Extend it with plugins</li>
 </ul>
 
-<h2>Visual Guide: Why Teams Choose Leaflet</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; font-size: 11px;">
-    <div style="width: 48%; background: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 10px; line-height: 1.5; text-align: left; overflow-x: auto;">
-        <span style="color: #569cd6;">leaflet_map.js</span><br><br>
-        <span style="color: #569cd6;">const</span> map = L.map(<span style="color: #ce9178;">'map'</span>)<br>
-        &nbsp;&nbsp;.setView([<span style="color: #b5cea8;">13.08</span>, <span style="color: #b5cea8;">80.27</span>], <span style="color: #b5cea8;">11</span>);<br><br>
-        <span style="color: #569cd6;">const</span> base = <span style="color: #ce9178;">'https://tile.openstreetmap.org'</span>;<br>
-        L.tileLayer(base + <span style="color: #ce9178;">'/{z}/{x}/{y}.png'</span>, {<br>
-        &nbsp;&nbsp;attribution: <span style="color: #ce9178;">'&copy; OpenStreetMap contributors'</span><br>
-        }).addTo(map);
-    </div>
+<h3>A basic Leaflet map</h3>
+<p>Leaflet needs only a map object, a view and a tile layer to show a first map, and the attribution text credits the provider of the tiles.</p>
 
-    <div style="width: 48%; display: flex; flex-direction: column; justify-content: center;">
-        <div style="text-align: center; font-weight: bold; margin-bottom: 8px; color: #005a70;">Why teams choose Leaflet</div>
-        <div style="display: flex; justify-content: space-between;">
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #005a70; padding: 8px; margin-bottom: 8px;">
-                <strong style="color: #005a70;">Small and simple</strong><br><span style="color: #666;">quick to learn</span>
-            </div>
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #f07b24; padding: 8px; margin-bottom: 8px;">
-                <strong style="color: #005a70;">Built in</strong><br><span style="color: #666;">markers, popups, GeoJSON</span>
-            </div>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">leaflet_map.js</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>const map = L.map('map').setView([13.08, 80.27], 11);
+const base = 'https://tile.openstreetmap.org';
+L.tileLayer(base + '/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors'
+}).addTo(map);</code></pre>
+</div>
+
+<h3>Why teams choose Leaflet</h3>
+<p>Leaflet is lightweight and quick to learn, with the most common map features built in and a large collection of plugins for everything else.</p>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Small and simple</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Quick to learn.</p>
         </div>
-        <div style="display: flex; justify-content: space-between;">
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #f07b24; padding: 8px;">
-                <strong style="color: #005a70;">Plugins</strong><br><span style="color: #666;">draw, cluster, heat maps</span>
-            </div>
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #005a70; padding: 8px;">
-                <strong style="color: #005a70;">Coordinates</strong><br><span style="color: #666;">[lat, lng] order</span>
-            </div>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Built in</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Markers, popups, GeoJSON.</p>
         </div>
-        <div style="text-align: center; font-size: 10px; color: #d9534f; margin-top: 8px;">the easiest way to a web map</div>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Plugins</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Draw, cluster, heat maps.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">Coordinates</div>
+        <div style="padding:15px; text-align:center;">
+            <p>[lat, lng] order.</p>
+        </div>
     </div>
 </div>
 
-<p>
-    The diagram shows why teams choose Leaflet. It is lightweight and easy to learn, with markers, popups, and GeoJSON built in. It uses the [lat, lng] coordinate order. Extend it with plugins for drawing, clustering, and heat maps.
-</p>
+<h3>Everyday Leaflet calls</h3>
+<p>These calls cover most first maps: adding a marker to the map, showing a popup when the marker is clicked, and extending Leaflet with plugins.</p>
 
-<h2>Key Points (Q&A)</h2>
-<ul>
-    <li><strong>What is Leaflet?</strong> A lightweight open-source library for mobile-friendly interactive maps.</li>
-    <li><strong>How do I create a map?</strong> L.map('map').setView([lat, lng], zoom).</li>
-    <li><strong>How do I add a base map?</strong> L.tileLayer(urlTemplate, options).addTo(map).</li>
-    <li><strong>How do I add a marker?</strong> L.marker([lat, lng]).addTo(map).</li>
-    <li><strong>How do I show a popup?</strong> marker.bindPopup('text').</li>
-    <li><strong>How do I extend it?</strong> With plugins, for example Leaflet.draw, markercluster, and heat layers.</li>
-</ul>
-
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Leaflet takes [lat, lng]; every GeoJSON file uses [lon, lat].</p>
+<div style="border-radius:8px; overflow:hidden; margin:15px 0; border:1px solid #ddd;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#4a4a4a; color:white;">
+            <th style="padding:12px 15px; text-align:left; width:35%;">Task</th>
+            <th style="padding:12px 15px; text-align:left;">Code</th>
+        </tr>
+        <tr style="border-bottom:1px solid #ddd;"><td style="padding:12px 15px; background:#f5f7f9; font-weight:bold;">Add a marker</td><td style="padding:12px 15px; background:#f5f7f9;"><code>L.marker([lat, lng]).addTo(map)</code></td></tr>
+        <tr><td style="padding:12px 15px; background:#ffffff; font-weight:bold;">Show a popup</td><td style="padding:12px 15px; background:#ffffff;"><code>marker.bindPopup('text')</code></td></tr>
+        <tr style="border-top:1px solid #ddd;"><td style="padding:12px 15px; background:#f5f7f9; font-weight:bold;">Extend</td><td style="padding:12px 15px; background:#f5f7f9;">Plugins such as Leaflet.draw, markercluster</td></tr>
+    </table>
 </div>
+
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Leaflet takes [lat, lng]; every GeoJSON file uses [lon, lat].</p>
+</div>
+HTML;
+echo $topic_10_11;
+?>

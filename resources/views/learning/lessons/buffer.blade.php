@@ -1,5 +1,5 @@
 <p>
-    A buffer creates a zone of a set distance around points, lines or polygons.
+    Buffer analysis creates a zone around a point, line or polygon at a specified distance to identify nearby features and analyse their proximity.
 </p>
 
 <h3>Learning goals</h3>

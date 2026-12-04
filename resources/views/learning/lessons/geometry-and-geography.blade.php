@@ -1,54 +1,51 @@
-{{-- resources/views/learning/lessons/9-19-geometry-and-geography.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 9.19: Geometry and Geography
+$topic_9_19 = <<<'HTML'
+<p>PostGIS has two spatial type families: geometry works on a flat plane with a chosen SRID, and geography works on the curved Earth using longitude/latitude. Geometry is faster; geography gives more accurate distances.</p>
 
-<p>
-    PostGIS has two spatial column types: geometry (flat plane) and geography (curved earth).
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand the difference between geometry and geography</li>
-    <li>Choose the right type for your area</li>
-    <li>Convert between the two</li>
+    <li>Tell geometry from geography</li>
+    <li>Choose the right type</li>
+    <li>Convert between them</li>
+    <li>Understand measurement differences</li>
 </ul>
 
-<h2>Visual Guide: Geometry vs Geography</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 45%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
+<h3>Visual Guide: Geometry vs Geography</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
         <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Geometry</div>
-        <div style="padding: 6px; background: #fff;">Flat plane, very many functions, fast, SRID units</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Flat plane, any SRID. Fast.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 45%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
         <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Geography</div>
-        <div style="padding: 6px; background: #fff;">Curved earth, fewer functions, slower, metres</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Curved Earth, lon/lat (SRID 4326). Accurate distances.</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
-    &larr; City work &rarr; Worldwide distances &rarr;
+<h3>SQL Query</h3>
+<div style="background:#1e1e1e; color:#d4d4d4; border-radius:6px; padding:12px; font-family:'Courier New', monospace; font-size:12px; overflow-x:auto; margin:15px 0;">
+    <div style="color:#6a9955; margin-bottom:6px;">-- geom_vs_geog.sql</div>
+    <div><span style="color:#569cd6;">SELECT</span> <span style="color:#dcdcaa;">ST_Distance</span>(</div>
+    <div>&nbsp;&nbsp;<span style="color:#dcdcaa;">ST_GeomFromText</span>('POINT(0 0)', 4326),</div>
+    <div>&nbsp;&nbsp;<span style="color:#dcdcaa;">ST_GeomFromText</span>('POINT(1 1)', 4326)</div>
+    <div>);</div>
+    <div style="margin-top:6px;"><span style="color:#569cd6;">SELECT</span> <span style="color:#dcdcaa;">ST_Distance</span>(</div>
+    <div>&nbsp;&nbsp;<span style="color:#dcdcaa;">ST_GeogFromText</span>('POINT(0 0)'),</div>
+    <div>&nbsp;&nbsp;<span style="color:#dcdcaa;">ST_GeogFromText</span>('POINT(1 1)')</div>
+    <div>);</div>
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Distance on 4326 geometry is in degrees</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">geom::geography</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">geog::geometry</div>
-</div>
-
-<p>
-    The diagram shows the difference. Geometry works on a flat plane; geography works on the earth's curved surface. Geometry uses the SRID's units (degrees for 4326, metres for UTM); geography returns metres. Choose by the size of your area: geometry in a local projected CRS for city work, geography for worldwide distances.
-</p>
-
-<h2>Key Points (Q&A)</h2>
 <ul>
-    <li><strong>What is the difference?</strong> Geometry works on a flat plane; geography works on the earth's curved surface.</li>
-    <li><strong>Which units are used?</strong> Geometry uses the SRID's units (degrees for 4326, metres for UTM); geography returns metres.</li>
-    <li><strong>Which suits city work?</strong> Geometry in a local projected CRS.</li>
-    <li><strong>Which suits worldwide distances?</strong> Geography.</li>
-    <li><strong>How do I convert?</strong> geom::geography and geog::geometry.</li>
-    <li><strong>Which SRID does geography use?</strong> 4326 (lon/lat) by default.</li>
+    <li>Use geometry when you need speed and a projected CRS (e.g. metres).</li>
+    <li>Use geography when you need accurate distances in metres on the Earth’s surface.</li>
+    <li>Convert with <code>geom::geography</code> or <code>geography::geometry</code>.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Distance on 4326 geometry is in degrees: transform or cast to geography first.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> For city-scale work, project to a local UTM SRID and use geometry; for global distance queries, use geography.</p>
 </div>
+HTML;
+echo $topic_9_19;
+?>

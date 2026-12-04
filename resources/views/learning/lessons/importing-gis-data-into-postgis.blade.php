@@ -1,64 +1,58 @@
-{{-- resources/views/learning/lessons/9-24-importing-gis-data.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 9.24: Importing GIS Data into PostGIS
+$topic_9_24 = <<<'HTML'
+<p>GIS data can be imported into PostGIS with GUI tools (QGIS DB Manager, pgAdmin) or command-line tools (shp2pgsql, ogr2ogr, COPY). Always match the SRID, geometry type and column names before loading.</p>
 
-<p>
-    Several tools load shapefiles, GeoPackages, CSV files, and rasters into PostGIS tables.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Know the tools for importing data</li>
-    <li>Use shp2pgsql and ogr2ogr</li>
-    <li>Verify an import</li>
+    <li>Choose an import tool</li>
+    <li>Load a shapefile</li>
+    <li>Load GeoJSON or CSV</li>
+    <li>Avoid SRID and geometry-type errors</li>
 </ul>
 
-<h2>Visual Guide: Ways to Import</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">shp2pgsql</div>
-        <div style="padding: 6px; background: #fff;">shapefiles to SQL</div>
+<h3>Visual Guide: Import routes</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Shapefile</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">shp2pgsql or QGIS.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">ogr2ogr</div>
-        <div style="padding: 6px; background: #fff;">almost any vector format</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">GeoJSON</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">ogr2ogr.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">QGIS DB Manager</div>
-        <div style="padding: 6px; background: #fff;">drag and drop layers</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">CSV with lon/lat</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">COPY + ST_MakePoint.</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">GeoPandas</div>
-        <div style="padding: 6px; background: #fff;">to_postgis()</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">PostGIS table</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Ready for spatial SQL.</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
-    &larr; Shapefile &rarr; Any Format &rarr; GUI &rarr; Python &rarr;
+<h3>SQL Query</h3>
+<div style="background:#1e1e1e; color:#d4d4d4; border-radius:6px; padding:12px; font-family:'Courier New', monospace; font-size:12px; overflow-x:auto; margin:15px 0;">
+    <div style="color:#6a9955; margin-bottom:6px;">-- import_notes.sql</div>
+    <div style="color:#6a9955;">-- shapefile to SQL, then load:</div>
+    <div>shp2pgsql -s 4326 -I wards.shp public.wards | psql -d gisdb</div>
+    <div style="margin-top:6px; color:#6a9955;">-- GeoJSON with ogr2ogr:</div>
+    <div>ogr2ogr -f PostgreSQL PG:"dbname=gisdb" wards.geojson -nln wards</div>
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">-I creates spatial index</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">-s sets the SRID</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">raster2pgsql for rasters</div>
-</div>
-
-<p>
-    The diagram shows the tools for importing GIS data. After every import: count the rows, check the SRID, and view the layer in QGIS. If the CRS is wrong, check ST_SRID; set the correct one on import with -s. Load a CSV with coordinates using COPY, then build points with ST_MakePoint(lon, lat) and ST_SetSRID.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Import notes</h3>
 <ul>
-    <li><strong>Which tools can import?</strong> shp2pgsql, ogr2ogr, QGIS DB Manager, and GeoPandas to_postgis().</li>
-    <li><strong>What do the shp2pgsql options do?</strong> -I creates a spatial index; -s sets the SRID.</li>
-    <li><strong>How do I load a raster?</strong> raster2pgsql loads rasters into PostGIS raster tables.</li>
-    <li><strong>How do I load a CSV with coordinates?</strong> Load it with COPY, then build points with ST_MakePoint(lon, lat) and ST_SetSRID.</li>
-    <li><strong>What if the CRS is wrong?</strong> Check ST_SRID; set the correct one on import with -s.</li>
-    <li><strong>How do I verify an import?</strong> Compare SELECT COUNT(*) with the source file and open it in QGIS.</li>
+    <li>Use <code>-s</code> to set the source SRID and <code>-I</code> to create a spatial index with shp2pgsql.</li>
+    <li>Match the target table’s geometry type and SRID before import.</li>
+    <li>For CSV with lon/lat, load the text columns first, then build geometry with <code>ST_SetSRID(ST_MakePoint(lon, lat), 4326)</code>.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> After every import: count the rows, check the SRID, and view the layer in QGIS.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Import a small sample first and run a spatial query to confirm the SRID and geometry type are correct.</p>
 </div>
+HTML;
+echo $topic_9_24;
+?>

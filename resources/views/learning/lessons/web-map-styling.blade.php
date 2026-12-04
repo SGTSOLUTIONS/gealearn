@@ -1,68 +1,65 @@
-{{-- resources/views/learning/lessons/10-16-web-map-styling.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 10.16: Web Map Styling
+$topic_10_16 = <<<'HTML'
+<p>Styling decides how features look: it sets colours, line weights and fills so that the map tells its story clearly.</p>
 
-<p>
-    Styling uses colour, size, and labels to show differences between features.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Style by attribute</li>
-    <li>Highlight on hover</li>
-    <li>Choose colours and add a legend</li>
+    <li>Style points, lines and polygons</li>
+    <li>Use properties to colour features</li>
+    <li>Keep a readable legend</li>
 </ul>
 
-<h2>Visual Guide: Ways to Style</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; font-size: 11px;">
-    <div style="width: 48%; background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; font-family: monospace; font-size: 11px; line-height: 1.8; text-align: left; overflow-x: auto;">
-        <span style="color: #4fc1e9;">style.js</span><br><br>
-        <span style="color: #569cd6;">function</span> <span style="color: #dcdcaa;">style</span>(f) {<br>
-        &nbsp;&nbsp;<span style="color: #569cd6;">const</span> p = f.properties.pop;<br>
-        &nbsp;&nbsp;<span style="color: #569cd6;">return</span> {<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;fillColor: p &gt; <span style="color: #b5cea8;">5000</span><br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;? <span style="color: #ce9178;">'#08519c'</span> : <span style="color: #ce9178;">'#9ecae1'</span>,<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;weight: <span style="color: #b5cea8;">1</span>, fillOpacity: <span style="color: #b5cea8;">0.7</span><br>
-        &nbsp;&nbsp;};<br>
-        }<br>
-        L.geoJSON(data, {style: style});
-    </div>
+<h3>A styling function</h3>
+<p>The style function receives each feature and returns a set of drawing options, so different features can look different based on their properties.</p>
 
-    <div style="width: 48%; display: flex; flex-direction: column; justify-content: center;">
-        <div style="text-align: center; font-weight: bold; margin-bottom: 8px; color: #005a70; font-size: 13px;">Ways to style</div>
-        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #005a70; padding: 10px;">
-                <strong style="color: #005a70;">Colour by value</strong><br><span style="color: #666;">choropleth map</span>
-            </div>
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #f07b24; padding: 10px;">
-                <strong style="color: #005a70;">Size by value</strong><br><span style="color: #666;">proportional symbols</span>
-            </div>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">style.js</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>function style(f) {
+  return {
+    color: '#1f6feb',
+    weight: 2,
+    fillColor: '#1f6feb',
+    fillOpacity: 0.4
+  };
+}
+L.geoJSON(data, { style: style });</code></pre>
+</div>
+
+<h3>What you can style</h3>
+<p>Most style options fall into three groups: the outline of a shape, the fill inside it, and the markers used for points.</p>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Lines</div>
+        <div style="padding:15px; text-align:center;">
+            <p>color, weight, opacity.</p>
         </div>
-        <div style="display: flex; justify-content: space-between;">
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #f07b24; padding: 10px;">
-                <strong style="color: #005a70;">Labels</strong><br><span style="color: #666;">tooltips and text</span>
-            </div>
-            <div style="width: 48%; background: #fff; border: 1px solid #ccc; border-left: 4px solid #005a70; padding: 10px;">
-                <strong style="color: #005a70;">Legend</strong><br><span style="color: #666;">explains the colours</span>
-            </div>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Fills</div>
+        <div style="padding:15px; text-align:center;">
+            <p>fillColor, fillOpacity.</p>
         </div>
-        <div style="text-align: center; font-size: 11px; color: #d9534f; margin-top: 10px;">style should answer a question</div>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Points</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Marker icons or circle markers.</p>
+        </div>
     </div>
 </div>
 
-<p>
-    The diagram shows the ways to style. Pass a style function that reads feature.properties to style by attribute. Use mouseover and mouseout events and layer.setStyle() to highlight on hover. Create a custom control (L.control) with the classes and colours to add a legend. Use few classes (4 to 6) so the map stays easy to read.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Rules for clear styling</h3>
 <ul>
-    <li><strong>How do I style by attribute?</strong> Pass a style function that reads feature.properties.</li>
-    <li><strong>Which style options exist?</strong> color, weight, fillColor, and fillOpacity.</li>
-    <li><strong>How do I highlight on hover?</strong> Use mouseover and mouseout events and layer.setStyle().</li>
-    <li><strong>How do I choose colours?</strong> Use a sequential palette for numbers; ColorBrewer is a good source.</li>
-    <li><strong>How do I add a legend?</strong> Create a custom control (L.control) with the classes and colours.</li>
-    <li><strong>What about colour-blind users?</strong> Pick colour-blind-safe palettes and do not rely on colour alone.</li>
+    <li>Choose a small, consistent palette; do not use too many bright colours.</li>
+    <li>Use a property such as a class or type to select the colour of a feature.</li>
+    <li>Match the legend to the map, so that a colour has only one meaning.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Use few classes (4 to 6) so the map stays easy to read.</p>
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Test the map at full zoom and at city scale; a style that works at one scale may fail at another.</p>
 </div>
+HTML;
+echo $topic_10_16;
+?>

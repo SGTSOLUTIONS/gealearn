@@ -1,85 +1,60 @@
-{{-- resources/views/learning/lessons/10-20-role-based-access-control.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 10.20: Role-Based Access Control
+$topic_10_20 = <<<'HTML'
+<p>Role-based access control (RBAC) gives each user a role, and each role is allowed to do certain things on the map or data.</p>
 
-<p>
-    RBAC gives each user a role, and each role a set of allowed actions.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand roles and permissions</li>
-    <li>Enforce rules on the server</li>
-    <li>Understand least privilege</li>
+    <li>Define roles and permissions</li>
+    <li>Check roles on the server</li>
+    <li>Hide controls the user cannot use</li>
 </ul>
 
-<h2>Visual Guide: Example Roles</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; font-size: 11px; padding: 15px;">
-    <!-- Left side: Code block -->
-    <div style="width: 48%; background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; font-family: monospace; font-size: 11px; line-height: 1.8; text-align: left; overflow-x: auto;">
-        <span style="color: #4fc1e9;">rbac.php</span><br><br>
-        <span style="color: #9cdcfe;">$role</span> = <span style="color: #9cdcfe;">$_SESSION</span>[<span style="color: #ce9178;">'role'</span>];<br><br>
-        <span style="color: #569cd6;">if</span> (!<span style="color: #dcdcaa;">in_array</span>(<span style="color: #9cdcfe;">$role</span>, [<span style="color: #ce9178;">'editor'</span>, <span style="color: #ce9178;">'admin'</span>])) {<br>
-        &nbsp;&nbsp;<span style="color: #dcdcaa;">http_response_code</span>(<span style="color: #b5cea8;">403</span>);<br>
-        &nbsp;&nbsp;<span style="color: #dcdcaa;">exit</span>(<span style="color: #ce9178;">'Not allowed'</span>);<br>
-        }
-    </div>
+<h3>Checking a role</h3>
+<p>The server looks at the role stored with the session and decides whether the request is allowed before it runs the action.</p>
 
-    <!-- Right side: The Table -->
-    <div style="width: 48%; display: flex; flex-direction: column; justify-content: center;">
-        <div style="text-align: center; font-weight: bold; margin-bottom: 9px; color: #005a70; font-size: 13px; padding-right: 45%;">Example roles</div>
-        
-        <!-- Centered wrapper for the table to keep it compact -->
-        <div style="display: flex; justify-content: center; width: 100%;">
-            <table style="border-collapse: collapse; text-align: center; font-family: sans-serif; font-size: 12px;">
-                <thead>
-                    <tr>
-                        <th style="background: #f9f9f9; color: #005a70; padding: 8px 20px; border: 1px solid #e0e0e0; font-weight: bold; text-align: left;">role</th>
-                        <th style="background: #f9f9f9; color: #005a70; padding: 8px 20px; border: 1px solid #e0e0e0; font-weight: bold;">view</th>
-                        <th style="background: #f9f9f9; color: #005a70; padding: 8px 20px; border: 1px solid #e0e0e0; font-weight: bold;">edit</th>
-                        <th style="background: #f9f9f9; color: #005a70; padding: 8px 20px; border: 1px solid #e0e0e0; font-weight: bold;">users</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff; text-align: left;">viewer</td>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">yes</td>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">no</td>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">no</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff; text-align: left;">editor</td>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">yes</td>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">yes</td>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">no</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff; text-align: left;">admin</td>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">yes</td>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">yes</td>
-                        <td style="padding: 8px; border: 1px solid #e0e0e0; background: #ffffff;">yes</td>
-                    </tr>
-                </tbody>
-            </table>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">auth.php</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>if ($_SESSION['role'] !== 'editor') {
+  http_response_code(403);
+  exit;
+}</code></pre>
+</div>
+
+<h3>Typical roles</h3>
+<p>A small set of roles is enough for most web maps, and each role adds a few new abilities.</p>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Viewer</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Can view the map.</p>
         </div>
-        
-        <div style="text-align: center; font-size: 11px; color: #d9534f; margin-top: 1px; padding-right: 35%;">least privilege: give only what is needed</div>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Editor</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Can add and change features.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Admin</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Can manage users and data.</p>
+        </div>
     </div>
 </div>
 
-<p>
-    The diagram shows example roles. Access control is based on roles rather than on single users. 401 means not logged in; 403 means logged in but not allowed. Hiding a button is not security: always enforce the rule on the server. Limit data by role by adding a WHERE clause or using database roles and row-level security.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Rules of thumb</h3>
 <ul>
-    <li><strong>What is RBAC?</strong> Access control based on roles rather than on single users.</li>
-    <li><strong>What are typical roles?</strong> Viewer, editor, and admin.</li>
-    <li><strong>Where do I check permissions?</strong> On the server for every request, and also in the interface to hide buttons.</li>
-    <li><strong>What do 401 and 403 mean?</strong> 401: not logged in. 403: logged in but not allowed.</li>
-    <li><strong>How do I limit data by role?</strong> Add a WHERE clause or use database roles and row-level security.</li>
-    <li><strong>What is least privilege?</strong> Give each user only the access they need.</li>
+    <li>Check permissions on the server; hiding a button in the browser is not security.</li>
+    <li>Return 403 for a forbidden action and 401 when the user is not logged in.</li>
+    <li>Keep roles small and simple; add new roles only when the old ones no longer fit.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Hiding a button is not security: always enforce the rule on the server.</p>
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Log every denied action, because repeated failures often point to a bug or an attack.</p>
 </div>
+HTML;
+echo $topic_10_20;
+?>
