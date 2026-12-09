@@ -1,73 +1,68 @@
-{{-- resources/views/learning/lessons/13-14-property-tax-gis.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 13.14: Property Tax GIS
+$topic_13_14 = <<<'HTML'
+<p>Property Tax GIS combines spatial parcel maps with tax assessment data to calculate and collect revenue efficiently. It allows tax authorities to locate properties, verify assessments, and identify unassessed buildings.</p>
 
-<p>
-    GIS finds every taxable property, links it to its tax record and shows who has paid.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Link tax records to properties</li>
-    <li>Find missed properties</li>
-    <li>Report tax due and paid</li>
+    <li>Join tax data to parcels</li>
+    <li>Calculate tax visually</li>
+    <li>Find missing properties</li>
 </ul>
 
-<h2>Visual Guide: Tax zones and a missed building</h2>
-<div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="width: 100%; max-width: 500px; display: flex; flex-direction: column; align-items: center; background: #f4f7f6; padding: 15px; border-radius: 6px;">
-        <div style="font-weight: bold; color: #005a70; margin-bottom: 10px; font-size: 13px;">Tax zones and a missed building</div>
-        
-        <svg viewBox="0 0 400 200" style="width: 100%; font-family: sans-serif;">
-            <rect x="10" y="10" width="120" height="80" fill="#e8a5a5" stroke="#005a70" stroke-width="2" />
-            <text x="20" y="30" font-size="12" fill="#005a70" font-weight="bold">A</text>
-            <rect x="50" y="40" width="30" height="30" fill="#999" stroke="#333" stroke-width="1" />
-            
-            <rect x="140" y="10" width="120" height="80" fill="#e8a5a5" stroke="#005a70" stroke-width="2" />
-            <text x="150" y="30" font-size="12" fill="#005a70" font-weight="bold">A</text>
-            <rect x="180" y="40" width="30" height="30" fill="#999" stroke="#333" stroke-width="1" />
+<h3>Checking a tax record</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-            <rect x="270" y="10" width="120" height="80" fill="#f4d03f" stroke="#005a70" stroke-width="2" />
-            <text x="280" y="30" font-size="12" fill="#005a70" font-weight="bold">B</text>
-            <rect x="310" y="40" width="30" height="30" fill="#999" stroke="#333" stroke-width="1" />
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Select the property on the map
+2. View the linked tax assessment
+3. Check the building footprint area
+4. Compare with the declared area
+5. Flag discrepancies for inspection</code></pre>
+</div>
 
-            <rect x="10" y="100" width="120" height="80" fill="#f4d03f" stroke="#005a70" stroke-width="2" />
-            <text x="20" y="120" font-size="12" fill="#005a70" font-weight="bold">B</text>
-            <rect x="50" y="130" width="30" height="30" fill="#999" stroke="#333" stroke-width="1" />
+<h3>What tax GIS links</h3>
+<p>The map is the key to finding and verifying all the information needed for taxation.</p>
 
-            <rect x="140" y="100" width="120" height="80" fill="#d5f4d5" stroke="#005a70" stroke-width="2" />
-            <text x="150" y="120" font-size="12" fill="#005a70" font-weight="bold">C</text>
-            <rect x="180" y="130" width="30" height="30" fill="#999" stroke="#333" stroke-width="1" />
-
-            <rect x="270" y="100" width="120" height="80" fill="#d5f4d5" stroke="#005a70" stroke-width="2" />
-            <text x="280" y="120" font-size="12" fill="#005a70" font-weight="bold">C</text>
-            <rect x="310" y="130" width="30" height="30" fill="#999" stroke="#333" stroke-width="1" />
-            
-            <rect x="310" y="130" width="30" height="30" fill="none" stroke="#d9534f" stroke-width="3" />
-            <text x="345" y="145" font-size="10" fill="#d9534f" font-weight="bold">not on</text>
-            <text x="345" y="157" font-size="10" fill="#d9534f" font-weight="bold">tax roll</text>
-
-            <text x="200" y="200" font-size="11" fill="#005a70" font-weight="bold" text-anchor="middle">Zone A = high rate</text>
-            <text x="100" y="200" font-size="11" fill="#005a70" font-weight="bold" text-anchor="middle">B = medium</text>
-            <text x="330" y="200" font-size="11" fill="#005a70" font-weight="bold" text-anchor="middle">C = low</text>
-        </svg>
-        <div style="text-align: center; font-size: 10px; color: #d9534f; margin-top: 5px;">the map finds unbilled properties</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Parcel</div>
+        <div style="padding:15px; text-align:center;">
+            <p>The physical land boundary.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Owner</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Who pays the tax.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Valuation</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Assessed worth of the land.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">Status</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Paid, unpaid, or exempt.</p>
+        </div>
     </div>
 </div>
 
-<p>
-    The diagram shows tax zones and a missed building. GIS finds every taxable property and links it to its tax record. Zone and land use decide the rate, following the local rules. Compare buildings on the map with the tax roll to find missed properties. Data needed: parcels, buildings, land use, zones, rates and tax records. The map supports the tax rules; it does not replace them.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Finding untaxed properties</h3>
+<p>GIS makes it easy to spot properties that should be paying tax but are not.</p>
 <ul>
-    <li><strong>What does GIS do for tax?</strong> Finds every taxable property and links it to its tax record.</li>
-    <li><strong>What decides the tax rate?</strong> Zone and land use decide the rate, following the local rules.</li>
-    <li><strong>How do I find missed properties?</strong> Compare buildings on the map with the tax roll.</li>
-    <li><strong>What data is needed?</strong> Parcels, buildings, land use, zones, rates and tax records.</li>
-    <li><strong>What reports can I make?</strong> Number of properties, tax due, tax paid and arrears by ward.</li>
-    <li><strong>Does GIS replace the tax rules?</strong> The map supports the tax rules; it does not replace them.</li>
+    <li>Compare new building footprints against the active tax roll to find unassessed structures.</li>
+    <li>Overlay zoning maps with actual land use to detect illegal commercial use on residential parcels.</li>
+    <li>Use heat maps to identify neighbourhoods with low collection rates.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Always check against the local tax rules; the map supports them but does not replace them.</p>
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Keep tax assessment data secure and restrict access to private owner information.</p>
 </div>
+HTML;
+echo $topic_13_14;
+?>

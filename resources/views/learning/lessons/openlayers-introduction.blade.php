@@ -10,20 +10,7 @@ $topic_10_10 = <<<'HTML'
     <li>Choose OpenLayers or Leaflet</li>
 </ul>
 
-<h3>A basic OpenLayers map</h3>
-<p>This code creates a map with an OpenStreetMap tile layer and a view centred on a longitude and latitude converted to the map projection.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">ol_map.js</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>const map = new ol.Map({
-  target: 'map',
-  layers: [new ol.layer.Tile({
-    source: new ol.source.OSM() }),
-  view: new ol.View({
-    center: ol.proj.fromLonLat([80.27, 13.08]),
-    zoom: 11 })
-});</code></pre>
-</div>
 
 <h3>Four OpenLayers ideas</h3>
 <p>Every OpenLayers map is built from the same four objects, and a layer always needs a source that supplies the data that the layer draws on the map.</p>
@@ -54,7 +41,20 @@ $topic_10_10 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>A basic OpenLayers map</h3>
+<p>This code creates a map with an OpenStreetMap tile layer and a view centred on a longitude and latitude converted to the map projection.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">ol_map.js</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>const map = new ol.Map({
+  target: 'map',
+  layers: [new ol.layer.Tile({
+    source: new ol.source.OSM() }),
+  view: new ol.View({
+    center: ol.proj.fromLonLat([80.27, 13.08]),
+    zoom: 11 })
+});</code></pre>
+</div>
 <h3>Strengths and choice</h3>
 <p>OpenLayers is the more powerful library, while Leaflet is simpler to learn, so the right choice depends on the size and needs of your project.</p>
 <ul>

@@ -10,18 +10,7 @@ $topic_10_19 = <<<'HTML'
     <li>Protect pages and APIs</li>
 </ul>
 
-<h3>A login handler</h3>
-<p>The server looks up the user, checks the password against the stored hash, and starts a session so that later requests can identify the user.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">login.php</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>&lt;?php
-session_start();
-$hash = get_user_hash($_POST['user']);
-if (password_verify($_POST['pass'], $hash)) {
-  $_SESSION['user'] = $_POST['user'];
-}</code></pre>
-</div>
 
 <h3>Login parts</h3>
 <p>Authentication has a few moving parts: the login form, the password check and the session that remembers the logged-in user.</p>
@@ -46,7 +35,18 @@ if (password_verify($_POST['pass'], $hash)) {
         </div>
     </div>
 </div>
+<h3>A login handler</h3>
+<p>The server looks up the user, checks the password against the stored hash, and starts a session so that later requests can identify the user.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">login.php</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>&lt;?php
+session_start();
+$hash = get_user_hash($_POST['user']);
+if (password_verify($_POST['pass'], $hash)) {
+  $_SESSION['user'] = $_POST['user'];
+}</code></pre>
+</div>
 <h3>Do it safely</h3>
 <ul>
     <li>Never store plain passwords; use password_hash and password_verify.</li>

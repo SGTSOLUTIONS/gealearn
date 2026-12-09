@@ -10,21 +10,7 @@ $topic_10_16 = <<<'HTML'
     <li>Keep a readable legend</li>
 </ul>
 
-<h3>A styling function</h3>
-<p>The style function receives each feature and returns a set of drawing options, so different features can look different based on their properties.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">style.js</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>function style(f) {
-  return {
-    color: '#1f6feb',
-    weight: 2,
-    fillColor: '#1f6feb',
-    fillOpacity: 0.4
-  };
-}
-L.geoJSON(data, { style: style });</code></pre>
-</div>
 
 <h3>What you can style</h3>
 <p>Most style options fall into three groups: the outline of a shape, the fill inside it, and the markers used for points.</p>
@@ -48,6 +34,21 @@ L.geoJSON(data, { style: style });</code></pre>
             <p>Marker icons or circle markers.</p>
         </div>
     </div>
+</div>
+<h3>A styling function</h3>
+<p>The style function receives each feature and returns a set of drawing options, so different features can look different based on their properties.</p>
+
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">style.js</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>function style(f) {
+  return {
+    color: '#1f6feb',
+    weight: 2,
+    fillColor: '#1f6feb',
+    fillOpacity: 0.4
+  };
+}
+L.geoJSON(data, { style: style });</code></pre>
 </div>
 
 <h3>Rules for clear styling</h3>

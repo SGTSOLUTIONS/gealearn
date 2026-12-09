@@ -1,69 +1,74 @@
-{{-- resources/views/learning/lessons/13-10-area-and-boundary-calculation.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 13.10: Area and Boundary Calculation
+$topic_13_10 = <<<'HTML'
+<p>Area and boundary calculations derive exact spatial measurements directly from the geometry of a polygon. Using a projected coordinate system ensures these computed areas and lengths match legal records accurately.</p>
 
-<p>
-    Area and length come from the geometry, so the CRS must be projected, or you must use geography.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Calculate area and perimeter</li>
-    <li>Convert units correctly</li>
-    <li>Compare calculated and recorded areas</li>
+    <li>Calculate area and length</li>
+    <li>Convert units</li>
+    <li>Compare with records</li>
 </ul>
 
-<h2>Visual Guide: Area, perimeter and units</h2>
-<div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="width: 100%; max-width: 500px; display: flex; flex-direction: column; align-items: center; background: #f4f7f6; padding: 15px; border-radius: 6px;">
-        <div style="font-weight: bold; color: #005a70; margin-bottom: 10px; font-size: 13px;">Area, perimeter and units</div>
-        
-        <svg viewBox="0 0 400 230" style="width: 100%; font-family: sans-serif;">
-            <!-- Polygon -->
-            <polygon points="50,80 150,40 300,60 350,140 250,190 80,170" fill="#fdf0e0" stroke="#f07b24" stroke-width="3" />
-            
-            <!-- Vertices -->
-            <circle cx="50" cy="80" r="5" fill="#005a70" />
-            <circle cx="150" cy="40" r="5" fill="#005a70" />
-            <circle cx="300" cy="60" r="5" fill="#005a70" />
-            <circle cx="350" cy="140" r="5" fill="#005a70" />
-            <circle cx="250" cy="190" r="5" fill="#005a70" />
-            <circle cx="80" cy="170" r="5" fill="#005a70" />
-            
-            <!-- Labels -->
-            <text x="20" y="70" font-size="11" fill="#f07b24" font-style="italic">perimeter = outline</text>
-            <text x="170" y="120" font-size="11" fill="#666" font-style="italic">area = inside</text>
-            
-            <!-- Area Text -->
-            <text x="180" y="145" font-size="20" fill="#005a70" font-weight="bold">A = 450 m2</text>
-            
-            <!-- Measurements -->
-            <text x="340" y="90" font-size="12" fill="#f07b24" font-weight="bold">26.1 m</text>
-            <text x="150" y="220" font-size="12" fill="#f07b24" font-weight="bold">28.4 m</text>
-        </svg>
-        
-        <!-- Unit Conversion Bar -->
-        <div style="width: 100%; border-top: 1px solid #005a70; border-bottom: 1px solid #005a70; padding: 8px 0; margin-top: 10px; display: flex; justify-content: space-around; font-size: 11px; font-weight: bold; color: #005a70;">
-            <span>m2 / 10,000 = hectares</span>
-            <span>m2 / 4,046.86 = acres</span>
+<h3>Checking a parcel area</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
+
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Use a suitable projected CRS
+2. Calculate the area of the parcel
+3. Convert to the required unit
+4. Compare with the recorded area
+5. Review large differences</code></pre>
+</div>
+
+<h3>Units</h3>
+<p>State the unit with every value so that figures are not misread.</p>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Square metre</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Common base unit.</p>
         </div>
-        <div style="text-align: center; font-size: 10px; color: #d9534f; margin-top: 5px;">state the unit on every report</div>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Hectare</div>
+        <div style="padding:15px; text-align:center;">
+            <p>10,000 square metres.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Acre</div>
+        <div style="padding:15px; text-align:center;">
+            <p>About 4,046.86 square metres.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">Perimeter</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Length of the outline.</p>
+        </div>
     </div>
 </div>
 
-<p>
-    The diagram shows area, perimeter and units. Area is the space inside a polygon; perimeter is the length of its outline. Use a projected CRS so results come out in square metres and metres. 1 hectare = 10,000 m²; 1 acre = 4,046.86 m². In QGIS use $area and $length in the Field Calculator to store values for every feature. GIS area can differ from the recorded area: set a tolerance and review the exceptions.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Checking results</h3>
+<p>Calculated and recorded areas often differ slightly, so a tolerance is needed.</p>
 <ul>
-    <li><strong>What is area?</strong> The space inside a polygon; perimeter is the length of its outline.</li>
-    <li><strong>Which CRS should I use?</strong> Use a projected CRS so results come out in square metres and metres.</li>
-    <li><strong>How many m² in a hectare?</strong> 1 hectare = 10,000 m².</li>
-    <li><strong>How many m² in an acre?</strong> 1 acre = 4,046.86 m².</li>
-    <li><strong>How do I calculate in QGIS?</strong> Use $area and $length in the Field Calculator.</li>
-    <li><strong>What about differences?</strong> GIS area can differ from the recorded area: set a tolerance and review the exceptions.</li>
+    <li>Use perimeter for parcel outlines and length for lines.</li>
+    <li>Review parcels that differ by more than the tolerance.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Compare calculated and recorded areas and review every parcel that differs by more than your tolerance.</p>
+<h3>Area measurement methods and units</h3>
+<ul>
+    <li><strong>Coordinate (shoelace) method</strong> – computing polygon area from corner coordinates. Corner points are taken in order, and their cross products give the enclosed area.</li>
+    <li><strong>Planimeter</strong> – an instrument once widely used to measure areas on paper maps. A pointer is traced around the boundary and the instrument records the enclosed area.</li>
+    <li><strong>Local land units</strong> – acre-based and regional units such as guntha, cent or bigha. Their values can differ between regions, so confirm the conversion before using it.</li>
+</ul>
+
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> State the unit on every report.</p>
 </div>
+HTML;
+echo $topic_13_10;
+?>

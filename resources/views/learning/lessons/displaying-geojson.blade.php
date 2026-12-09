@@ -10,20 +10,7 @@ $topic_10_15 = <<<'HTML'
     <li>Bind popups to features</li>
 </ul>
 
-<h3>Drawing GeoJSON</h3>
-<p>This example fetches a GeoJSON file and adds it to the map as a vector layer, with a popup bound to the name property of each feature.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">geojson.js</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>fetch('data.geojson')
-  .then(r =&gt; r.json())
-  .then(data =&gt; {
-    L.geoJSON(data, {
-      onEachFeature: (f, layer) =&gt;
-        layer.bindPopup(f.properties.name)
-    }).addTo(map);
-  });</code></pre>
-</div>
 
 <h3>What the layer does</h3>
 <p>L.geoJSON turns each feature into a shape on the map and gives you a hook to style or attach information to every feature.</p>
@@ -48,7 +35,20 @@ $topic_10_15 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>Drawing GeoJSON</h3>
+<p>This example fetches a GeoJSON file and adds it to the map as a vector layer, with a popup bound to the name property of each feature.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">geojson.js</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>fetch('data.geojson')
+  .then(r =&gt; r.json())
+  .then(data =&gt; {
+    L.geoJSON(data, {
+      onEachFeature: (f, layer) =&gt;
+        layer.bindPopup(f.properties.name)
+    }).addTo(map);
+  });</code></pre>
+</div>
 <h3>Loading options</h3>
 <ul>
     <li>Load from a URL with fetch, or embed the GeoJSON directly in the JavaScript file.</li>

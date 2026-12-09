@@ -10,17 +10,7 @@ $topic_10_7 = <<<'HTML'
     <li>Prevent SQL injection</li>
 </ul>
 
-<h3>A script that returns wards as JSON</h3>
-<p>This PHP script connects to PostGIS, selects the wards with geometry as GeoJSON and sends the result to the browser.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">wards.php</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>&lt;?php
-$pdo = new PDO('pgsql:dbname=gisdb', $u, $p);
-$st = $pdo-&gt;query("SELECT name, ST_AsGeoJSON(geom) AS g FROM wards");
-header('Content-Type: application/json');
-echo json_encode($st-&gt;fetchAll());</code></pre>
-</div>
 
 <h3>One request through PHP</h3>
 <p>The browser never runs PHP: it only sends a request and receives the JSON response that the server script produced.</p>
@@ -50,6 +40,17 @@ echo json_encode($st-&gt;fetchAll());</code></pre>
             <p>Sent to the browser.</p>
         </div>
     </div>
+</div>
+<h3>A script that returns wards as JSON</h3>
+<p>This PHP script connects to PostGIS, selects the wards with geometry as GeoJSON and sends the result to the browser.</p>
+
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">wards.php</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>&lt;?php
+$pdo = new PDO('pgsql:dbname=gisdb', $u, $p);
+$st = $pdo-&gt;query("SELECT name, ST_AsGeoJSON(geom) AS g FROM wards");
+header('Content-Type: application/json');
+echo json_encode($st-&gt;fetchAll());</code></pre>
 </div>
 
 <h3>Safe and flexible</h3>

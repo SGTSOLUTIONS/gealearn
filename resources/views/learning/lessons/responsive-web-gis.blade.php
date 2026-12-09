@@ -10,16 +10,7 @@ $topic_10_22 = <<<'HTML'
     <li>Resize the map after layout changes</li>
 </ul>
 
-<h3>A responsive rule</h3>
-<p>Media queries apply CSS only on screens of a certain size, so the same page can stack its panels on a phone and place them beside the map on a desktop.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">responsive.css</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>@media (max-width: 600px) {
-  #map { height: 60vh; }
-  #panel { width: 100%; }
-}</code></pre>
-</div>
 
 <h3>What changes with size</h3>
 <p>On small screens, the map, the panels and the controls all need to shrink or move so that the user can still reach the information.</p>
@@ -44,7 +35,16 @@ $topic_10_22 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>A responsive rule</h3>
+<p>Media queries apply CSS only on screens of a certain size, so the same page can stack its panels on a phone and place them beside the map on a desktop.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">responsive.css</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>@media (max-width: 600px) {
+  #map { height: 60vh; }
+  #panel { width: 100%; }
+}</code></pre>
+</div>
 <h3>After a resize</h3>
 <ul>
     <li>Call map.invalidateSize() after the map container changes size; otherwise tiles may draw in the wrong place.</li>

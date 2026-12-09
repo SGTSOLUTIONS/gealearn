@@ -10,16 +10,7 @@ $topic_10_20 = <<<'HTML'
     <li>Hide controls the user cannot use</li>
 </ul>
 
-<h3>Checking a role</h3>
-<p>The server looks at the role stored with the session and decides whether the request is allowed before it runs the action.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">auth.php</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>if ($_SESSION['role'] !== 'editor') {
-  http_response_code(403);
-  exit;
-}</code></pre>
-</div>
 
 <h3>Typical roles</h3>
 <p>A small set of roles is enough for most web maps, and each role adds a few new abilities.</p>
@@ -43,6 +34,16 @@ $topic_10_20 = <<<'HTML'
             <p>Can manage users and data.</p>
         </div>
     </div>
+</div>
+<h3>Checking a role</h3>
+<p>The server looks at the role stored with the session and decides whether the request is allowed before it runs the action.</p>
+
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">auth.php</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>if ($_SESSION['role'] !== 'editor') {
+  http_response_code(403);
+  exit;
+}</code></pre>
 </div>
 
 <h3>Rules of thumb</h3>

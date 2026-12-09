@@ -1,67 +1,68 @@
-{{-- resources/views/learning/lessons/13-12-land-use-mapping.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 13.12: Land Use Mapping
+$topic_13_12 = <<<'HTML'
+<p>Land use mapping categorizes land into zones based on how it is utilized, such as residential, commercial, or agricultural. It helps planners and administrators analyze spatial patterns and make informed decisions for sustainable development.</p>
 
-<p>
-    Land use maps show how land is used: homes, shops, industry, farms, public buildings and open space.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Distinguish land use from land cover</li>
-    <li>Know typical land use classes</li>
-    <li>Style a land use map</li>
+    <li>Distinguish land use and land cover</li>
+    <li>Assign land use codes</li>
+    <li>Use zoning maps</li>
 </ul>
 
-<h2>Visual Guide: Land use map</h2>
-<div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="width: 100%; max-width: 500px; display: flex; flex-direction: column; align-items: center; background: #f4f7f6; padding: 15px; border-radius: 6px;">
-        <div style="font-weight: bold; color: #005a70; margin-bottom: 10px; font-size: 13px;">Land use map</div>
-        
-        <svg viewBox="0 0 450 220" style="width: 100%; font-family: sans-serif;">
-            <rect x="20" y="20" width="80" height="80" fill="#f4d03f" stroke="#333" stroke-width="1" />
-            <rect x="100" y="20" width="80" height="80" fill="#e8a5a5" stroke="#333" stroke-width="1" />
-            <rect x="180" y="20" width="120" height="80" fill="#a584c5" stroke="#333" stroke-width="1" />
-            
-            <rect x="20" y="100" width="100" height="100" fill="#7cbe7c" stroke="#333" stroke-width="1" />
-            <rect x="120" y="100" width="80" height="100" fill="#f4d03f" stroke="#333" stroke-width="1" />
-            <rect x="200" y="100" width="50" height="100" fill="#a5d6f4" stroke="#333" stroke-width="1" />
-            <rect x="250" y="100" width="50" height="100" fill="#d5f4d5" stroke="#333" stroke-width="1" />
-            
-            <rect x="330" y="20" width="20" height="20" fill="#f4d03f" stroke="#333" stroke-width="1" />
-            <text x="360" y="35" font-size="12" fill="#333">Residential</text>
-            
-            <rect x="330" y="50" width="20" height="20" fill="#e8a5a5" stroke="#333" stroke-width="1" />
-            <text x="360" y="65" font-size="12" fill="#333">Commercial</text>
-            
-            <rect x="330" y="80" width="20" height="20" fill="#a584c5" stroke="#333" stroke-width="1" />
-            <text x="360" y="95" font-size="12" fill="#333">Industrial</text>
-            
-            <rect x="330" y="110" width="20" height="20" fill="#7cbe7c" stroke="#333" stroke-width="1" />
-            <text x="360" y="125" font-size="12" fill="#333">Agricultural</text>
-            
-            <rect x="330" y="140" width="20" height="20" fill="#a5d6f4" stroke="#333" stroke-width="1" />
-            <text x="360" y="155" font-size="12" fill="#333">Public</text>
-            
-            <rect x="330" y="170" width="20" height="20" fill="#d5f4d5" stroke="#333" stroke-width="1" />
-            <text x="360" y="185" font-size="12" fill="#333">Open space</text>
-        </svg>
+<h3>Classifying a parcel</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
+
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Review the local zoning rules
+2. Inspect the current physical use
+3. Select the correct land use code
+4. Assign the code to the parcel
+5. Review with the planning team</code></pre>
+</div>
+
+<h3>Land use and land cover</h3>
+<p>These two concepts are related but describe different things about a piece of land.</p>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Land use</div>
+        <div style="padding:15px; text-align:center;">
+            <p>What the land is used for.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Land cover</div>
+        <div style="padding:15px; text-align:center;">
+            <p>What sits on the surface.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Zoning</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Legal rules for allowed use.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">Codes</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Standard categories for use.</p>
+        </div>
     </div>
 </div>
 
-<p>
-    The diagram shows a land use map. Land use is what the land is used for; land cover is the physical surface. Typical classes include residential, commercial, industrial, agricultural, public and open space. Sources include field survey, drone or satellite images and official records. Store it as a code field with a fixed list of values. Style with Categorized symbology: one colour per class, plus a legend.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Classifying correctly</h3>
+<p>A consistent classification system makes the map useful for planning.</p>
 <ul>
-    <li><strong>Land use or land cover?</strong> Land use is what the land is used for; land cover is the physical surface.</li>
-    <li><strong>What are typical classes?</strong> Residential, commercial, industrial, agricultural, public and open space.</li>
-    <li><strong>What sources are used?</strong> Field survey, drone or satellite images and official records.</li>
-    <li><strong>How is it stored?</strong> Store it as a code field with a fixed list of values.</li>
-    <li><strong>How is it styled?</strong> Use Categorized symbology: one colour per class, plus a legend.</li>
-    <li><strong>What are the uses?</strong> Planning, tax rates, zoning checks and finding change over time.</li>
+    <li>Use a standard classification scheme such as a local government list or an international standard.</li>
+    <li>Compare land use (what people do) with land cover (what is physically there) to spot mismatches.</li>
+    <li>Check the classification with field visits or high-resolution imagery.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Use a fixed code list so every surveyor enters the same values.</p>
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Always define your classification categories clearly so different people assign the same code.</p>
 </div>
+HTML;
+echo $topic_13_12;
+?>

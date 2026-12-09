@@ -10,18 +10,7 @@ $topic_10_3 = <<<'HTML'
     <li>Know the web CRS</li>
 </ul>
 
-<h3>How tiles are addressed</h3>
-<p>A tile is one small square image of the map, and a URL template with z, x and y tells the browser which tile to download.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">tiles.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>// z = zoom, x = column, y = row
-/{z}/{x}/{y}.png
-
-// zoom 0: one tile for the world
-// each zoom level: 4x more tiles
-// Web Mercator = EPSG:3857</code></pre>
-</div>
 
 <h3>Building blocks of a web map</h3>
 <p>Most web maps combine a tile base map with a vector overlay of your own data, all shown in the Web Mercator projection.</p>
@@ -61,6 +50,18 @@ $topic_10_3 = <<<'HTML'
         </div>
     </div>
 
+</div>
+<h3>How tiles are addressed</h3>
+<p>A tile is one small square image of the map, and a URL template with z, x and y tells the browser which tile to download.</p>
+
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">tiles.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>// z = zoom, x = column, y = row
+/{z}/{x}/{y}.png
+
+// zoom 0: one tile for the world
+// each zoom level: 4x more tiles
+// Web Mercator = EPSG:3857</code></pre>
 </div>
 
 <h3>Tiles, base maps and credit</h3>

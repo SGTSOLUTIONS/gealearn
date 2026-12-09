@@ -10,17 +10,7 @@ $topic_10_23 = <<<'HTML'
     <li>Go live safely</li>
 </ul>
 
-<h3>A deployment checklist</h3>
-<p>Deployment is a short list of steps that must be done in order, so that the live site is complete, secure and reachable.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">deploy.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Copy files to the server
-2. Import the database
-3. Set secrets in the environment
-4. Enable HTTPS
-5. Test the live map</code></pre>
-</div>
 
 <h3>Deployment pieces</h3>
 <p>A live Web GIS depends on several pieces that all have to be in place before the first visit goes through.</p>
@@ -45,7 +35,17 @@ $topic_10_23 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>A deployment checklist</h3>
+<p>Deployment is a short list of steps that must be done in order, so that the live site is complete, secure and reachable.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">deploy.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Copy files to the server
+2. Import the database
+3. Set secrets in the environment
+4. Enable HTTPS
+5. Test the live map</code></pre>
+</div>
 <h3>Before you go live</h3>
 <ul>
     <li>Keep secrets in environment variables; never commit them to the repository.</li>

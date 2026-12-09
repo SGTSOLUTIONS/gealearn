@@ -25,7 +25,7 @@ DELETE /api/wards/5  remove</code></pre>
 <h3>Common status codes</h3>
 <p>A status code is a number in every response that tells the browser whether the request worked, so it should be checked first.</p>
 
-<div style="border-radius:8px; overflow:hidden; margin:15px 0; border:1px solid #ddd;">
+<div style="border-radius:8px; overflow:hidden; margin:15px 0;">
     <table style="width:100%; border-collapse:collapse; font-size:14px;">
         <tr style="background:#4a4a4a; color:white;">
             <th style="padding:12px 15px; text-align:left; width:20%;">Code</th>

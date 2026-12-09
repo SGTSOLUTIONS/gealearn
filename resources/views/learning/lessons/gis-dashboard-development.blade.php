@@ -10,18 +10,6 @@ $topic_10_21 = <<<'HTML'
     <li>Keep the dashboard fast</li>
 </ul>
 
-<h3>A simple dashboard layout</h3>
-<p>Most dashboards divide the screen into a large map area and a narrow side panel that holds the counts, charts and filters.</p>
-
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">dashboard.html</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>&lt;div class="dashboard"&gt;
-  &lt;div id="map"&gt;&lt;/div&gt;
-  &lt;aside&gt;
-    &lt;div id="chart"&gt;&lt;/div&gt;
-  &lt;/aside&gt;
-&lt;/div&gt;</code></pre>
-</div>
 
 <h3>Dashboard parts</h3>
 <p>A dashboard adds a few standard parts around the map so that the user can see the map, its numbers and the controls in one view.</p>
@@ -45,6 +33,18 @@ $topic_10_21 = <<<'HTML'
             <p>Reduce the data shown.</p>
         </div>
     </div>
+</div>
+<h3>A simple dashboard layout</h3>
+<p>Most dashboards divide the screen into a large map area and a narrow side panel that holds the counts, charts and filters.</p>
+
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">dashboard.html</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>&lt;div class="dashboard"&gt;
+  &lt;div id="map"&gt;&lt;/div&gt;
+  &lt;aside&gt;
+    &lt;div id="chart"&gt;&lt;/div&gt;
+  &lt;/aside&gt;
+&lt;/div&gt;</code></pre>
 </div>
 
 <h3>Making it work</h3>

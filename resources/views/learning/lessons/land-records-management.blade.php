@@ -1,57 +1,74 @@
-{{-- resources/views/learning/lessons/13-5-land-records-management.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 13.5: Land Records Management
+$topic_13_5 = <<<'HTML'
+<p>Land records management stores the legal facts about each parcel—such as owner, area, and rights—in relational databases. GIS links these textual records directly to map parcels for visual management.</p>
 
-<p>
-    Land records hold the non-spatial facts about each parcel: owner, area, use, rights and transfers. GIS links them to the map.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand non-spatial land records</li>
-    <li>Link records to parcels</li>
-    <li>Protect privacy and keep history</li>
+    <li>Name record fields</li>
+    <li>Join records to parcels</li>
+    <li>Keep history and privacy</li>
 </ul>
 
-<h2>Visual Guide: A parcel linked to its land record</h2>
-<div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="width: 100%; max-width: 500px; display: flex; flex-direction: column; align-items: center; background: #f4f7f6; padding: 15px; border-radius: 6px;">
-        <div style="font-weight: bold; color: #005a70; margin-bottom: 10px; font-size: 13px;">A parcel linked to its land record</div>
-        
-        <svg viewBox="0 0 400 200" style="width: 100%; font-family: sans-serif;">
-            <rect x="20" y="20" width="120" height="120" fill="#fdf0e0" stroke="#005a70" stroke-width="2" transform="rotate(-5 80 80)" />
-            <text x="80" y="90" font-size="16" fill="#005a70" font-weight="bold" text-anchor="middle" transform="rotate(-5 80 80)">P101</text>
-            
-            <line x1="150" y1="90" x2="230" y2="90" stroke="#f07b24" stroke-width="2" stroke-dasharray="6,4" />
-            <circle cx="230" cy="90" r="4" fill="#f07b24" />
-            <text x="160" y="80" font-size="12" fill="#f07b24">parcel_id</text>
+<h3>Updating an owner</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-            <rect x="250" y="20" width="130" height="140" fill="#fff" stroke="#ccc" stroke-width="1" />
-            <rect x="250" y="20" width="130" height="25" fill="#005a70" />
-            <text x="315" y="37" font-size="12" fill="#fff" font-weight="bold" text-anchor="middle">LAND RECORD</text>
-            
-            <text x="260" y="65" font-size="10" fill="#333">Parcel: <tspan font-weight="bold">P101</tspan></text>
-            <text x="260" y="85" font-size="10" fill="#333">Owner: <tspan font-weight="bold">R. Kumar</tspan></text>
-            <text x="260" y="105" font-size="10" fill="#333">Area: <tspan font-weight="bold">450 m&sup2;</tspan></text>
-            <text x="260" y="125" font-size="10" fill="#333">Use: <tspan font-weight="bold">Residential</tspan></text>
-            <text x="260" y="145" font-size="10" fill="#333">Valid: <tspan font-weight="bold">2024-01-10</tspan></text>
-        </svg>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Find the parcel by its ID
+2. Check the transfer documents
+3. End the old record with a date
+4. Add the new owner record
+5. Note who made the change</code></pre>
+</div>
+
+<h3>What a record holds</h3>
+<p>A useful record describes the land, the people connected with it and the dates.</p>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Owner</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Who holds the land.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Area and use</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Size and purpose.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Encumbrance</div>
+        <div style="padding:15px; text-align:center;">
+            <p>A claim such as a mortgage.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">Dates</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Valid from and valid to.</p>
+        </div>
     </div>
 </div>
 
-<p>
-    The diagram shows a parcel linked to its land record. Land records are tables of owner, area, use, rights and transfer history. The parcel ID joins each record to its polygon on the map. A mutation is the official update when ownership changes. An encumbrance is a claim on the land, such as a mortgage. Keep history with valid-from and valid-to dates instead of overwriting. Protect privacy: limit who sees owner details and log every change.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Terms to know</h3>
+<p>Names of record processes vary between regions.</p>
 <ul>
-    <li><strong>What are land records?</strong> Tables of owner, area, use, rights and transfer history.</li>
-    <li><strong>How are they linked to the map?</strong> The parcel ID joins each record to its polygon on the map.</li>
-    <li><strong>What is a mutation?</strong> The official update when ownership changes (the term varies by region).</li>
-    <li><strong>What is an encumbrance?</strong> A claim on the land, such as a mortgage.</li>
-    <li><strong>How do I keep history?</strong> Use valid-from and valid-to dates instead of overwriting.</li>
-    <li><strong>How do I protect privacy?</strong> Limit who sees owner details and log every change.</li>
+    <li>Mutation is the official update when ownership changes.</li>
+    <li>Limit who can see owner details and log every change.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Keep an audit log: who changed which record, and when.</p>
+<h3>Digital records and registration</h3>
+<ul>
+    <li><strong>Digitisation of records</strong> – turning paper registers and deeds into searchable data. Scanning is followed by data entry and careful checking against the original pages.</li>
+    <li><strong>Deed and title registration</strong> – recording documents versus recording ownership itself. The first gives evidence of a transaction, while the second records who holds the title.</li>
+    <li><strong>Relational databases</strong> – linked tables that avoid storing the same fact many times. Common fields such as the parcel ID connect owners, parcels and tax details.</li>
+</ul>
+
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Keep an audit log: who changed which record, and when.</p>
 </div>
+HTML;
+echo $topic_13_5;
+?>

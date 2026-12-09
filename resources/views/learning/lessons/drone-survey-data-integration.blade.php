@@ -1,95 +1,74 @@
-{{-- resources/views/learning/lessons/13-9-drone-survey-data-integration.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 13.9: Drone Survey Data Integration
+$topic_13_9 = <<<'HTML'
+<p>Drone surveying captures overlapping aerial photographs to generate precise map products like orthomosaics and 3D models. Using Ground Control Points (GCPs) ensures these highly detailed products are accurately georeferenced for GIS.</p>
 
-<p>
-    Drones capture overlapping photos that are processed into maps, surface models and point clouds for land mapping.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand drone survey products</li>
-    <li>Use ground control points (GCPs)</li>
-    <li>Digitise boundaries from orthomosaics</li>
+    <li>List drone products</li>
+    <li>Explain GCPs and GSD</li>
+    <li>Digitise from an image</li>
 </ul>
 
-<h2>Visual Guide: Drone photo grid over a site</h2>
-<div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; background: #f4f7f6; padding: 15px; border-radius: 6px;">
-        <div style="font-weight: bold; color: #005a70; margin-bottom: 10px; font-size: 13px;">Drone photo grid over a site</div>
-        
-        <svg viewBox="0 0 500 280" style="width: 100%; font-family: sans-serif;">
-            <!-- Background Site Rectangle -->
-            <rect x="20" y="20" width="380" height="200" fill="#e8f5e9" stroke="#2ecc71" stroke-width="2" />
-            
-            <!-- Grid Lines (Horizontal) -->
-            <line x1="20" y1="50" x2="400" y2="50" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="20" y1="80" x2="400" y2="80" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="20" y1="110" x2="400" y2="110" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="20" y1="140" x2="400" y2="140" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="20" y1="170" x2="400" y2="170" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="20" y1="200" x2="400" y2="200" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            
-            <!-- Grid Lines (Vertical) -->
-            <line x1="50" y1="20" x2="50" y2="220" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="80" y1="20" x2="80" y2="220" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="110" y1="20" x2="110" y2="220" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="140" y1="20" x2="140" y2="220" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="170" y1="20" x2="170" y2="220" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="200" y1="20" x2="200" y2="220" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="230" y1="20" x2="230" y2="220" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="260" y1="20" x2="260" y2="220" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="290" y1="20" x2="290" y2="220" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="320" y1="20" x2="320" y2="220" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="350" y1="20" x2="350" y2="220" stroke="#005a70" stroke-width="1" opacity="0.5" />
-            <line x1="380" y1="20" x2="380" y2="220" stroke="#005a70" stroke-width="1" opacity="0.5" />
+<h3>From flight to map</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-            <!-- Flight Path (Orange) -->
-            <path d="M 40 40 L 360 40 L 360 90 L 40 90 L 40 150 L 360 150 L 360 200 L 40 200" fill="none" stroke="#f07b24" stroke-width="3" />
-            
-            <!-- Flight Path Arrow -->
-            <polygon points="360,200 350,195 350,205" fill="#f07b24" />
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Plan the flight with high overlap
+2. Place and survey ground control points
+3. Fly and collect the photos
+4. Process the photos into map products
+5. Check accuracy and digitise</code></pre>
+</div>
 
-            <!-- Ground Control Points (Red Squares) -->
-            <rect x="30" y="30" width="12" height="12" fill="#d9534f" />
-            <rect x="370" y="30" width="12" height="12" fill="#d9534f" />
-            <rect x="30" y="190" width="12" height="12" fill="#d9534f" />
-            <rect x="370" y="190" width="12" height="12" fill="#d9534f" />
-            
-            <!-- Center GCP -->
-            <rect x="200" y="110" width="15" height="15" fill="#d9534f" />
-            <text x="207" y="140" font-size="12" fill="#d9534f" font-weight="bold" text-anchor="middle">GCP</text>
+<h3>Main products</h3>
+<p>Each product answers a different mapping need.</p>
 
-            <!-- Drone Icon (Top Right) -->
-            <g transform="translate(430, 30)">
-                <circle cx="20" cy="0" r="5" fill="#005a70" />
-                <circle cx="0" cy="20" r="5" fill="#005a70" />
-                <circle cx="40" cy="20" r="5" fill="#005a70" />
-                <circle cx="20" cy="40" r="5" fill="#005a70" />
-                <line x1="20" y1="0" x2="20" y2="40" stroke="#005a70" stroke-width="2" />
-                <line x1="0" y1="20" x2="40" y2="20" stroke="#005a70" stroke-width="2" />
-                <text x="20" y="65" font-size="12" fill="#005a70" font-weight="bold" text-anchor="middle">drone</text>
-            </g>
-        </svg>
-        
-        <div style="text-align: center; font-size: 11px; color: #666; font-style: italic; margin-top: 10px;">overlapping photos, flight lines and ground control</div>
-        <div style="text-align: center; font-size: 11px; color: #d9534f; font-weight: bold; margin-top: 5px;">GCPs decide the final accuracy</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Orthomosaic</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Corrected map image (GeoTIFF).</p>
+        </div>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">DSM</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Heights including objects.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Point cloud</div>
+        <div style="padding:15px; text-align:center;">
+            <p>3D points (LAS or LAZ).</p>
+        </div>
+    </div>
+    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">Contours</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Lines of equal height.</p>
+        </div>
     </div>
 </div>
 
-<p>
-    The diagram shows a drone photo grid over a site. Photos with high overlap are processed into maps and 3D models. Products include an orthomosaic, surface model (DSM), point cloud and contours. GCPs (ground control points) with surveyed coordinates fix the accuracy. GSD is the ground sample distance, the pixel size on the ground (e.g. 3 cm). Digitise parcel boundaries and buildings on the orthomosaic in QGIS.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Terms to know</h3>
+<p>These two terms control how accurate and detailed the result is.</p>
 <ul>
-    <li><strong>What do photos create?</strong> Maps and 3D models.</li>
-    <li><strong>What are the products?</strong> Orthomosaic, surface model (DSM), point cloud and contours.</li>
-    <li><strong>What are GCPs?</strong> Ground control points with surveyed coordinates fix the accuracy.</li>
-    <li><strong>What is GSD?</strong> Ground sample distance, the pixel size on the ground (e.g. 3 cm).</li>
-    <li><strong>How do I digitise?</strong> Digitise parcel boundaries and buildings on the orthomosaic in QGIS.</li>
-    <li><strong>What formats are used?</strong> GeoTIFF for rasters, LAS / LAZ for point clouds.</li>
+    <li>GCPs are marked points with surveyed coordinates.</li>
+    <li>GSD is the size of one pixel on the ground, for example 3 cm.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Place GCPs around the edge and in the middle of the survey area.</p>
+<h3>Flight planning, rules and photogrammetry</h3>
+<ul>
+    <li><strong>Flight planning</strong> – choosing height, speed and path before take-off. Good planning ensures enough photo overlap and efficient use of battery power.</li>
+    <li><strong>Airspace rules</strong> – permissions and no-fly zones that apply to drone flights. Operators should check the latest official rules and maps before every flight.</li>
+    <li><strong>Photogrammetry</strong> – measuring positions and shapes from overlapping photographs. Matching the same features in several photos allows 3D positions to be calculated.</li>
+</ul>
+
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Place GCPs around the edge and in the middle of the survey area.</p>
 </div>
+HTML;
+echo $topic_13_9;
+?>

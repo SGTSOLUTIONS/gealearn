@@ -1,63 +1,68 @@
-{{-- resources/views/learning/lessons/13-17-revenue-gis.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 13.17: Revenue GIS
+$topic_13_17 = <<<'HTML'
+<p>Revenue GIS integrates spatial data with financial information to manage land revenue, taxes, and government income. It helps administrators visualize revenue distribution and identify areas with poor collection rates.</p>
 
-<p>
-    Revenue GIS maps taxes and fees due, paid and overdue, so that collection can be planned and tracked.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Map arrears by ward</li>
-    <li>Find defaulters</li>
-    <li>Protect payment data</li>
+    <li>Link revenue data to maps</li>
+    <li>Analyze collection rates</li>
+    <li>Report on spatial revenue</li>
 </ul>
 
-<h2>Visual Guide: Arrears by ward</h2>
-<div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="width: 100%; max-width: 500px; display: flex; flex-direction: column; align-items: center; background: #f4f7f6; padding: 15px; border-radius: 6px;">
-        <div style="font-weight: bold; color: #005a70; margin-bottom: 10px; font-size: 13px;">Arrears by ward</div>
-        
-        <svg viewBox="0 0 400 220" style="width: 100%; font-family: sans-serif;">
-            <polygon points="10,10 190,10 200,100 10,100" fill="#fdebd0" stroke="#005a70" stroke-width="2" />
-            <text x="100" y="50" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">W3</text>
-            <text x="100" y="70" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">6%</text>
+<h3>Mapping revenue collection</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-            <polygon points="190,10 390,10 390,100 200,100" fill="#d35400" stroke="#005a70" stroke-width="2" />
-            <text x="290" y="50" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">W4</text>
-            <text x="290" y="70" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">44%</text>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Import the revenue database
+2. Join the data to ward polygons
+3. Create a choropleth map
+4. Analyse areas with low collection
+5. Generate a summary report</code></pre>
+</div>
 
-            <polygon points="10,100 200,100 190,190 10,190" fill="#f5b041" stroke="#005a70" stroke-width="2" />
-            <text x="100" y="140" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">W1</text>
-            <text x="100" y="160" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">12%</text>
+<h3>Revenue metrics</h3>
+<p>Visualizing different financial metrics helps identify trends and problems.</p>
 
-            <polygon points="200,100 390,100 390,190 190,190" fill="#e67e22" stroke="#005a70" stroke-width="2" />
-            <text x="290" y="140" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">W2</text>
-            <text x="290" y="160" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">31%</text>
-            
-            <rect x="60" y="205" width="20" height="10" fill="#fdebd0" />
-            <rect x="80" y="205" width="20" height="10" fill="#f5b041" />
-            <rect x="100" y="205" width="20" height="10" fill="#e67e22" />
-            <rect x="120" y="205" width="20" height="10" fill="#d35400" />
-            <text x="150" y="215" font-size="11" fill="#666">high arrears</text>
-        </svg>
-        <div style="text-align: center; font-size: 10px; color: #d9534f; margin-top: 5px;">map the money to act on it</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Total assessed</div>
+        <div style="padding:15px; text-align:center;">
+            <p>The expected revenue.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Total collected</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Actual money received.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Arrears</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Unpaid taxes from past years.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">Collection rate</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Collected divided by assessed.</p>
+        </div>
     </div>
 </div>
 
-<p>
-    The diagram shows arrears by ward. Revenue GIS maps taxes and fees due, paid and overdue. Data includes parcels, tax records, payments and ward or zone layers. Find defaulters by joining payments to parcels and listing arrears. Field staff use a mobile map with property details and a collection route. Reports include due, paid and arrears by ward, and collection efficiency over time. Protect data with roles, an audit log and secure connections.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Visualizing revenue</h3>
+<p>Maps make it easy for decision-makers to see which areas need attention.</p>
 <ul>
-    <li><strong>What does revenue GIS map?</strong> Taxes and fees due, paid and overdue.</li>
-    <li><strong>What data is needed?</strong> Parcels, tax records, payments and ward or zone layers.</li>
-    <li><strong>How do I find defaulters?</strong> Join payments to parcels and list arrears.</li>
-    <li><strong>How do field staff use it?</strong> With a mobile map with property details and a collection route.</li>
-    <li><strong>What reports can I make?</strong> Due, paid and arrears by ward; collection efficiency over time.</li>
-    <li><strong>How do I protect data?</strong> With roles, an audit log and secure connections.</li>
+    <li>Use red colours to highlight wards with low collection rates or high arrears.</li>
+    <li>Drill down from the ward level to individual property tax records.</li>
+    <li>Compare revenue maps with infrastructure maps to see if funds are distributed fairly.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Update payment data regularly: a revenue map is only as good as its latest payment.</p>
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Use spatial joins to automatically calculate the total revenue for each administrative zone.</p>
 </div>
+HTML;
+echo $topic_13_17;
+?>

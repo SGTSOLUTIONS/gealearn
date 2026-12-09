@@ -1,81 +1,74 @@
-{{-- resources/views/learning/lessons/13-11-property-identification.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 13.11: Property Identification
+$topic_13_11 = <<<'HTML'
+<p>Property identification assigns a unique, permanent ID to every parcel to unambiguously link spatial maps with tax rolls and legal records. A robust ID remains stable even when ownership or boundaries change.</p>
 
-<p>
-    Every property needs one unique, permanent ID so that the map, the tax roll and the field staff all refer to the same thing.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand how to build a property ID</li>
-    <li>Use QR codes for field links</li>
-    <li>Handle IDs when parcels split</li>
+    <li>Design a property ID</li>
+    <li>Keep IDs unique</li>
+    <li>Handle splits</li>
 </ul>
 
-<h2>Visual Guide: One ID on the map and on site</h2>
-<div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="width: 100%; max-width: 500px; display: flex; flex-direction: column; align-items: center; background: #f4f7f6; padding: 15px; border-radius: 6px;">
-        <div style="font-weight: bold; color: #005a70; margin-bottom: 10px; font-size: 13px;">One ID on the map and on site</div>
-        
-        <svg viewBox="0 0 400 220" style="width: 100%; font-family: sans-serif;">
-            <!-- Building -->
-            <rect x="20" y="20" width="160" height="160" fill="#fdf0e0" stroke="#005a70" stroke-width="2" />
-            <polygon points="50,80 100,40 150,80" fill="#e8a5a5" stroke="#333" stroke-width="1" />
-            <rect x="60" y="80" width="80" height="100" fill="#fff" stroke="#333" stroke-width="1" />
-            <rect x="90" y="130" width="20" height="50" fill="#a57c5a" />
-            
-            <!-- QR Code -->
-            <rect x="130" y="80" width="40" height="40" fill="#fff" stroke="#333" stroke-width="2" />
-            <rect x="135" y="85" width="5" height="5" fill="#333" />
-            <rect x="145" y="85" width="5" height="5" fill="#333" />
-            <rect x="155" y="85" width="5" height="5" fill="#333" />
-            <rect x="135" y="95" width="5" height="5" fill="#333" />
-            <rect x="155" y="95" width="5" height="5" fill="#333" />
-            <rect x="135" y="105" width="5" height="5" fill="#333" />
-            <rect x="145" y="105" width="5" height="5" fill="#333" />
-            <rect x="155" y="105" width="5" height="5" fill="#333" />
+<h3>Building a property ID</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-            <!-- ID Text -->
-            <text x="100" y="205" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">12-03-0045</text>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Take the ward number: 12
+2. Take the block number: 03
+3. Take the sequence number: 0045
+4. Join them as 12-03-0045
+5. Never reuse the ID</code></pre>
+</div>
 
-            <!-- Fields -->
-            <rect x="250" y="20" width="130" height="35" fill="#fff" stroke="#ccc" stroke-width="1" rx="4" />
-            <text x="260" y="42" font-size="12" fill="#666">Ward</text>
-            <text x="370" y="42" font-size="14" fill="#005a70" font-weight="bold" text-anchor="end">12</text>
+<h3>Ways to find a property</h3>
+<p>The ID is the key, and other details help people locate the property.</p>
 
-            <rect x="250" y="65" width="130" height="35" fill="#fff" stroke="#ccc" stroke-width="1" rx="4" />
-            <text x="260" y="87" font-size="12" fill="#666">Block</text>
-            <text x="370" y="87" font-size="14" fill="#005a70" font-weight="bold" text-anchor="end">03</text>
-
-            <rect x="250" y="110" width="130" height="35" fill="#fff" stroke="#ccc" stroke-width="1" rx="4" />
-            <text x="260" y="132" font-size="12" fill="#666">Sequence</text>
-            <text x="370" y="132" font-size="14" fill="#005a70" font-weight="bold" text-anchor="end">0045</text>
-
-            <!-- Arrow down -->
-            <line x1="315" y1="155" x2="315" y2="175" stroke="#f07b24" stroke-width="2" />
-            <polygon points="315,175 310,165 320,165" fill="#f07b24" />
-
-            <!-- Final ID -->
-            <rect x="250" y="180" width="130" height="35" fill="#005a70" rx="4" />
-            <text x="315" y="203" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle">12-03-0045</text>
-        </svg>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Property ID</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Unique and permanent.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Address</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Door number and street.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">GPS location</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Position on the map.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">QR plate</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Links the site to the record.</p>
+        </div>
     </div>
 </div>
 
-<p>
-    The diagram shows one ID on the map and on site. A property ID is a unique, permanent code for one property. Build it from ward, block and sequence, e.g. 12-03-0045. Do not base it on the owner's name: ownership changes, the ID should not. Also use door number, address and GPS location to find a property. A QR plate on the building links the field to its record. If a parcel is split, create new IDs and keep the old one in the history.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Rules for IDs</h3>
+<p>A good ID stays the same even when other details change.</p>
 <ul>
-    <li><strong>What is a property ID?</strong> A unique, permanent code for one property.</li>
-    <li><strong>How do I build it?</strong> Build it from ward, block and sequence, e.g. 12-03-0045.</li>
-    <li><strong>Should I use the owner's name?</strong> No. Ownership changes, the ID should not.</li>
-    <li><strong>What else helps find a property?</strong> Door number, address and GPS location.</li>
-    <li><strong>What is a QR plate?</strong> A QR plate on the building links the field to its record.</li>
-    <li><strong>What if a parcel splits?</strong> Create new IDs and keep the old one in the history.</li>
+    <li>Do not base the ID on the owner's name.</li>
+    <li>After a split, issue new IDs and keep the old one in history.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Never reuse a retired ID.</p>
+<h3>Addresses, geocoding and national IDs</h3>
+<ul>
+    <li><strong>Address systems</strong> – standard street names and numbering that help locate properties. Consistent addresses help with service delivery, tax notices and emergency response.</li>
+    <li><strong>Geocoding</strong> – converting a written address into map coordinates. Results should be checked, because incomplete addresses can be placed wrongly.</li>
+    <li><strong>National parcel identifiers</strong> – for example ULPIN (Bhu-Aadhaar) in India. A common identifier helps to connect records held by different departments.</li>
+</ul>
+
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Never reuse a retired ID.</p>
 </div>
+HTML;
+echo $topic_13_11;
+?>

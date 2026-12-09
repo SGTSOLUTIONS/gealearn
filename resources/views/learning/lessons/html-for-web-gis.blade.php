@@ -10,20 +10,7 @@ $topic_10_4 = <<<'HTML'
     <li>Load scripts and styles</li>
 </ul>
 
-<h3>A minimal map page</h3>
-<p>This page has the three parts every web map needs: a link to the CSS, an empty div for the map and a script that fills it.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">index.html</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;&lt;head&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;link rel="stylesheet" href="map.css"&gt;
-&lt;/head&gt;&lt;body&gt;
-&lt;div id="map"&gt;&lt;/div&gt;
-&lt;script src="map.js"&gt;&lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;</code></pre>
-</div>
 
 <h3>Key tags</h3>
 <p>A tag is an instruction that tells the browser what an element is, such as a container, a script or a control; HTML gives the structure and CSS gives the style.</p>
@@ -53,6 +40,20 @@ $topic_10_4 = <<<'HTML'
             <p>Search and filter controls.</p>
         </div>
     </div>
+</div>
+<h3>A minimal map page</h3>
+<p>This page has the three parts every web map needs: a link to the CSS, an empty div for the map and a script that fills it.</p>
+
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">index.html</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;link rel="stylesheet" href="map.css"&gt;
+&lt;/head&gt;&lt;body&gt;
+&lt;div id="map"&gt;&lt;/div&gt;
+&lt;script src="map.js"&gt;&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre>
 </div>
 
 <h3>Loading order</h3>

@@ -10,18 +10,7 @@ $topic_10_17 = <<<'HTML'
     <li>Update the map safely</li>
 </ul>
 
-<h3>Filtering on property</h3>
-<p>This example checks each feature's properties and shows only those features that match the search text.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">filter.js</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>const term = input.value.toLowerCase();
-layer.eachLayer(f =&gt; {
-  const name = f.feature.properties.name.toLowerCase();
-  const show = name.includes(term);
-  show ? layer.addLayer(f) : layer.removeLayer(f);
-});</code></pre>
-</div>
 
 <h3>Search and filter steps</h3>
 <p>Every filter follows the same steps: read the input, compare it with each feature, and change what the map shows.</p>
@@ -45,6 +34,18 @@ layer.eachLayer(f =&gt; {
             <p>Add or remove features.</p>
         </div>
     </div>
+</div>
+<h3>Filtering on property</h3>
+<p>This example checks each feature's properties and shows only those features that match the search text.</p>
+
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">filter.js</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>const term = input.value.toLowerCase();
+layer.eachLayer(f =&gt; {
+  const name = f.feature.properties.name.toLowerCase();
+  const show = name.includes(term);
+  show ? layer.addLayer(f) : layer.removeLayer(f);
+});</code></pre>
 </div>
 
 <h3>Doing it well</h3>

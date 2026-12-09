@@ -10,20 +10,7 @@ $topic_10_9 = <<<'HTML'
     <li>Load GeoJSON in JavaScript</li>
 </ul>
 
-<h3>A GeoJSON feature</h3>
-<p>A GeoJSON feature pairs a geometry (the shape of the place) with properties (its attributes); this example stores one school as a single point.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">school.geojson</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>{
-  "type": "Feature",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [80.27, 13.08]
-  },
-  "properties": { "name": "School A" }
-}</code></pre>
-</div>
 
 <h3>Parts of GeoJSON</h3>
 <p>GeoJSON files nest a few standard objects, and the coordinate order inside them is always x first: longitude, then latitude.</p>
@@ -53,6 +40,20 @@ $topic_10_9 = <<<'HTML'
             <p>[longitude, latitude].</p>
         </div>
     </div>
+</div>
+<h3>A GeoJSON feature</h3>
+<p>A GeoJSON feature pairs a geometry (the shape of the place) with properties (its attributes); this example stores one school as a single point.</p>
+
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">school.geojson</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [80.27, 13.08]
+  },
+  "properties": { "name": "School A" }
+}</code></pre>
 </div>
 
 <h3>Using GeoJSON</h3>

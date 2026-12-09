@@ -10,20 +10,7 @@ $topic_10_18 = <<<'HTML'
     <li>Keep edits safe</li>
 </ul>
 
-<h3>Drawing with Leaflet.draw</h3>
-<p>The Leaflet.draw plugin adds a toolbar of drawing tools to the map, and fires an event with the new feature when the user finishes drawing.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">edit.js</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>const drawn = new L.FeatureGroup();
-map.addLayer(drawn);
-new L.Control.Draw({ edit: { featureGroup: drawn } }).addTo(map);
-map.on(L.Draw.Event.CREATED, e =&gt; {
-  const layer = e.layer;
-  drawn.addLayer(layer);
-  save(layer.toGeoJSON());
-});</code></pre>
-</div>
 
 <h3>An edit cycle</h3>
 <p>An edit has three parts: the user draws or changes a feature, the page turns it into GeoJSON, and the server stores the result.</p>
@@ -48,7 +35,20 @@ map.on(L.Draw.Event.CREATED, e =&gt; {
         </div>
     </div>
 </div>
+<h3>Drawing with Leaflet.draw</h3>
+<p>The Leaflet.draw plugin adds a toolbar of drawing tools to the map, and fires an event with the new feature when the user finishes drawing.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">edit.js</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>const drawn = new L.FeatureGroup();
+map.addLayer(drawn);
+new L.Control.Draw({ edit: { featureGroup: drawn } }).addTo(map);
+map.on(L.Draw.Event.CREATED, e =&gt; {
+  const layer = e.layer;
+  drawn.addLayer(layer);
+  save(layer.toGeoJSON());
+});</code></pre>
+</div>
 <h3>Safety and validation</h3>
 <ul>
     <li>Never trust the browser: validate the geometry and properties on the server before storing them.</li>

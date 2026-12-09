@@ -10,19 +10,7 @@ $topic_10_14 = <<<'HTML'
     <li>Show a layer control</li>
 </ul>
 
-<h3>Adding layers</h3>
-<p>Each layer has its own source and is drawn in order, so the layers added last sit on top of the ones added before.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">layers.js</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>const base = L.tileLayer(url);
-const markers = L.layerGroup();
-
-L.control.layers(
-  { 'Streets': base },
-  { 'Schools': markers }
-).addTo(map);</code></pre>
-</div>
 
 <h3>Base and overlay layers</h3>
 <p>A base layer sets the background of the whole map, while an overlay layer adds features that the user can turn on or off.</p>
@@ -47,7 +35,19 @@ L.control.layers(
         </div>
     </div>
 </div>
+<h3>Adding layers</h3>
+<p>Each layer has its own source and is drawn in order, so the layers added last sit on top of the ones added before.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">layers.js</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>const base = L.tileLayer(url);
+const markers = L.layerGroup();
+
+L.control.layers(
+  { 'Streets': base },
+  { 'Schools': markers }
+).addTo(map);</code></pre>
+</div>
 <h3>Order and control</h3>
 <ul>
     <li>The drawing order follows the order of the layer list; use bringToFront() or z-index to change it.</li>

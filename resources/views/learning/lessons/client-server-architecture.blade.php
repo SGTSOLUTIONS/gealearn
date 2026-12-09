@@ -10,16 +10,7 @@ $topic_10_2 = <<<'HTML'
     <li>Explain the three tiers</li>
 </ul>
 
-<h3>The browser asks, the server answers</h3>
-<p>Client-side code sends a request to a server address and receives data back; fetch() is the standard way to do this in JavaScript.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">client.js</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>// the browser asks, the server answers
-fetch('/api/wards.php')
-  .then(r =&gt; r.json())
-  .then(data =&gt; console.log(data));</code></pre>
-</div>
 
 <h3>Three tiers of a Web GIS</h3>
 <p>A tier is one layer of the system. The request goes down from the browser to the database, and the response comes back up.</p>
@@ -45,6 +36,16 @@ fetch('/api/wards.php')
     </div>
 </div>
 
+<h3>The browser asks, the server answers</h3>
+<p>Client-side code sends a request to a server address and receives data back; fetch() is the standard way to do this in JavaScript.</p>
+
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">client.js</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>// the browser asks, the server answers
+fetch('/api/wards.php')
+  .then(r =&gt; r.json())
+  .then(data =&gt; console.log(data));</code></pre>
+</div>
 <h3>Requests and responses</h3>
 <p>Every exchange is a request from the client and a response from the server that carries data plus a status code such as 200.</p>
 

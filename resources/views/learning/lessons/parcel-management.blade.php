@@ -1,66 +1,74 @@
-{{-- resources/views/learning/lessons/13-4-parcel-management.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 13.4: Parcel Management
+$topic_13_4 = <<<'HTML'
+<p>Parcel management tracks the historical and spatial changes of land parcels over time. It ensures that when land is split, merged, or transferred, the map and its ownership history remain perfectly accurate.</p>
 
-<p>
-    Parcels change over time: they are split, merged or transferred. Parcel management keeps the map and the history correct.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand subdivision, merger and transfer</li>
-    <li>Keep history of old parcels</li>
-    <li>Link parent and child parcels</li>
+    <li>Describe split and merge</li>
+    <li>Keep parcel history</li>
+    <li>Check areas after changes</li>
 </ul>
 
-<h2>Visual Guide: Subdivision and merger</h2>
-<div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="width: 100%; max-width: 500px; display: flex; flex-direction: column; align-items: center; background: #f4f7f6; padding: 15px; border-radius: 6px;">
-        <div style="font-weight: bold; color: #005a70; margin-bottom: 10px; font-size: 13px;">Subdivision and merger</div>
-        
-        <svg viewBox="0 0 400 250" style="width: 100%; font-family: sans-serif;">
-            <text x="200" y="20" font-size="12" fill="#666" font-weight="bold" text-anchor="middle">SPLIT</text>
-            <rect x="20" y="40" width="120" height="60" fill="#fdf0e0" stroke="#005a70" stroke-width="2" />
-            <text x="80" y="75" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">P3</text>
-            
-            <path d="M 160 70 L 190 70" stroke="#f07b24" stroke-width="2" />
-            <polygon points="190,70 180,65 180,75" fill="#f07b24" />
-            
-            <rect x="210" y="40" width="60" height="60" fill="#e8f5e9" stroke="#005a70" stroke-width="2" />
-            <text x="240" y="75" font-size="12" fill="#005a70" font-weight="bold" text-anchor="middle">P3-A</text>
-            <rect x="270" y="40" width="60" height="60" fill="#e3f2fd" stroke="#005a70" stroke-width="2" />
-            <text x="300" y="75" font-size="12" fill="#005a70" font-weight="bold" text-anchor="middle">P3-B</text>
-            <line x1="270" y1="40" x2="270" y2="100" stroke="#d9534f" stroke-width="2" stroke-dasharray="4,2" />
+<h3>Splitting a parcel</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-            <text x="200" y="140" font-size="12" fill="#666" font-weight="bold" text-anchor="middle">MERGE</text>
-            <rect x="20" y="160" width="60" height="60" fill="#fdf0e0" stroke="#005a70" stroke-width="2" />
-            <text x="50" y="195" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">P1</text>
-            <rect x="80" y="160" width="60" height="60" fill="#e8f5e9" stroke="#005a70" stroke-width="2" />
-            <text x="110" y="195" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">P2</text>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Confirm the approved split
+2. Close the old parcel with an end date
+3. Draw the new parcels
+4. Link each new parcel to the old one
+5. Check that the areas add up</code></pre>
+</div>
 
-            <path d="M 160 190 L 190 190" stroke="#f07b24" stroke-width="2" />
-            <polygon points="190,190 180,185 180,195" fill="#f07b24" />
+<h3>Types of change</h3>
+<p>Each kind of change affects the shape or the owner in a different way.</p>
 
-            <rect x="210" y="160" width="120" height="60" fill="#e3f2fd" stroke="#005a70" stroke-width="2" />
-            <text x="270" y="195" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">P12</text>
-        </svg>
-        <div style="text-align: center; font-size: 10px; color: #d9534f; margin-top: 5px;">keep the old parcels as history</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
+    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Subdivision</div>
+        <div style="padding:15px; text-align:center;">
+            <p>One parcel becomes several.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Merger</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Adjacent parcels become one.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Transfer</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Owner changes, shape stays.</p>
+        </div>
+    </div>
+    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
+        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">History</div>
+        <div style="padding:15px; text-align:center;">
+            <p>Old records are kept.</p>
+        </div>
     </div>
 </div>
 
-<p>
-    The diagram shows subdivision and merger. Subdivision is when one parcel is split into two or more new parcels. Merger is when adjacent parcels are joined into one. Transfer is when ownership changes but the shape stays the same. Keep the old parcel as history with an end date and links to its children. A parent-child link records which new parcels came from which old one.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Good practice</h3>
+<p>A clear history lets anyone trace how a present parcel was formed.</p>
 <ul>
-    <li><strong>What is subdivision?</strong> One parcel is split into two or more new parcels.</li>
-    <li><strong>What is a merger?</strong> Adjacent parcels are joined into one.</li>
-    <li><strong>What is a transfer?</strong> Ownership changes but the shape stays the same.</li>
-    <li><strong>How do I keep history?</strong> Keep the old parcel with an end date and links to its children.</li>
-    <li><strong>What is a parent-child link?</strong> It records which new parcels came from which old one.</li>
-    <li><strong>What should I check after a split?</strong> The new areas should add up to the old area.</li>
+    <li>A parent-child link records which parcel each new one came from.</li>
+    <li>New areas should add up to the old area, within tolerance.</li>
 </ul>
 
-<div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> After a split, the new areas should add up to the old area.</p>
+<h3>Reorganising and acquiring land</h3>
+<ul>
+    <li><strong>Land consolidation</strong> – rearranging scattered holdings into larger, compact plots. It can improve access, irrigation and the efficient use of farm machinery.</li>
+    <li><strong>Land acquisition</strong> – obtaining private land for public projects under the law. Parcel maps help to identify affected owners and calculate the area to be taken.</li>
+    <li><strong>Layout approval</strong> – official checking of a proposed plot layout before development. The check covers road widths, plot sizes, open spaces and basic services.</li>
+</ul>
+
+<div style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Never delete an old parcel; give it an end date.</p>
 </div>
+HTML;
+echo $topic_13_4;
+?>

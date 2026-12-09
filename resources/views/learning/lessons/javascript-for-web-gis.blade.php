@@ -10,16 +10,7 @@ $topic_10_6 = <<<'HTML'
     <li>Load data with fetch</li>
 </ul>
 
-<h3>A small data example</h3>
-<p>This code filters an array of wards, writes the number of results into the page, and shows the pattern used to load data from a URL with fetch.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">map.js</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>const wards = [{name:'A', pop:5400}];
-const big = wards.filter(w =&gt; w.pop &gt; 5000);
-document.getElementById('n').textContent = big.length;
-fetch(url).then(r =&gt; r.json());</code></pre>
-</div>
 
 <h3>JavaScript you will use most</h3>
 <p>A handful of language features cover most Web GIS work: storing values, working on lists and loading data asynchronously.</p>
@@ -50,7 +41,16 @@ fetch(url).then(r =&gt; r.json());</code></pre>
         </div>
     </div>
 </div>
+<h3>A small data example</h3>
+<p>This code filters an array of wards, writes the number of results into the page, and shows the pattern used to load data from a URL with fetch.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">map.js</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>const wards = [{name:'A', pop:5400}];
+const big = wards.filter(w =&gt; w.pop &gt; 5000);
+document.getElementById('n').textContent = big.length;
+fetch(url).then(r =&gt; r.json());</code></pre>
+</div>
 <h3>Terms to know</h3>
 <p>These terms appear in almost every web map script, so it helps to know exactly what each one means before you start building maps with JavaScript.</p>
 <ul>

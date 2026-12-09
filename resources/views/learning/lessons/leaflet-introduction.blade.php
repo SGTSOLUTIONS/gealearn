@@ -10,17 +10,7 @@ $topic_10_11 = <<<'HTML'
     <li>Extend it with plugins</li>
 </ul>
 
-<h3>A basic Leaflet map</h3>
-<p>Leaflet needs only a map object, a view and a tile layer to show a first map, and the attribution text credits the provider of the tiles.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">leaflet_map.js</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>const map = L.map('map').setView([13.08, 80.27], 11);
-const base = 'https://tile.openstreetmap.org';
-L.tileLayer(base + '/{z}/{x}/{y}.png', {
-  attribution: '© OpenStreetMap contributors'
-}).addTo(map);</code></pre>
-</div>
 
 <h3>Why teams choose Leaflet</h3>
 <p>Leaflet is lightweight and quick to learn, with the most common map features built in and a large collection of plugins for everything else.</p>
@@ -51,7 +41,17 @@ L.tileLayer(base + '/{z}/{x}/{y}.png', {
         </div>
     </div>
 </div>
+<h3>A basic Leaflet map</h3>
+<p>Leaflet needs only a map object, a view and a tile layer to show a first map, and the attribution text credits the provider of the tiles.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">leaflet_map.js</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>const map = L.map('map').setView([13.08, 80.27], 11);
+const base = 'https://tile.openstreetmap.org';
+L.tileLayer(base + '/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors'
+}).addTo(map);</code></pre>
+</div>
 <h3>Everyday Leaflet calls</h3>
 <p>These calls cover most first maps: adding a marker to the map, showing a popup when the marker is clicked, and extending Leaflet with plugins.</p>
 

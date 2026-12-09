@@ -10,19 +10,7 @@ $topic_10_5 = <<<'HTML'
     <li>Know z-index and media queries</li>
 </ul>
 
-<h3>A full-screen map</h3>
-<p>A map needs a height, or it stays invisible on the page. These rules make the map fill the screen and float a legend panel above it.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">map.css</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>html, body { height: 100%; margin: 0; }
-#map { height: 100vh; width: 100%; }
-#legend {
-  position: absolute;
-  background: white;
-  padding: 6px 8px;
-}</code></pre>
-</div>
 
 <h3>CSS jobs in a Web GIS</h3>
 <p>CSS handles layout rather than data: it sizes the map, places panels, sets colours and adapts the page to small screens.</p>
@@ -53,7 +41,19 @@ $topic_10_5 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>A full-screen map</h3>
+<p>A map needs a height, or it stays invisible on the page. These rules make the map fill the screen and float a legend panel above it.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">map.css</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.5; color:#f1f5f9;"><code>html, body { height: 100%; margin: 0; }
+#map { height: 100vh; width: 100%; }
+#legend {
+  position: absolute;
+  background: white;
+  padding: 6px 8px;
+}</code></pre>
+</div>
 <h3>Common questions</h3>
 <p>A few simple rules explain most CSS problems in web maps: the height of the map, how elements are positioned, and the order in which they are drawn.</p>
 <ul>
