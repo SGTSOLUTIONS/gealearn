@@ -1,81 +1,85 @@
-{{-- resources/views/learning/lessons/11-3-workspaces.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 11.3: Workspaces and Stores
+$topic_11_3 = <<<'HTML'
 <p>
     A workspace groups layers under one name, a store connects to a data source, and a layer is one published dataset.
-    Understanding this hierarchy is essential for organising GeoServer.
+    This hierarchy shows how one workspace holds stores, each store holds layers, and every layer gets a full name with the workspace first.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand workspaces, stores, and layers</li>
-    <li>Identify store types</li>
-    <li>Name layers correctly</li>
+    <li>Explain workspace, store and layer</li>
+    <li>Name the store types</li>
+    <li>Write a full layer name</li>
 </ul>
 
-<h2>Visual Guide: GeoServer Hierarchy</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Workspace</div>
-        <div style="padding: 8px; background: #fff;">namespace: city</div>
+<h3>Visual Guide: The Four Objects</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #1565C0; color: #fff; padding: 6px; font-weight: bold;">Workspace</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Namespace: city</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Store</div>
-        <div style="padding: 8px; background: #fff;">connection: city_db</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">Store</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Connection: city_db</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Layer</div>
-        <div style="padding: 8px; background: #fff;">dataset: wards</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">Layer</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Dataset: wards</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">Style</div>
-        <div style="padding: 8px; background: #fff;">how it looks</div>
-    </div>
-</div>
-
-<div style="display: flex; justify-content: space-between; margin: 20px 0; font-size: 11px;">
-    <div style="width: 55%; border-radius: 6px; overflow: hidden; background: #282A35; color: #fff;">
-        <div style="padding: 6px 12px; background: #1e2b3c; font-size: 11px;">hierarchy.txt</div>
-        <div style="padding: 10px; font-family: Consolas, monospace; text-align: left;">
-            workspace : city<br>
-            &nbsp;&nbsp;store : city_db (PostGIS)<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;layer : wards<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;layer : schools<br>
-            &nbsp;&nbsp;store : terrain (GeoTIFF)<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;layer : dem<br><br>
-            full layer names:<br>
-            city:wards &nbsp; city:schools &nbsp; city:dem
-        </div>
-    </div>
-    <div style="width: 40%; border: 2px solid #04AA6D; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #04AA6D; font-size: 12px;">Store types</strong>
-        <ul style="font-size: 11px; margin: 5px 0 0 15px; padding: 0; text-align: left;">
-            <li>Data stores: vector</li>
-            <li>Coverage stores: raster</li>
-            <li>Cascaded stores: other servers</li>
-        </ul>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Style</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">How it looks</div>
     </div>
 </div>
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Workspace &rarr; Store &rarr; Layer &rarr; Style
+</div>
 
-<p>
-    The diagram shows the hierarchy from workspace to store to layer to style, along with the different store types.
-</p>
+<h3>A workspace, its stores and layers</h3>
+<div style="margin: 15px 0; padding: 10px 14px; background: #282A35; color: #fff; border-radius: 4px; font-family: monospace; font-size: 13px; overflow-x:auto;">
+    workspace : city<br>
+    &nbsp;&nbsp;store : city_db (PostGIS)<br>
+    &nbsp;&nbsp;layer : wards<br>
+    &nbsp;&nbsp;layer : schools<br>
+    &nbsp;&nbsp;store : terrain (GeoTIFF)<br>
+    &nbsp;&nbsp;layer : dem<br>
+    <strong>full layer names: city:wards city:schools city:dem</strong>
+</div>
 
-<h2>Key Points (Q&A)</h2>
+<h3>Store types</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left; width:35%;">Store type</th>
+            <th style="padding:10px; text-align:left; width:65%;">Holds</th>
+        </tr>
+        <tr>
+            <td style="padding:10px; border:1px solid #ddd;"><strong>Data store</strong></td>
+            <td style="padding:10px; border:1px solid #ddd;">Vector data: Shapefile, PostGIS, GeoPackage</td>
+        </tr>
+        <tr style="background:#f9fbfd;">
+            <td style="padding:10px; border:1px solid #ddd;"><strong>Coverage store</strong></td>
+            <td style="padding:10px; border:1px solid #ddd;">Raster data: GeoTIFF, ImageMosaic</td>
+        </tr>
+        <tr>
+            <td style="padding:10px; border:1px solid #ddd;"><strong>Cascaded store</strong></td>
+            <td style="padding:10px; border:1px solid #ddd;">WMS, WMTS or WFS from another server</td>
+        </tr>
+    </table>
+</div>
+
 <ul>
-    <li><strong>What is a workspace?</strong> A container that groups related layers and stores under one name (namespace).</li>
-    <li><strong>What is a store?</strong> A connection to a data source such as a PostGIS database, shapefile or GeoTIFF.</li>
-    <li><strong>What is a layer?</strong> One published dataset from a store, with its CRS, bounds and style.</li>
-    <li><strong>How is a layer named?</strong> <code>workspace:layer</code>, for example <code>city:wards</code>.</li>
-    <li><strong>Which store types exist?</strong> Data stores (vector), coverage stores (raster) and cascaded stores.</li>
-    <li><strong>Why use several workspaces?</strong> To separate projects or teams and to set security rules per workspace.</li>
-    <li><strong>Can one store hold many layers?</strong> Yes. A PostGIS store can publish every table in a schema.</li>
-    <li><strong>What is the default workspace?</strong> The one used when a request names a layer without a prefix.</li>
+    <li>Use several workspaces to separate projects or teams and to set security rules per workspace; one store can hold many layers.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Plan workspace names first: short, lowercase and without spaces.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Plan workspace names first: short, lowercase and without spaces.</p>
 </div>
+HTML;
+
+echo $topic_11_3;
+?>

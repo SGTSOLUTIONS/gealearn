@@ -1,113 +1,56 @@
-{{-- resources/views/learning/lessons/14-18-production-deployment.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 14.18: Production Deployment
+$topic_14_18 = <<<'HTML'
 <p>
-    Deployment moves the finished system from the development computer to a server where real users can use it.
+    Production deployment is the process of moving the GIS application from a development environment to a live server.
+    A successful deployment involves configuring the server, securing the environment, and ensuring a smooth transition for users.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand the three environments</li>
-    <li>Set up the server securely</li>
-    <li>Monitor and roll back if needed</li>
+    <li>Set up production servers (cloud or on-premise)</li>
+    <li>Configure environment variables and secrets</li>
+    <li>Automate deployment and rollback strategies</li>
 </ul>
 
-<h2>Visual Guide: From development to production</h2>
-<div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="width: 60%; max-width: 650px; display: flex; flex-direction: column; align-items: center; background: #eef4f0; padding: 25px 15px; border-radius: 6px; font-family: sans-serif;">
-        
-        <div style="font-weight: bold; color: #005a70; margin-bottom: 25px; font-size: 14px;">From development to production</div>
-        
-        <svg viewBox="0 0 650 340" style="width: 100%;">
-            
-            <!-- ================= TOP ROW (ENVIRONMENTS) ================= -->
-            
-            <!-- 1. Development -->
-            <rect x="20" y="20" width="130" height="130" fill="#fff" stroke="#005a70" stroke-width="2" rx="8" />
-            <!-- Laptop Icon -->
-            <rect x="45" y="45" width="80" height="45" fill="#e0f2f1" stroke="#005a70" stroke-width="2" />
-            <rect x="40" y="90" width="90" height="10" fill="#005a70" rx="2" />
-            <!-- Text -->
-            <text x="85" y="125" font-size="13" fill="#005a70" font-weight="bold" text-anchor="middle">Development</text>
-            <text x="85" y="142" font-size="11" fill="#666" text-anchor="middle">your computer</text>
-
-            <!-- Arrow 1 -->
-            <path d="M 160 85 L 190 85" stroke="#f07b24" stroke-width="2" />
-            <polygon points="190,85 180,80 180,90" fill="#f07b24" />
-            <text x="175" y="75" font-size="11" fill="#f07b24" font-weight="bold" text-anchor="middle">test</text>
-
-            <!-- 2. Staging -->
-            <rect x="200" y="20" width="130" height="130" fill="#fff" stroke="#f07b24" stroke-width="2" rx="8" />
-            <!-- Desktop Icon -->
-            <rect x="225" y="45" width="80" height="45" fill="#fdf0e0" stroke="#f07b24" stroke-width="2" />
-            <rect x="220" y="90" width="90" height="10" fill="#f07b24" rx="2" />
-            <!-- Text -->
-            <text x="265" y="125" font-size="13" fill="#f07b24" font-weight="bold" text-anchor="middle">Staging</text>
-            <text x="265" y="142" font-size="11" fill="#666" text-anchor="middle">test copy</text>
-
-            <!-- Arrow 2 -->
-            <path d="M 340 85 L 370 85" stroke="#f07b24" stroke-width="2" />
-            <polygon points="370,85 360,80 360,90" fill="#f07b24" />
-            <text x="355" y="75" font-size="11" fill="#f07b24" font-weight="bold" text-anchor="middle">release</text>
-
-            <!-- 3. Production -->
-            <rect x="380" y="20" width="130" height="130" fill="#fff" stroke="#005a70" stroke-width="2" rx="8" />
-            <!-- Server Icon -->
-            <rect x="400" y="45" width="90" height="20" fill="#666" rx="2" />
-            <circle cx="480" cy="55" r="3" fill="#2ecc71" />
-            <rect x="400" y="70" width="90" height="20" fill="#666" rx="2" />
-            <rect x="400" y="95" width="90" height="20" fill="#666" rx="2" />
-            <circle cx="480" cy="105" r="3" fill="#2ecc71" />
-            <!-- Text -->
-            <text x="445" y="125" font-size="13" fill="#005a70" font-weight="bold" text-anchor="middle">Production</text>
-            <text x="445" y="142" font-size="11" fill="#666" text-anchor="middle">live users</text>
-
-            <!-- ================= BOTTOM ROW (TASKS) ================= -->
-            
-            <!-- 1. HTTPS Box -->
-            <rect x="20" y="180" width="150" height="80" fill="#fff" stroke="#cce5e5" stroke-width="1.5" rx="6" />
-            <!-- Lock Icon -->
-            <rect x="75" y="200" width="25" height="20" fill="#005a70" rx="3" />
-            <path d="M 80 200 V 192 C 80 185, 95 185, 95 192 V 200" fill="none" stroke="#005a70" stroke-width="3" />
-            <circle cx="87.5" cy="210" r="2.5" fill="#fff" />
-            <!-- Text -->
-            <text x="95" y="245" font-size="12" fill="#005a70" font-weight="bold" text-anchor="middle">HTTPS</text>
-
-            <!-- 2. Backup Box -->
-            <rect x="190" y="180" width="150" height="80" fill="#fff" stroke="#cce5e5" stroke-width="1.5" rx="6" />
-            <!-- Database Cylinder -->
-            <ellipse cx="265" cy="200" rx="20" ry="6" fill="#fdf0e0" stroke="#005a70" stroke-width="2" />
-            <path d="M 245 200 L 245 225 C 245 235, 285 235, 285 225 L 285 200" fill="#fdf0e0" stroke="#005a70" stroke-width="2" />
-            <!-- Text -->
-            <text x="265" y="245" font-size="12" fill="#005a70" font-weight="bold" text-anchor="middle">Backup</text>
-
-            <!-- 3. Monitor Box -->
-            <rect x="360" y="180" width="200" height="80" fill="#fff" stroke="#cce5e5" stroke-width="1.5" rx="6" />
-            <!-- Line Chart -->
-            <polyline points="390,235 420,210 450,225 480,195 510,220 540,195" fill="none" stroke="#d35400" stroke-width="2" />
-            <!-- Text -->
-            <text x="460" y="245" font-size="12" fill="#005a70" font-weight="bold" text-anchor="middle">Monitor</text>
-
-        </svg>
-        
-        <div style="text-align: center; font-size: 12px; color: #d9534f; margin-top: -15px; font-weight: bold;">test on staging first</div>
+<h3>Visual Guide: Deployment Pipeline</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Source Code</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Git repository main branch</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">2 Build</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Compile assets, install dependencies</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">3 Test</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Run automated tests</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">4 Deploy</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Push to production server</div>
     </div>
 </div>
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Source &rarr; Build &rarr; Test &rarr; Deploy
+</div>
 
-<p>
-    The diagram shows the three environments and post-deployment tasks. Three environments are development, staging (a test copy) and production (live). Server set-up includes web server, database, firewall and HTTPS certificate. Configuration keeps passwords and settings outside the code. Backup before release and have a rollback plan. Monitoring watches errors, load and disk space. Train users and announce the release with its known limits.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Deployment Checklist</h3>
 <ul>
-    <li><strong>What are the three environments?</strong> Development, staging (a test copy) and production (live).</li>
-    <li><strong>What does server set-up include?</strong> Web server, database, firewall and HTTPS certificate.</li>
-    <li><strong>Where do passwords and settings go?</strong> Outside the code, in environment variables or config files.</li>
-    <li><strong>What should happen before release?</strong> Backup before release and have a rollback plan.</li>
-    <li><strong>What does monitoring watch?</strong> Errors, load and disk space.</li>
-    <li><strong>What should I do with users?</strong> Train users and announce the release with its known limits.</li>
+    <li><strong>Environment configuration:</strong> Store database credentials, API keys, and tokens in environment variables (e.g., <code>.env</code> files), never in the source code.</li>
+    <li><strong>Server setup:</strong> Use a production-grade web server (Nginx, Apache) and WSGI/ASGI server (Gunicorn) if using Python. Enable HTTPS.</li>
+    <li><strong>Database migrations:</strong> Run database schema updates carefully using migration scripts to avoid data loss.</li>
+    <li><strong>Backup & Rollback:</strong> Always backup the database before deploying. Have a plan to roll back to the previous version if something fails.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Deploy first to staging and test with real data before touching production.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Deploy to a staging environment first that mirrors production exactly, to catch bugs safely.</p>
 </div>
+HTML;
+
+echo $topic_14_18;
+?>

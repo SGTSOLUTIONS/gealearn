@@ -1,61 +1,63 @@
-{{-- resources/views/learning/lessons/15-5-geopandas.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 15.5: GeoPandas Reference
+$topic_15_5 = <<<'HTML'
 <p>
-    GeoPandas adds geometry to pandas tables, so you can analyse spatial data in Python with a few readable lines.
-    A GeoDataFrame is a pandas table with a special geometry column.
+    GeoPandas adds geometry to pandas tables, so spatial data can be analysed in Python in a few readable lines.
+    A GeoDataFrame is a pandas table with a special geometry column. Normal pandas tools work too, such as filtering and grouping.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Read, reproject and filter spatial data in Python</li>
-    <li>Run spatial joins and overlays</li>
-    <li>Save results and make quick maps</li>
+    <li>Explain a GeoDataFrame</li>
+    <li>Read and reproject a layer</li>
+    <li>Join and summarise layers</li>
 </ul>
 
-<h2>Visual Guide: A GeoPandas Workflow</h2>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 31%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Read</div>
-        <div style="padding: 8px; background: #fff; text-align: left; font-family: Consolas, monospace; font-size: 10px;">
-            gdf = gpd.read_file("parcels.shp")<br><br>
-            gdf = gdf.to_crs(epsg=32644)
-        </div>
+<h3>Visual Guide: Analysing a Layer in Python</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Step 1</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Read file into GeoDataFrame</div>
     </div>
-    <div style="width: 31%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Analyse</div>
-        <div style="padding: 8px; background: #fff; text-align: left; font-family: Consolas, monospace; font-size: 10px;">
-            gdf["area_sqm"] = gdf.area<br><br>
-            joined = gpd.sjoin(gdf, wards, predicate="within")
-        </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">Step 2</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Check CRS &amp; first rows</div>
     </div>
-    <div style="width: 31%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Save</div>
-        <div style="padding: 8px; background: #fff; text-align: left; font-family: Consolas, monospace; font-size: 10px;">
-            big.to_file("big.gpkg", driver="GPKG")<br><br>
-            gdf.explore()
-        </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">Step 3</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Reproject to projected CRS</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Step 4</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Calculate area or spatial join</div>
     </div>
 </div>
-<div style="text-align: center; background: #f1f1f1; padding: 8px; border-radius: 4px; margin-bottom: 20px; font-size: 12px;">
-    <strong>Check:</strong> print <code>gdf.crs</code> and <code>gdf.head()</code> right after reading a file<br>
-    <strong>Rule of thumb:</strong> reproject to a projected CRS before measuring area or distance.
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Read &rarr; Check &rarr; Reproject &rarr; Analyse
 </div>
 
-<p>
-    The diagram shows the three stages of a GeoPandas job: read the file, analyse the geometry, then save or plot the result.
-</p>
-
-<h2>Key Points (Q&amp;A)</h2>
+<h3>Key GeoPandas functions</h3>
 <ul>
-    <li><strong>What is a GeoDataFrame?</strong> A pandas table with a special geometry column.</li>
-    <li><strong>How do I install it?</strong> <code>pip install geopandas</code> (or conda); it uses Shapely, Fiona/pyogrio and PyProj.</li>
-    <li><strong>Do normal pandas tools still work?</strong> Yes: filtering, grouping, merging and exporting to Excel all work.</li>
-    <li><strong>What should I check before analysis?</strong> Check <code>gdf.crs</code> and reproject to a projected CRS for area and distance.</li>
-    <li><strong>How do I make a quick map?</strong> Use <code>gdf.explore()</code> for a quick interactive map in a notebook.</li>
-    <li><strong>Is it good for batch jobs?</strong> Yes: loops over many files with the same steps work well.</li>
+    <li><code>read_file</code> opens shapefile, GeoJSON, GeoPackage and more.</li>
+    <li><code>to_crs</code> reprojects the GeoDataFrame.</li>
+    <li><code>sjoin</code> joins two layers by location.</li>
+    <li><code>overlay</code> and <code>dissolve</code> cut layers together or merge features by an attribute.</li>
+</ul>
+
+<h3>Notebooks & Installation</h3>
+<ul>
+    <li><strong>Interactive maps:</strong> A quick interactive map can be shown in a notebook with the <code>explore</code> method. This helps to check results visually.</li>
+    <li><strong>Batch processing:</strong> The same steps can be repeated over many files in a loop. This saves hours of manual work.</li>
+    <li><strong>Installation:</strong> Install it with pip or conda. It relies on Shapely, Pyogrio or Fiona, and PyProj.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Always print <code>gdf.crs</code> and <code>gdf.head()</code> right after reading a file.</p>
-</div>  
+    <p style="margin:0"><strong>Practical tip:</strong> Always print the CRS and first rows right after reading a file.</p>
+</div>
+HTML;
+
+echo $topic_15_5;
+?>

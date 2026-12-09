@@ -1,80 +1,55 @@
-{{-- resources/views/learning/lessons/11-14-security.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 11.14: Securing Map Services
+$topic_11_14 = <<<'HTML'
 <p>
-    Security controls who can see, read and edit layers and who can use each service or the admin pages.
-    It is the most overlooked aspect of map server administration.
+    Securing map services means controlling who can read and edit data through WMS, WFS, WCS and WMTS.
+    GeoServer provides users, groups, roles and per-workspace or per-layer security rules.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand users, groups, and roles</li>
-    <li>Configure data and service security</li>
-    <li>Secure the admin account</li>
+    <li>Set up users and roles</li>
+    <li>Protect a workspace or layer</li>
+    <li>Secure the admin interface</li>
 </ul>
 
-<h2>Visual Guide: Security Layers</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Request</div>
-        <div style="padding: 8px; background: #fff;">from a client</div>
+<h3>Visual Guide: Layered Security</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #1565C0; color: #fff; padding: 6px; font-weight: bold;">Users</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Individual accounts</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Authenticate</div>
-        <div style="padding: 8px; background: #fff;">who are you?</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">Roles</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Groups of permissions</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Authorize</div>
-        <div style="padding: 8px; background: #fff;">rules and roles</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">Rules</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Workspace / layer</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">Data</div>
-        <div style="padding: 8px; background: #fff;">allowed layers</div>
-    </div>
-</div>
-
-<div style="display: flex; justify-content: space-between; margin: 20px 0; font-size: 11px;">
-    <div style="width: 55%; border-radius: 6px; overflow: hidden; background: #282A35; color: #fff;">
-        <div style="padding: 6px 12px; background: #1e2b3c; font-size: 11px;">layers.properties</div>
-        <div style="padding: 10px; font-family: Consolas, monospace; text-align: left;">
-            # workspace.layer.mode = roles (r=read, w=write)<br>
-            city.wards.r=ROLE_VIEWER,ROLE_EDITOR<br>
-            city.wards.w=ROLE_EDITOR<br>
-            city.*.r=ROLE_STAFF<br>
-            *.*.r=*
-        </div>
-    </div>
-    <div style="width: 40%; border: 2px solid #04AA6D; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #04AA6D; font-size: 12px;">Security layers</strong>
-        <ul style="font-size: 11px; margin: 5px 0 0 15px; padding: 0; text-align: left;">
-            <li>Users, groups and roles</li>
-            <li>Data security (per layer)</li>
-            <li>Service security (WMS, WFS)</li>
-            <li>REST and admin security</li>
-            <li>HTTPS via reverse proxy</li>
-        </ul>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Services</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">WMS / WFS / WCS</div>
     </div>
 </div>
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Users &rarr; Roles &rarr; Rules &rarr; Services
+</div>
 
-<p>
-    The diagram shows the four-step security flow and the different security layers you need to configure.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Ways to secure GeoServer</h3>
 <ul>
-    <li><strong>What are users, groups and roles?</strong> Users belong to groups; roles grant permissions.</li>
-    <li><strong>What are data security rules?</strong> Rules saying which roles can read or write a layer.</li>
-    <li><strong>What is service security?</strong> Rules limiting who can call WMS, WFS, WCS or REST.</li>
-    <li><strong>Which authentication methods?</strong> Basic, Digest and key-based; LDAP or OAuth2 via extensions.</li>
-    <li><strong>How do I secure traffic?</strong> Serve it over HTTPS, usually through a reverse proxy.</li>
-    <li><strong>What about the admin account?</strong> Change the default and master passwords at once.</li>
-    <li><strong>Can I hide layers?</strong> Yes. Use data rules and catalog mode so others do not see them.</li>
-    <li><strong>How do I secure the REST API?</strong> Restrict <code>/rest</code> to admin roles or trusted addresses.</li>
+    <li>Change the default admin password immediately; then create named user accounts and assign roles under Security > Users, Groups, Roles.</li>
+    <li>Use Security > Data to set read/write rules per workspace and per layer; use Security > Services to disable services you do not use.</li>
+    <li>Put GeoServer behind a reverse proxy with HTTPS and restrict the admin interface to internal IP addresses.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Default passwords on a public server are the most common GeoServer weakness.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Deny by default, then add explicit read rules where needed, so new layers are never accidentally public.</p>
 </div>
+HTML;
+
+echo $topic_11_14;
+?>

@@ -1,68 +1,55 @@
-{{-- resources/views/learning/lessons/12-7-globe-terrain.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 12.7: Globe and Terrain Visualization
+$topic_12_7 = <<<'HTML'
 <p>
     The Cesium globe is a 3D model of the Earth. Imagery layers are draped over a terrain mesh made from elevation data.
-    This creates a realistic representation of the planet.
+    The terrain provider streams elevation as a 3D mesh. Cesium World Terrain is the default, and you can host your own quantized-mesh terrain for a project area.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand imagery layers and terrain providers</li>
-    <li>Drape imagery onto the terrain</li>
-    <li>Adjust visual settings</li>
+    <li>Stack imagery layers over a terrain mesh</li>
+    <li>Configure global or custom terrain providers</li>
+    <li>Drape vectors and clamp objects to the ground</li>
 </ul>
 
-<h2>Visual Guide: Globe and Terrain</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 30%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #e3f2fd; position: relative;">
-        <strong style="color: #282A35;">The globe</strong>
-        <div style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid #2196F3; margin: 10px auto; position: relative; background: #bbdefb;">
-            <div style="position: absolute; top: 10px; left: 20px; width: 20px; height: 20px; background: #a5d6a7; border: 1px solid #4caf50; transform: rotate(20deg);"></div>
-            <div style="position: absolute; bottom: 15px; right: 15px; width: 15px; height: 15px; background: #a5d6a7; border: 1px solid #4caf50; transform: rotate(-15deg);"></div>
-        </div>
-        <div style="font-size: 10px; color: #666;">a 3D model of the Earth</div>
+<h3>Visual Guide: Building the 3D Globe</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Terrain Provider</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Elevation as a 3D mesh</div>
     </div>
-    <div style="width: 10%; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 55%; display: flex; flex-direction: column; gap: 8px;">
-        <div style="border: 2px solid #2196F3; border-radius: 6px; padding: 6px; background: #fff; text-align: center;">
-            <strong>Imagery layer</strong><br><span style="font-size: 10px; color: #666;">satellite photos or maps</span>
-        </div>
-        <div style="border: 2px solid #04AA6D; border-radius: 6px; padding: 6px; background: #fff; text-align: center;">
-            <strong>Terrain provider</strong><br><span style="font-size: 10px; color: #666;">elevation as a 3D mesh</span>
-        </div>
-        <div style="border: 2px solid #FF9800; border-radius: 6px; padding: 6px; background: #fff; text-align: center;">
-            <strong>Globe</strong><br><span style="font-size: 10px; color: #666;">imagery draped on terrain</span>
-        </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">2 Imagery Layer</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Satellite photos or map tiles</div>
     </div>
-</div>
-
-<div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
-    <div style="border: 1px solid #ccc; padding: 8px; border-radius: 4px; background: #f9f9f9; width: 100%; font-size: 11px;">
-        <strong style="color: #282A35;">Terrain and imagery options</strong>
-        <ul style="margin: 5px 0 0 15px; padding: 0; text-align: left;">
-            <li>Cesium World Terrain (from Cesium ion)</li>
-            <li>Custom terrain from a DEM (quantized-mesh)</li>
-            <li>Imagery: Bing, OpenStreetMap, WMS, WMTS</li>
-            <li>Use <code>viewer.scene.globe.terrainProvider</code> to change terrain</li>
-        </ul>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">3 Draping</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Roads &amp; vectors follow hills</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">4 Visual Settings</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Lighting, atmosphere, depth test</div>
     </div>
 </div>
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Terrain &rarr; Imagery &rarr; Draping &rarr; Settings
+</div>
 
-<p>
-    The diagram shows how imagery and terrain combine on the globe, and the main terrain and imagery options available.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Imagery layers & Draping</h3>
 <ul>
-    <li><strong>What is the globe?</strong> The 3D Earth model on which imagery and terrain are displayed.</li>
-    <li><strong>What is an imagery layer?</strong> A map or photo layer draped over the globe.</li>
-    <li><strong>What is a terrain provider?</strong> The elevation mesh that gives the globe its hills and valleys.</li>
-    <li><strong>How do I add an imagery layer?</strong> <code>viewer.imageryLayers.addImageryProvider(...)</code>.</li>
-    <li><strong>How do I change terrain?</strong> Set <code>terrainProvider</code> on the Viewer options or the globe.</li>
-    <li><strong>How do I improve performance?</strong> Use lower-resolution imagery and terrain for overviews; load detail only when zoomed in.</li>
+    <li><strong>Imagery layers:</strong> Imagery comes from satellite photos or map services such as WMS, WMTS or XYZ tiles. Several layers can be stacked, with opacity set for each one.</li>
+    <li><strong>Draping:</strong> Imagery and vector layers are draped onto the terrain surface so that roads and boundaries follow hills. Objects can be clamped to the ground or placed at a set height.</li>
+    <li><strong>Visual settings:</strong> Settings such as lighting, atmosphere and depth testing change realism. Terrain exaggeration makes small relief easier to see but should be stated on the map.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Match the terrain's vertical datum to your data, or buildings will float or sink.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Turn on depth testing against terrain so that objects below the surface are hidden correctly.</p>
 </div>
+HTML;
+
+echo $topic_12_7;
+?>

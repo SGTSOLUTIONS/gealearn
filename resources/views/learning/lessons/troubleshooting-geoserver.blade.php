@@ -1,81 +1,81 @@
-{{-- resources/views/learning/lessons/11-18-troubleshooting.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 11.18: Troubleshooting GeoServer
+$topic_11_18 = <<<'HTML'
 <p>
-    Most GeoServer problems come from names, CRS, connections or CORS; test in a fixed order to find them quickly.
-    A systematic approach saves time and frustration.
+    Troubleshooting GeoServer means using logs, the Layer Preview and GetCapabilities to find why a layer or request fails.
+    Most problems come down to the data store, the CRS, the style or the service configuration.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Follow a troubleshooting checklist</li>
-    <li>Diagnose common issues</li>
-    <li>Read logs effectively</li>
+    <li>Read the GeoServer logs</li>
+    <li>Use Layer Preview to isolate a problem</li>
+    <li>Fix common CRS and style errors</li>
 </ul>
 
-<h2>Visual Guide: Troubleshooting Workflow</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Symptom</div>
-        <div style="padding: 8px; background: #fff;">what do you see?</div>
+<h3>Visual Guide: Troubleshooting Flow</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #1565C0; color: #fff; padding: 6px; font-weight: bold;">1 Reproduce</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Same request, same error</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Layer Preview</div>
-        <div style="padding: 8px; background: #fff;">does it work?</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">2 Check Preview</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Layer Preview works?</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Check URL</div>
-        <div style="padding: 8px; background: #fff;">names, CRS, bbox</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">3 Read Logs</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Find the exception</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">Read logs</div>
-        <div style="padding: 8px; background: #fff;">geoserver.log</div>
-    </div>
-</div>
-
-<div style="display: flex; justify-content: space-between; margin: 20px 0; font-size: 11px;">
-    <div style="width: 55%; border-radius: 6px; overflow: hidden; background: #282A35; color: #fff;">
-        <div style="padding: 6px 12px; background: #1e2b3c; font-size: 11px;">checklist.txt</div>
-        <div style="padding: 10px; font-family: Consolas, monospace; text-align: left;">
-            blank map &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; check CRS, bbox, style scale<br>
-            layer 404 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; use workspace:layer name<br>
-            CORS error &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; enable CORS on server / proxy<br>
-            DB error &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; host, port, user, pg_hba.conf<br>
-            wrong place &nbsp;&nbsp;&nbsp;&nbsp;-&gt; declared CRS and axis order<br>
-            no style &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; default style, SLD errors<br>
-            slow map &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; index, cache, scale, memory
-        </div>
-    </div>
-    <div style="width: 40%; border: 2px solid #04AA6D; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #04AA6D; font-size: 12px;">Quick checks</strong>
-        <ul style="font-size: 11px; margin: 5px 0 0 15px; padding: 0; text-align: left;">
-            <li>Does Layer Preview work?</li>
-            <li>Does GetCapabilities list the layer?</li>
-            <li>What does the log say?</li>
-            <li>What does the Network tab show?</li>
-        </ul>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">4 Fix &amp; Test</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Apply and re-check</div>
     </div>
 </div>
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Reproduce &rarr; Preview &rarr; Logs &rarr; Fix
+</div>
 
-<p>
-    The diagram shows the four-step troubleshooting workflow and the quick checks to perform for common symptoms.
-</p>
+<h3>Common problems</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left; width:35%;">Symptom</th>
+            <th style="padding:10px; text-align:left; width:65%;">Likely cause &amp; fix</th>
+        </tr>
+        <tr>
+            <td style="padding:10px; border:1px solid #ddd;">Layer not drawn</td>
+            <td style="padding:10px; border:1px solid #ddd;">Data store broken, wrong path or missing file; fix the store and re-check the layer</td>
+        </tr>
+        <tr style="background:#f9fbfd;">
+            <td style="padding:10px; border:1px solid #ddd;">Layer in wrong place</td>
+            <td style="padding:10px; border:1px solid #ddd;">Wrong CRS or axis order; use Force declared and fix the native CRS</td>
+        </tr>
+        <tr>
+            <td style="padding:10px; border:1px solid #ddd;">Style error</td>
+            <td style="padding:10px; border:1px solid #ddd;">Invalid SLD; the log shows the XML error, fix it and re-validate</td>
+        </tr>
+        <tr style="background:#f9fbfd;">
+            <td style="padding:10px; border:1px solid #ddd;">Slow map</td>
+            <td style="padding:10px; border:1px solid #ddd;">No index, no tile cache or over-simplified scale rules</td>
+        </tr>
+    </table>
+</div>
 
-<h2>Key Points (Q&A)</h2>
+<h3>Where to look</h3>
 <ul>
-    <li><strong>The layer shows blank.</strong> Check CRS, bounding box and the scale ranges in the style.</li>
-    <li><strong>Error 404 or layer not found.</strong> Check the <code>workspace:layer</code> name and the workspace in the URL.</li>
-    <li><strong>The browser shows a CORS error.</strong> Enable CORS on GeoServer or the reverse proxy.</li>
-    <li><strong>Cannot connect to PostGIS.</strong> Check host, port, credentials, pg_hba.conf and the firewall.</li>
-    <li><strong>Features appear in the wrong place.</strong> Check the declared CRS and the axis order.</li>
-    <li><strong>The style is not applied.</strong> Check the default style, SLD validation errors and attribute names.</li>
-    <li><strong>The map is slow.</strong> Check indexes, scale rules, caching and JVM memory.</li>
-    <li><strong>Where are the logs?</strong> <code>logs/geoserver.log</code> in the data directory, or About &gt; Status &gt; GeoServer Logs.</li>
+    <li><strong>Logs:</strong> GeoServer > Logs (or logs/geoserver.log); the exception at the end usually names the cause.</li>
+    <li><strong>Layer Preview:</strong> if it works there, the store and the style are fine and the problem is in the client request.</li>
+    <li><strong>GetCapabilities:</strong> confirm the exact layer name, supported CRS and formats before debugging further.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Read the log first: the error message usually names the exact layer, store or file.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Change one thing at a time and re-check the Layer Preview after each change.</p>
 </div>
+HTML;
+
+echo $topic_11_18;
+?>

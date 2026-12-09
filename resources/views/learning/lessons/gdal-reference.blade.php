@@ -1,56 +1,64 @@
-{{-- resources/views/learning/lessons/15-3-gdal.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 15.3: GDAL Reference
+$topic_15_3 = <<<'HTML'
 <p>
-    GDAL is the core library for reading, writing and converting raster data. Its command-line tools work in any script or terminal,
-    and QGIS and many other GIS programs use GDAL internally.
+    GDAL is the core library for reading, writing and converting raster data, and many GIS programs use it behind the scenes.
+    It supports over 150 formats, such as GeoTIFF, JPEG2000 and NetCDF.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Inspect, convert and reproject rasters from the command line</li>
-    <li>Know the key GDAL commands</li>
-    <li>Check output and save disk space</li>
+    <li>Say what GDAL does</li>
+    <li>Name its main tools</li>
+    <li>Check a file after conversion</li>
 </ul>
 
-<h2>Visual Guide: GDAL Command-Line Examples</h2>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 48%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Inspect and convert</div>
-        <div style="padding: 8px; background: #fff; text-align: left; font-family: Consolas, monospace; font-size: 10px;">
-            gdalinfo dem.tif<br><br>
-            gdal_translate -of GTiff in.jp2 out.tif<br><br>
-            gdalwarp -t_srs EPSG:32644 in.tif out.tif
-        </div>
+<h3>Visual Guide: Converting and Checking a Raster</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Step 1</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Inspect size, CRS and bands</div>
     </div>
-    <div style="width: 48%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Analyse</div>
-        <div style="padding: 8px; background: #fff; text-align: left; font-family: Consolas, monospace; font-size: 10px;">
-            gdaldem slope dem.tif slope.tif<br><br>
-            gdal_calc.py -A in.tif --outfile=out.tif --calc="A*2"<br><br>
-            gdal_polygonize.py class.tif out.shp
-        </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">Step 2</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Convert to needed format</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">Step 3</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Reproject to project CRS</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Step 4</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Check output file again</div>
     </div>
 </div>
-<div style="text-align: center; background: #f1f1f1; padding: 8px; border-radius: 4px; margin-bottom: 20px; font-size: 12px;">
-    <strong>Formats:</strong> GeoTIFF, JPEG2000, NetCDF and many databases<br>
-    <strong>Rule of thumb:</strong> always check the output with <code>gdalinfo</code> after converting or reprojecting.
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Inspect &rarr; Convert &rarr; Reproject &rarr; Check
 </div>
 
-<p>
-    The diagram shows the two everyday groups of GDAL commands: inspecting and converting files, and analysing or extracting data.
-</p>
-
-<h2>Key Points (Q&amp;A)</h2>
+<h3>Main GDAL tools</h3>
 <ul>
-    <li><strong>What does GDAL handle?</strong> Rasters; its vector side is called OGR (next topic).</li>
-    <li><strong>What formats does it support?</strong> More than 150, including GeoTIFF, JPEG2000, NetCDF and many databases.</li>
-    <li><strong>Who uses GDAL?</strong> QGIS and many other GIS programs use it internally.</li>
-    <li><strong>How do I use it from Python?</strong> <code>from osgeo import gdal</code> gives you the GDAL bindings.</li>
-    <li><strong>How do I check output?</strong> Always run <code>gdalinfo</code> after converting or reprojecting.</li>
-    <li><strong>How do I save disk space?</strong> Add <code>-co COMPRESS=DEFLATE</code> to GeoTIFF outputs.</li>
+    <li><code>gdalinfo</code> shows size, CRS, bands and statistics.</li>
+    <li><code>gdal_translate</code> converts formats and clips a raster.</li>
+    <li><code>gdalwarp</code> reprojects and mosaics rasters.</li>
+    <li><code>gdaldem</code> makes slope, aspect and hillshade from a DEM.</li>
+</ul>
+
+<h3>Raster scope & processing options</h3>
+<ul>
+    <li><strong>Raster scope:</strong> GDAL handles rasters, and its vector side is called OGR.</li>
+    <li><code>gdalcalc.py</code>: Raster maths on one or more bands, such as an index made from two bands.</li>
+    <li><code>gdal_polygonize.py</code>: Turns a classified raster into vector polygons. The result can be saved as a shapefile or GeoPackage.</li>
+    <li><strong>Compression:</strong> Adding a compress option to GeoTIFF outputs saves disk space. DEFLATE is a common choice.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Put repeated commands in a script (<code>.bat</code> or <code>.sh</code>) to process many files in one run.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Put repeated commands in a script to process many files in one run.</p>
 </div>
+HTML;
+
+echo $topic_15_3;
+?>

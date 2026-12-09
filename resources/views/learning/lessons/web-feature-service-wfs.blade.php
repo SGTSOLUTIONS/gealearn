@@ -1,76 +1,83 @@
-{{-- resources/views/learning/lessons/11-10-wfs.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 11.10: Web Feature Service (WFS)
+$topic_11_10 = <<<'HTML'
 <p>
     WFS returns the real vector features, with geometry and attributes, and can also edit them.
-    It is used when the client needs the data, not just a picture.
+    A WFS exchange returns data rather than a picture: the client asks, GeoServer queries the store and features come back.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand WFS capabilities</li>
-    <li>Build a GetFeature request</li>
-    <li>Filter results and use WFS-T</li>
+    <li>Write a GetFeature request</li>
+    <li>Filter and limit results</li>
+    <li>Explain WFS-T</li>
 </ul>
 
-<h2>Visual Guide: WFS Request Flow</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 30%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 8px; font-weight: bold;">Client</div>
-        <div style="padding: 8px; background: #fff;">sends GetFeature</div>
+<h3>Visual Guide: One Feature Request</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #1565C0; color: #fff; padding: 6px; font-weight: bold;">Client</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Sends GetFeature</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 30%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 8px; font-weight: bold;">GeoServer</div>
-        <div style="padding: 8px; background: #fff;">queries the store</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">GeoServer</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Queries the store</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 30%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 8px; font-weight: bold;">Features</div>
-        <div style="padding: 8px; background: #fff;">GeoJSON or GML</div>
-    </div>
-</div>
-
-<div style="display: flex; justify-content: space-between; margin: 20px 0; font-size: 11px;">
-    <div style="width: 55%; border-radius: 6px; overflow: hidden; background: #282A35; color: #fff;">
-        <div style="padding: 6px 12px; background: #1e2b3c; font-size: 11px;">getfeature.txt</div>
-        <div style="padding: 10px; font-family: Consolas, monospace; text-align: left;">
-            http://localhost:8080/geoserver/city/ows<br>
-            ?service=WFS&version=2.0.0<br>
-            &request=GetFeature<br>
-            &typeNames=city:wards<br>
-            &outputFormat=application/json<br>
-            &count=10<br>
-            &cql_filter=pop%3E5000
-        </div>
-    </div>
-    <div style="width: 40%; border: 2px solid #04AA6D; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #04AA6D; font-size: 12px;">Main WFS requests</strong>
-        <ul style="font-size: 11px; margin: 5px 0 0 15px; padding: 0; text-align: left;">
-            <li>GetCapabilities</li>
-            <li>DescribeFeatureType: fields</li>
-            <li>GetFeature: read features</li>
-            <li>Transaction: edit (WFS-T)</li>
-        </ul>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Features</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">GeoJSON or GML</div>
     </div>
 </div>
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Client &rarr; GeoServer &rarr; Features
+</div>
 
-<p>
-    The diagram shows the WFS request flow, the main operations, and an example GetFeature request with a CQL filter.
-</p>
+<h3>A GetFeature request</h3>
+<p>GetFeature asks GeoServer for the features themselves, and a filter and a count keep the answer small and relevant.</p>
+<div style="margin: 15px 0; padding: 10px 14px; background: #282A35; color: #fff; border-radius: 4px; font-family: monospace; font-size: 13px; overflow-x:auto;">
+    http://localhost:8080/geoserver/city/ows<br>
+    ?service=WFS&amp;version=2.0.0&amp;request=GetFeature<br>
+    &amp;typeNames=city:wards<br>
+    &amp;outputFormat=application/json<br>
+    &amp;count=10<br>
+    &amp;cql_filter=pop%3E5000
+</div>
 
-<h2>Key Points (Q&A)</h2>
+<h3>Main WFS requests</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left; width:35%;">Request</th>
+            <th style="padding:10px; text-align:left; width:65%;">Purpose</th>
+        </tr>
+        <tr>
+            <td style="padding:10px; border:1px solid #ddd;">GetCapabilities</td>
+            <td style="padding:10px; border:1px solid #ddd;">Lists the layers</td>
+        </tr>
+        <tr style="background:#f9fbfd;">
+            <td style="padding:10px; border:1px solid #ddd;">DescribeFeatureType</td>
+            <td style="padding:10px; border:1px solid #ddd;">Lists the fields</td>
+        </tr>
+        <tr>
+            <td style="padding:10px; border:1px solid #ddd;">GetFeature</td>
+            <td style="padding:10px; border:1px solid #ddd;">Reads features</td>
+        </tr>
+        <tr style="background:#f9fbfd;">
+            <td style="padding:10px; border:1px solid #ddd;">Transaction</td>
+            <td style="padding:10px; border:1px solid #ddd;">Edits features (WFS-T)</td>
+        </tr>
+    </table>
+</div>
 <ul>
-    <li><strong>What is WFS?</strong> Web Feature Service: returns the actual vector features and attributes.</li>
-    <li><strong>What are the main requests?</strong> GetCapabilities, DescribeFeatureType, GetFeature and Transaction.</li>
-    <li><strong>Which output formats?</strong> GML, GeoJSON, CSV and zipped shapefile.</li>
-    <li><strong>How do I filter?</strong> Use <code>cql_filter=pop&gt;5000</code> or an OGC Filter in XML.</li>
-    <li><strong>How do I limit results?</strong> <code>count=10</code> in WFS 2.0, or <code>maxFeatures=10</code> in WFS 1.x.</li>
-    <li><strong>What is WFS-T?</strong> Transactional WFS: insert, update and delete features through the service.</li>
-    <li><strong>WMS or WFS?</strong> WMS for pictures; WFS when the client needs geometry and attributes.</li>
-    <li><strong>Any URL tip?</strong> URL-encode special characters, e.g. <code>&gt;</code> as <code>%3E</code> and a space as <code>%20</code>.</li>
+    <li>Formats: GML, GeoJSON, CSV and zipped shapefile; limit with count (WFS 2.0) or maxFeatures (WFS 1.x); URL-encode special characters, e.g. > as %3E.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Use count while testing so a huge layer does not freeze your browser.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Use count while testing so a huge layer does not freeze your browser.</p>
 </div>
+HTML;
+
+echo $topic_11_10;
+?>

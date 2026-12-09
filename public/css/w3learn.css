@@ -56,87 +56,14 @@
     }
 }
 
-/* ---------- MOBILE MENU BUTTON (RIGHT CORNER) ---------- */
-.mobile-menu-btn {
-    display: none;
-    position: absolute;
-    right: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: transparent;
-    color: white;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
-    z-index: 1001;
-    padding: 5px;
-    align-items: center;
-    justify-content: center;
-}
-
-@media (max-width: 800px) {
-    .w3-topnav {
-        position: relative;
-        padding-right: 60px; 
-    }
-
-    .mobile-menu-btn {
-        display: flex; 
-    }
-}
-
 /* ---------- SHELL ---------- */
 .w3-shell {
     display: grid;
     grid-template-columns: 270px minmax(0, 1fr) 280px;
     align-items: start;
     min-height: 70vh;
-}
-
-@media (max-width: 1200px) {
-    .w3-shell {
-        grid-template-columns: 250px minmax(0, 1fr);
-    }
-
-    .w3-right {
-        display: none;
-    }
-}
-
-/* ---------- MOBILE SIDEBAR (OFF-CANVAS) ---------- */
-@media (max-width: 800px) {
-    .w3-shell {
-        grid-template-columns: 1fr; 
-    }
-
-    .w3-sidebar {
-        position: fixed !important;
-        top: 0;
-        left: -300px; 
-        width: 280px;
-        height: 100vh;
-        background: #fff;
-        z-index: 1050;
-        transition: left 0.3s ease-in-out;
-        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
-        padding: 22px 0 40px 20px;
-        overflow-y: auto;
-    }
-
-    body.sidebar-open .w3-sidebar {
-        left: 0; 
-    }
-
-    body.sidebar-open::after {
-        content: "";
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0,0,0,0.5);
-        z-index: 1040;
-    }
+    max-width: 1680px;
+    margin-inline: auto;
 }
 
 /* ---------- SIDEBAR ---------- */
@@ -144,6 +71,7 @@
     position: sticky;
     top: 0;
     max-height: 100vh;
+    max-height: 100dvh;
     overflow-y: auto;
     padding: 22px 0 40px 20px;
 }
@@ -233,10 +161,11 @@
 }
 
 .w3-main h1 {
-    font-size: 48px;
+    font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3rem);
     font-weight: 400;
     margin: 10px 0 6px;
     line-height: 1.2;
+    overflow-wrap: break-word;
 }
 
 .w3-main h1 .hl {
@@ -283,7 +212,7 @@
     font-size: 15px;
     line-height: 1.7;
     margin-top: 18px;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;   /* 'anywhere' shrank flex/grid items to nothing */
 }
 
 .w3-article p {
@@ -300,15 +229,15 @@
 }
 
 .w3-article h1 {
-    font-size: 40px;
+    font-size: clamp(1.6rem, 1rem + 2.2vw, 2.5rem);
 }
 
 .w3-article h2 {
-    font-size: 32px;
+    font-size: clamp(1.4rem, .95rem + 1.8vw, 2rem);
 }
 
 .w3-article h3 {
-    font-size: 26px;
+    font-size: clamp(1.2rem, .9rem + 1.2vw, 1.625rem);
 }
 
 .w3-article ul,
@@ -329,7 +258,9 @@
     margin-bottom: 6px;
 }
 
-.w3-article img {
+.w3-article img,
+.w3-article video,
+.w3-article iframe {
     max-width: 100%;
     height: auto;
 }
@@ -338,8 +269,28 @@
     border-collapse: collapse;
     width: 100%;
     margin-bottom: 18px;
+}
+
+/* No-JS fallback: the table itself scrolls. With JS, w3learn.js wraps tables
+   in .w3-scroll-x so they keep full width AND scroll when they must. */
+.w3-article table:not(.w3-wrapped) {
     display: block;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.w3-article a,
+.w3-article :not(pre)>code {
+    overflow-wrap: anywhere;
+}
+
+.w3-article pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.w3-article [id] {
+    scroll-margin-top: 64px;
 }
 
 .w3-article th,
@@ -599,46 +550,380 @@
     margin-bottom: 14px;
 }
 
-/* =========================================
-   TRUE FIT FOR VISUAL GUIDE SVG BOX
-   ========================================= */
+/* =====================================================================
+   RESPONSIVE
+   Desktop  >1200px : sidebar | article | progress column
+   Tablet   901-1200: sidebar | article   (progress cards drop below article)
+   Mobile   <=900px : article only, sidebar becomes a slide-in drawer,
+                      tab bar sticks to the top with a hamburger button
+   ===================================================================== */
+:root {
+    --w3-gutter: clamp(14px, 4vw, 28px);
+}
 
-@media (max-width: 800px) {
-    /* 1. Target the outer flex wrapper to stop it from stretching */
-    .w3-article div[style*="display: flex; justify-content: center;"] {
-        width: 100% !important;
-        max-width: 100vw !important;
-        box-sizing: border-box !important;
-        display: block !important; 
-        overflow: hidden !important; 
+/* Elements injected by JS (hidden until the mobile rules below turn them on) */
+.sh-nav {
+    display: contents;
+}
+
+.mobile-menu-btn,
+.w3-drawer-head {
+    display: none;
+}
+
+/* Scroll panel wrapped around wide tables / diagrams by w3learn.js */
+.w3-scroll-x {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 18px;
+}
+
+.w3-scroll-x>table,
+.w3-scroll-x>svg {
+    margin-bottom: 0;
+}
+
+.w3-scroll-x>svg {
+    display: block;
+}
+
+@keyframes w3-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ---------- Tablet: progress cards go under the article ---------- */
+@media (max-width: 1200px) {
+    .w3-shell {
+        grid-template-columns: 250px minmax(0, 1fr);
     }
 
-    /* 2. Target the grey inner box */
-    .w3-article div[style*="background: #f4f7f6;"] {
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-        padding: 10px !important;
+    .w3-sidebar {
+        grid-row: 1 / span 2;
     }
 
-    /* 3. THE MAGIC FIX: Force the SVG to scale the whole graphic down */
-    .w3-article div[style*="background: #f4f7f6;"] svg {
-        width: 100% !important;
-        max-width: 100% !important;
-        height: auto !important;
-        display: block !important;
-        /* This ensures the SVG scales uniformly, keeping text intact */
-        aspect-ratio: 2 / 1 !important; 
-    }
-    
-    /* 4. Stop the text inside the SVG from breaking into tiny columns */
-    .w3-article div[style*="background: #f4f7f6;"] svg text {
-        white-space: nowrap !important;
+    .w3-right {
+        grid-column: 2;
+        grid-row: 2;
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        padding: 0 28px 40px;
     }
 
-    /* 5. Fix the article word-breaking */
+    .w3-right .w3-card {
+        margin: 0;
+    }
+}
+
+/* ---------- Mobile + portrait tablet ---------- */
+@media (max-width: 900px) {
+
+    /* Tab bar: sticky, swipeable, hamburger pinned on the left */
+    .w3-topnav {
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+        padding-left: 0;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+    }
+
+    .w3-topnav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .w3-topnav a {
+        padding: 13px 14px;
+        scroll-snap-align: start;
+        flex: 0 0 auto;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+        order: -1;
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        min-height: 44px;
+        padding: 0;
+        background: var(--w3-dark);
+        color: #fff;
+        border: 0;
+        border-right: 1px solid rgba(255, 255, 255, .18);
+        box-shadow: 6px 0 8px -6px rgba(0, 0, 0, .6);
+        font-size: 24px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .mobile-menu-btn:focus-visible {
+        outline: 2px solid var(--w3-green);
+        outline-offset: -3px;
+    }
+
+    /* Single column */
+    .w3-shell {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .w3-right {
+        grid-column: 1;
+        grid-row: auto;
+        padding: 0 var(--w3-gutter) 32px;
+    }
+
+    .w3-main {
+        padding: 14px var(--w3-gutter) 36px;
+    }
+
     .w3-article {
-        overflow-wrap: normal !important;
-        word-wrap: normal !important;
+        font-size: 16px;
+    }
+
+    /* Sidebar -> off-canvas drawer */
+    .w3-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 1050;
+        width: min(86vw, 320px);
+        height: 100vh;
+        height: 100dvh;
+        max-height: none;
+        padding: 0 0 max(32px, env(safe-area-inset-bottom)) 0;
+        background: #fff;
+        box-shadow: 2px 0 18px rgba(0, 0, 0, .22);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        transform: translateX(-105%);
+        visibility: hidden;                       /* closed drawer is not tabbable */
+        transition: transform .28s ease, visibility 0s linear .28s;
+    }
+
+    body.sidebar-open .w3-sidebar {
+        transform: none;
+        visibility: visible;
+        transition: transform .28s ease;
+    }
+
+    body.sidebar-open {
+        overflow: hidden;                         /* no page scroll behind the drawer */
+    }
+
+    body.sidebar-open::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 1040;
+        background: rgba(0, 0, 0, .5);
+        animation: w3-fade .2s ease;
+    }
+
+    .w3-drawer-head {
+        display: flex;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 8px 10px 20px;
+        background: var(--w3-dark);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .w3-drawer-close {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        color: #fff;
+        border: 0;
+        font-size: 26px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .w3-sidebar .all-link,
+    .w3-sidebar .side-title {
+        margin-left: 20px;
+        margin-right: 16px;
+    }
+
+    .w3-sidebar .all-link {
+        margin-top: 16px;
+        padding: 6px 0;
+    }
+
+    .w3-sidebar details {
+        padding-left: 8px;
+    }
+
+    .w3-sidebar summary {
+        padding-top: 9px;
+        padding-bottom: 9px;
+        line-height: 1.45;
+    }
+
+    .w3-sidebar .lesson-item {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        line-height: 1.45;
+    }
+
+    /* Diagrams (SVG) keep a readable minimum size and pan sideways */
+    .w3-scroll-x>svg[data-vb] {
+        min-width: calc(var(--svg-w) * .88px);
+    }
+}
+
+/* ---------- Re-flowed diagrams (class set by w3learn.js): one full-width box per step, arrows point down ---------- */
+.w3-article .w3-flow-stack {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+}
+
+.w3-article .w3-flow-stack>* {
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+}
+
+.w3-article .w3-flow-stack>.w3-flow-sep {
+    align-self: center;
+    transform: rotate(90deg);
+    line-height: 1;
+}
+
+/* Words stay whole inside re-flowed boxes (never "Photogr-ammetry") */
+.w3-article .w3-flow-stack>* {
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    hyphens: manual;
+}
+
+.w3-article .w3-grid-fit {
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)) !important;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+    .w3-main h1 {
+        margin-top: 6px;
+    }
+
+    .w3-pn .btn,
+    .w3-article .tryit {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .w3-pn .btn {
+        padding: 8px 16px;
+        font-size: 16px;
+    }
+
+    .w3-article .tryit {
+        width: 100%;
+        padding: 10px 16px;
+    }
+
+    .w3-article .note,
+    .w3-article .tip,
+    .w3-article .warn {
+        padding: 12px 14px;
+        border-left-width: 5px;
+    }
+
+    .w3-article ul,
+    .w3-article ol {
+        padding-left: 22px;
+    }
+
+    .w3-article .example {
+        padding: 4px 12px;
+    }
+
+    .w3-article .example .code {
+        padding: 12px;
+    }
+
+    .w3-article .example .code pre {
+        font-size: 13px;
+    }
+
+    .w3-article table {
+        font-size: 14px;
+    }
+
+    .w3-article th,
+    .w3-article td {
+        padding: 6px 8px;
+    }
+
+    .w3-article :not(pre)>code {
+        font-size: 13px;
+        padding: 1px 4px;
+    }
+
+    .w3-right {
+        grid-template-columns: 1fr;
+    }
+
+    /* Index page */
+    .w3-hero {
+        padding: 28px var(--w3-gutter);
+    }
+
+    .w3-hero h1 {
+        font-size: clamp(1.7rem, 8vw, 2.2rem);
+    }
+
+    .w3-hero p {
+        font-size: 15px;
+    }
+
+    .w3-index {
+        padding: 24px var(--w3-gutter) 40px;
+    }
+
+    .w3-index h2 {
+        font-size: 24px;
+    }
+
+    .w3-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Touch screens: roomier sidebar rows even on large tablets */
+@media (hover: none) and (pointer: coarse) {
+    .w3-sidebar summary,
+    .w3-sidebar .lesson-item {
+        padding-top: 10px;
+        padding-bottom: 10px;
     }
 }

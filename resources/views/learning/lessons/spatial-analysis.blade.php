@@ -1,61 +1,55 @@
+<?php
+// Topic 14.11: Spatial Analysis Modules
+$topic_14_11 = <<<'HTML'
 <p>
-Spatial analysis is the process of examining the locations, shapes, distances and spatial relationships of geographic features to identify patterns, understand relationships and solve real-world problems that cannot be easily identified using ordinary tabular data.
+    Analysis modules package common GIS operations so users can run them without writing code.
+    Provide clear parameter prompts, explicit measurement units and a well-structured result layer.
 </p>
 
 <h3>Learning goals</h3>
 <ul>
-    <li>Describe what spatial analysis does</li>
-    <li>Follow the four-step workflow</li>
-    <li>Know the tool groups of this module</li>
-    <li>Choose a CRS for measuring</li>
-    
+    <li>Expose buffer, intersect, spatial join and nearest tools to users</li>
+    <li>Define clear parameter inputs, units and output layers</li>
+    <li>Execute heavy spatial operations asynchronously with progress tracking</li>
 </ul>
 
-<h3>The analysis workflow</h3>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 13px;">
-    <div style="flex: 1; margin: 0 5px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 8px; font-weight: bold;">1 Ask</div>
-        <div style="padding: 10px; background: #fff;">Which schools are near a river?</div>
+<h3>Visual Guide: Core Spatial Analysis Tools</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Buffer</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Find features within 500 m</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 24px; color: #FF9800; font-weight: bold;">&rarr;</div>
-    <div style="flex: 1; margin: 0 5px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 8px; font-weight: bold;">2 Prepare</div>
-        <div style="padding: 10px; background: #fff;">Same CRS, clean data.</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">2 Intersect</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Combine parcels with flood zones</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 24px; color: #FF9800; font-weight: bold;">&rarr;</div>
-    <div style="flex: 1; margin: 0 5px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 8px; font-weight: bold;">3 Analyse</div>
-        <div style="padding: 10px; background: #fff;">Buffer, overlay, query, measure.</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">3 Spatial Join</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Count or sum features per ward</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 24px; color: #FF9800; font-weight: bold;">&rarr;</div>
-    <div style="flex: 1; margin: 0 5px; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 8px; font-weight: bold;">4 Present</div>
-        <div style="padding: 10px; background: #fff;">Map, table, report.</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">4 Nearest</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Locate closest school or hospital</div>
     </div>
 </div>
-
-<h3>Tool groups in this module</h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px; font-size: 13px; text-align: center;">
-    <div style="border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #f9f9f9;"><strong>Queries</strong><br>5.2 – 5.3</div>
-    <div style="border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #f9f9f9;"><strong>Buffer and proximity</strong><br>5.4, 5.12</div>
-    <div style="border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #f9f9f9;"><strong>Overlay and editing</strong><br>5.5 – 5.11</div>
-    <div style="border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #f9f9f9;"><strong>Network</strong><br>5.13</div>
-    <div style="border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #f9f9f9;"><strong>Measure</strong><br>5.14</div>
-    <div style="border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #f9f9f9;"><strong>Raster</strong><br>5.15 – 5.16</div>
-    <div style="border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #f9f9f9;"><strong>Terrain</strong><br>5.17 – 5.20</div>
-    <div style="border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #f9f9f9;"><strong>Locate and field</strong><br>5.21 – 5.25</div>
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Buffer &rarr; Intersect &rarr; Join &rarr; Nearest
 </div>
 
-<h3>Where to start</h3>
+<h3>Background execution</h3>
 <ul>
-    <li>Spatial analysis answers where it is, what is near it, what overlaps it, how far or how long.</li>
-    <li>Find the tools in the Processing Toolbox (Ctrl+Alt+T) and in the Vector and Raster menus.</li>
-    <li>Use a projected CRS (metres) whenever you measure.</li>
+    <li><strong>Buffer and intersect:</strong> Buffer finds what lies within a specified distance of a feature (such as 500 m around a hospital), while intersect / overlay combines layers, such as parcels with flood zones.</li>
+    <li><strong>Spatial join and nearest:</strong> Spatial join counts or sums features inside each ward, and nearest locates the closest school, hospital or pipe.</li>
+    <li><strong>Background execution:</strong> Run slow or large-area analyses as background jobs and show progress indicators so the interface remains responsive.</li>
 </ul>
-<h3>Example</h3>
-
-<ul><li>Identifying which schools are located within 5 km of a village using GIS mapping.</li></ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Practical tip:</strong> Write the question in one sentence first – it tells you which tool to use.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Test each analysis tool on a small area where you know the right answer.</p>
 </div>
+HTML;
+
+echo $topic_14_11;
+?>

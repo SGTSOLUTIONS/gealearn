@@ -1,139 +1,56 @@
-{{-- resources/views/learning/lessons/14-3-gis-system-architecture.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 14.3: GIS System Architecture
+$topic_14_3 = <<<'HTML'
 <p>
     System architecture shows the main parts of the GIS and how they connect.
+    Each layer talks only to the next one; the browser never reaches the database directly.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand the three-layer architecture</li>
-    <li>Know what belongs in each layer</li>
-    <li>Apply the rule of layer isolation</li>
+    <li>Separate presentation, application and data layers cleanly</li>
+    <li>Enforce indirect database access through the application layer</li>
+    <li>Select open standards (OGC services, GeoJSON) for interoperability</li>
 </ul>
 
-<h2>Visual Guide: Three-layer GIS architecture</h2>
-<div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="width: 100%; max-width: 650px; display: flex; flex-direction: column; align-items: center; background: #eef4f0; padding: 25px 15px; border-radius: 8px;">
-        <div style="font-weight: bold; color: #005a70; margin-bottom: 20px; font-size: 16px;">Three-layer GIS architecture</div>
-        
-        <svg viewBox="0 0 700 380" style="width: 100%; font-family: sans-serif;">
-            
-            <!-- ================= PRESENTATION LAYER ================= -->
-            <rect x="20" y="20" width="660" height="90" fill="#edf2f9" stroke="#aebbd1" stroke-width="1.5" rx="8" />
-            <text x="40" y="55" font-size="13" fill="#555" font-weight="bold">PRESENTATION</text>
-            
-            <rect x="220" y="35" width="110" height="55" fill="#fff" stroke="#005a70" stroke-width="2" rx="6" />
-            <text x="275" y="60" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">Web map</text>
-            <text x="275" y="78" font-size="11" fill="#666" text-anchor="middle">browser</text>
-
-            <rect x="355" y="35" width="110" height="55" fill="#fff" stroke="#005a70" stroke-width="2" rx="6" />
-            <text x="410" y="60" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">Mobile</text>
-            <text x="410" y="78" font-size="11" fill="#666" text-anchor="middle">field app</text>
-
-            <rect x="490" y="35" width="110" height="55" fill="#fff" stroke="#005a70" stroke-width="2" rx="6" />
-            <text x="545" y="60" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">Admin</text>
-            <text x="545" y="78" font-size="11" fill="#666" text-anchor="middle">dashboard</text>
-
-            <!-- Arrows Down (Left side of column) -->
-            <g stroke="#f07b24" stroke-width="2">
-                <line x1="265" y1="90" x2="265" y2="125" />
-                <polygon points="260,115 270,115 265,125" fill="#f07b24" stroke="none" />
-                
-                <line x1="400" y1="90" x2="400" y2="125" />
-                <polygon points="395,115 405,115 400,125" fill="#f07b24" stroke="none" />
-                
-                <line x1="535" y1="90" x2="535" y2="125" />
-                <polygon points="530,115 540,115 535,125" fill="#f07b24" stroke="none" />
-            </g>
-
-            <!-- Arrows Up (Right side of column) -->
-            <g stroke="#f07b24" stroke-width="2">
-                <line x1="285" y1="95" x2="285" y2="130" />
-                <polygon points="280,100 290,100 285,90" fill="#f07b24" stroke="none" />
-                
-                <line x1="420" y1="95" x2="420" y2="130" />
-                <polygon points="415,100 425,100 420,90" fill="#f07b24" stroke="none" />
-                
-                <line x1="555" y1="95" x2="555" y2="130" />
-                <polygon points="550,100 560,100 555,90" fill="#f07b24" stroke="none" />
-            </g>
-
-            <!-- ================= APPLICATION LAYER ================= -->
-            <rect x="20" y="125" width="660" height="90" fill="#e8f5ee" stroke="#a3ceb8" stroke-width="1.5" rx="8" />
-            <text x="40" y="160" font-size="13" fill="#555" font-weight="bold">APPLICATION</text>
-            
-            <rect x="220" y="140" width="110" height="55" fill="#fff" stroke="#005a70" stroke-width="2" rx="6" />
-            <text x="275" y="165" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">API</text>
-            <text x="275" y="183" font-size="11" fill="#666" text-anchor="middle">routes</text>
-
-            <rect x="355" y="140" width="110" height="55" fill="#fff" stroke="#005a70" stroke-width="2" rx="6" />
-            <text x="410" y="165" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">Login</text>
-            <text x="410" y="183" font-size="11" fill="#666" text-anchor="middle">roles</text>
-
-            <rect x="490" y="140" width="110" height="55" fill="#fff" stroke="#005a70" stroke-width="2" rx="6" />
-            <text x="545" y="165" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">Analysis</text>
-            <text x="545" y="183" font-size="11" fill="#666" text-anchor="middle">tools</text>
-
-            <!-- Arrows Down (Left side of column) -->
-            <g stroke="#f07b24" stroke-width="2">
-                <line x1="265" y1="195" x2="265" y2="230" />
-                <polygon points="260,220 270,220 265,230" fill="#f07b24" stroke="none" />
-                
-                <line x1="400" y1="195" x2="400" y2="230" />
-                <polygon points="395,220 405,220 400,230" fill="#f07b24" stroke="none" />
-                
-                <line x1="535" y1="195" x2="535" y2="230" />
-                <polygon points="530,220 540,220 535,230" fill="#f07b24" stroke="none" />
-            </g>
-
-            <!-- Arrows Up (Right side of column) -->
-            <g stroke="#f07b24" stroke-width="2">
-                <line x1="285" y1="200" x2="285" y2="235" />
-                <polygon points="280,205 290,205 285,195" fill="#f07b24" stroke="none" />
-                
-                <line x1="420" y1="200" x2="420" y2="235" />
-                <polygon points="415,205 425,205 420,195" fill="#f07b24" stroke="none" />
-                
-                <line x1="555" y1="200" x2="555" y2="235" />
-                <polygon points="550,205 560,205 555,195" fill="#f07b24" stroke="none" />
-            </g>
-
-            <!-- ================= DATA LAYER ================= -->
-            <rect x="20" y="230" width="660" height="90" fill="#fdf5e6" stroke="#d8c3a5" stroke-width="1.5" rx="8" />
-            <text x="40" y="265" font-size="13" fill="#555" font-weight="bold">DATA</text>
-            
-            <rect x="220" y="245" width="110" height="55" fill="#fff" stroke="#005a70" stroke-width="2" rx="6" />
-            <text x="275" y="270" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">PostGIS</text>
-            <text x="275" y="288" font-size="11" fill="#666" text-anchor="middle">database</text>
-
-            <rect x="355" y="245" width="110" height="55" fill="#fff" stroke="#005a70" stroke-width="2" rx="6" />
-            <text x="410" y="270" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">Files</text>
-            <text x="410" y="288" font-size="11" fill="#666" text-anchor="middle">rasters, docs</text>
-
-            <rect x="490" y="245" width="110" height="55" fill="#fff" stroke="#005a70" stroke-width="2" rx="6" />
-            <text x="545" y="270" font-size="14" fill="#005a70" font-weight="bold" text-anchor="middle">Map server</text>
-            <text x="545" y="288" font-size="11" fill="#666" text-anchor="middle">WMS / WFS</text>
-
-        </svg>
-        <div style="text-align: center; font-size: 13px; color: #d9534f; margin-top: 20px;">the browser never talks to the database</div>
+<h3>Visual Guide: Three-Layer GIS Architecture</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Presentation</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Web map, mobile app &amp; admin dashboard</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">2 Application</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">API routes, login roles &amp; analysis tools</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">3 Data Layer</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">PostGIS DB, files &amp; WMS/WFS map server</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">4 Open Standards</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">OGC &amp; GeoJSON; browser never hits DB</div>
     </div>
 </div>
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Presentation &rarr; Application &rarr; Data &rarr; Standards
+</div>
 
-<p>
-    The diagram shows the three-layer GIS architecture. The presentation layer contains the web map, mobile app and forms used by people. The application layer contains the API, login, business rules and analysis modules. The data layer contains the spatial database, files and map services. Each layer talks only to the next one; the browser never reaches the database directly. Prefer open standards so parts can be replaced later.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Layer Responsibilities</h3>
 <ul>
-    <li><strong>What is the presentation layer?</strong> Web map, mobile app and forms used by people.</li>
-    <li><strong>What is the application layer?</strong> The API, login, business rules and analysis modules.</li>
-    <li><strong>What is the data layer?</strong> The spatial database, files and map services.</li>
-    <li><strong>How do layers communicate?</strong> Each layer talks only to the next one; the browser never reaches the database directly.</li>
-    <li><strong>Why prefer open standards?</strong> (OGC services, GeoJSON) so parts can be replaced later.</li>
-    <li><strong>When should I draw the architecture?</strong> Early, and update it when the design changes.</li>
+    <li><strong>Presentation layer:</strong> The web map in a browser, mobile field app and admin dashboard forms used directly by people.</li>
+    <li><strong>Application layer:</strong> The server-side API routes, login roles, business rules and spatial analysis tools.</li>
+    <li><strong>Data layer:</strong> The PostGIS spatial database, file storage (rasters, documents) and WMS/WFS map services.</li>
+    <li><strong>Open standards:</strong> Prefer open standards (OGC services, GeoJSON) so parts can be replaced later. Draw the architecture early and update it when the design changes.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Keep the first architecture simple; add parts only when a requirement needs them.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Keep the first architecture simple; add parts only when a requirement needs them.</p>
 </div>
+HTML;
+
+echo $topic_14_3;
+?>

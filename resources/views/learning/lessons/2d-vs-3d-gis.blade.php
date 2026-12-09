@@ -1,61 +1,56 @@
-{{-- resources/views/learning/lessons/12-2-2d-vs-3d.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 12.2: 2D vs 3D GIS
+$topic_12_2 = <<<'HTML'
 <p>
     2D GIS describes features by their x, y position on a flat map. 3D GIS adds height (z), which gives volume, depth and a realistic view.
-    Choosing between them depends on the question you need to answer.
+    A 3D scene shows height differences, building volume, slopes and what hides behind what. Analysis such as visibility, shadow and clearance between objects needs the Z value.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand the strengths of 2D</    li>
-    <li>Recognise what 3D adds</li>
-    <li>Know the costs of 3D</li>
+    <li>Compare 2D footprints and 3D scenes</li>
+    <li>Identify tasks best suited to 2D versus 3D</li>
+    <li>Explain the added data and computing costs of 3D</li>
+    <li>Maintain a 2D master layer with height attributes</li>
 </ul>
 
-<h2>Visual Guide: 2D vs 3D</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 45%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">2D map</strong>
-        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 10px 0;">
-            <div style="width: 30px; height: 30px; background: #c8e6c9; border: 1px solid #04AA6D;"></div>
-            <div style="width: 30px; height: 30px; background: #e1bee7; border: 1px solid #9C27B0;"></div>
-            <div style="width: 30px; height: 30px; background: #fff9c4; border: 1px solid #FF9800;"></div>
-            <div style="width: 30px; height: 30px; background: #bbdefb; border: 1px solid #2196F3;"></div>
-            <div style="width: 30px; height: 30px; background: #fff9c4; border: 1px solid #FF9800;"></div>
-            <div style="width: 30px; height: 30px; background: #ffcdd2; border: 1px solid #d9534f;"></div>
-        </div>
-        <div style="font-size: 11px; color: #666;">footprints: x, y</div>
+<h3>Visual Guide: From 2D Map to 3D Scene</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 2D Map (x, y)</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Footprints: area, length, position</div>
     </div>
-    <div style="width: 10%; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 45%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">3D scene</strong>
-        <div style="display: flex; align-items: flex-end; justify-content: center; gap: 5px; height: 60px; margin: 10px 0; background: #e3f2fd; border-radius: 4px;">
-            <div style="width: 20px; height: 20px; background: #c8e6c9; border: 1px solid #04AA6D;"></div>
-            <div style="width: 20px; height: 40px; background: #e1bee7; border: 1px solid #9C27B0;"></div>
-            <div style="width: 20px; height: 30px; background: #fff9c4; border: 1px solid #FF9800;"></div>
-            <div style="width: 20px; height: 50px; background: #bbdefb; border: 1px solid #2196F3;"></div>
-        </div>
-        <div style="font-size: 11px; color: #666;">footprints + height: x, y, z</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">2 Add Height (z)</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Clear vertical reference</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">3 3D Scene</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Footprints + height (x, y, z)</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">4 3D Analysis</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Volume, height, line of sight, shadow</div>
     </div>
 </div>
-
-<div style="text-align: center; background: #f1f1f1; padding: 8px; border-radius: 4px; margin-bottom: 20px; font-size: 12px;">
-    <strong>2D:</strong> area, length, position &nbsp;|&nbsp; <strong>3D:</strong> volume, height, line of sight, shadow
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    2D Map &rarr; Add Height &rarr; 3D Scene &rarr; 3D Analysis
 </div>
 
-<p>
-    The diagram shows how a 2D map represents features as flat shapes, while a 3D scene gives them height and volume.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>What 2D does well & Costs of 3D</h3>
 <ul>
-    <li><strong>What does 2D do well?</strong> Area, length, density and thematic maps. Most everyday tasks are best kept in 2D.</li>
-    <li><strong>What does 3D add?</strong> Height differences, building volume, slopes, and what hides behind what. Visibility, shadow and clearance analysis need the Z value.</li>
-    <li><strong>What are the costs of 3D?</strong> Larger data, harder collection, more computing power, and careful display.</li>
-    <li><strong>How do I choose?</strong> Use 2D when position and area are enough; use 3D when height changes the answer. Keep 2D data as the master and generate 3D from it.</li>
+    <li><strong>2D:</strong> A 2D map is simple, fast and ideal for area, length, density and thematic maps. Most everyday tasks, such as ward maps or land-use maps, are best kept in 2D.</li>
+    <li><strong>Costs:</strong> Data is larger and harder to collect, software needs more computer power, and display takes more care. Heights must be accurate and use a clear vertical reference.</li>
+    <li><strong>Choosing:</strong> Use 2D when position and area are enough, and 3D when height changes the answer. Many projects keep 2D data as the master and generate the 3D view from it.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Keep the 2D layer as the source of truth and add height as an attribute. You can always create 3D from it.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Keep the 2D layer as the source of truth and add height as an attribute. You can always create 3D from it.</p>
 </div>
+HTML;
+
+echo $topic_12_2;
+?>

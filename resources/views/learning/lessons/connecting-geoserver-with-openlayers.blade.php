@@ -1,84 +1,82 @@
-{{-- resources/views/learning/lessons/11-16-openlayers.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 11.16: Connecting GeoServer with OpenLayers
+$topic_11_16 = <<<'HTML'
 <p>
-    OpenLayers shows GeoServer layers as WMS or WMTS tiles, or as vector features loaded from WFS.
-    It is the most popular open-source JavaScript mapping library.
+    OpenLayers is a JavaScript library that can display maps from GeoServer services in any modern browser.
+    You connect it by pointing an OpenLayers layer at a GeoServer WMS or WMTS endpoint and layer name.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Connect OpenLayers to WMS</li>
-    <li>Load WFS data as vectors</li>
-    <li>Fix CORS errors</li>
+    <li>Add a WMS or WMTS layer in OpenLayers</li>
+    <li>Write the URL parameters</li>
+    <li>Debug a blank map</li>
 </ul>
 
-<h2>Visual Guide: OpenLayers + GeoServer</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 20%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">GeoServer</div>
-        <div style="padding: 8px; background: #fff;">city:wards</div>
+<h3>Visual Guide: The Connection Path</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #1565C0; color: #fff; padding: 6px; font-weight: bold;">Browser</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">OpenLayers map</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 20%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">WMS tiles</div>
-        <div style="padding: 8px; background: #fff;">TileWMS source</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">Request</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">WMS GetMap / WMTS GetTile</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 20%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">OpenLayers</div>
-        <div style="padding: 8px; background: #fff;">tile layer</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">GeoServer</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Reads the layer</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 20%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">Map</div>
-        <div style="padding: 8px; background: #fff;">in the browser</div>
-    </div>
-</div>
-
-<div style="display: flex; justify-content: space-between; margin: 20px 0; font-size: 11px;">
-    <div style="width: 55%; border-radius: 6px; overflow: hidden; background: #282A35; color: #fff;">
-        <div style="padding: 6px 12px; background: #1e2b3c; font-size: 11px;">map.js</div>
-        <div style="padding: 10px; font-family: Consolas, monospace; text-align: left;">
-            import TileLayer from 'ol/layer/Tile';<br>
-            import TileWMS from 'ol/source/TileWMS';<br><br>
-            const wards = new TileLayer({<br>
-            &nbsp;&nbsp;source: new TileWMS({<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;url: 'http://localhost:8080/geoserver/city/wms',<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;params: {'LAYERS': 'city:wards', 'TILED': true},<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;serverType: 'geoserver'<br>
-            &nbsp;&nbsp;})<br>
-            });<br>
-            map.addLayer(wards);
-        </div>
-    </div>
-    <div style="width: 40%; border: 2px solid #04AA6D; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #04AA6D; font-size: 12px;">Which service?</strong>
-        <ul style="font-size: 11px; margin: 5px 0 0 15px; padding: 0; text-align: left;">
-            <li>WMS / WMTS: map images</li>
-            <li>WFS (GeoJSON): vector features</li>
-            <li>CORS must allow your page's origin</li>
-            <li>getFeatureInfoUrl() for clicks</li>
-        </ul>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Map</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Rendered on the page</div>
     </div>
 </div>
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Browser &rarr; Request &rarr; GeoServer &rarr; Map
+</div>
 
-<p>
-    The diagram shows the connection flow from GeoServer to OpenLayers and the code to create a WMS tile layer.
-</p>
+<h3>Adding a WMS layer</h3>
+<div style="margin: 15px 0; padding: 10px 14px; background: #282A35; color: #fff; border-radius: 4px; font-family: monospace; font-size: 13px; overflow-x:auto;">
+    const layer = new ol.layer.Tile({<br>
+    &nbsp;&nbsp;source: new ol.source.TileWMS({<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;url: 'http://localhost:8080/geoserver/city/wms',<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;params: {'LAYERS': 'city:wards', 'TILED': true},<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;serverType: 'geoserver'<br>
+    &nbsp;&nbsp;})<br>
+    });<br>
+    map.addLayer(layer);
+</div>
 
-<h2>Key Points (Q&A)</h2>
-<ul>
-    <li><strong>What does OpenLayers need?</strong> A GeoServer URL, a layer name and a source type.</li>
-    <li><strong>Which source for WMS?</strong> <code>ol/source/TileWMS</code> (tiled) or <code>ImageWMS</code> (single image).</li>
-    <li><strong>Which source for WMTS?</strong> <code>ol/source/WMTS</code> with a tile grid from GetCapabilities.</li>
-    <li><strong>How do I show vectors?</strong> Load WFS as GeoJSON into a vector source.</li>
-    <li><strong>What is CORS?</strong> A browser rule that blocks calls to another origin unless it is allowed.</li>
-    <li><strong>How do I enable CORS?</strong> A CORS filter in GeoServer's web.xml or headers in the reverse proxy.</li>
-    <li><strong>What does serverType do?</strong> Tells OpenLayers it is talking to GeoServer, for matching options.</li>
-    <li><strong>How do I identify features?</strong> Use the source's <code>getFeatureInfoUrl()</code> on a map click.</li>
-</ul>
+<h3>Common parameters</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left; width:35%;">Parameter</th>
+            <th style="padding:10px; text-align:left; width:65%;">Meaning</th>
+        </tr>
+        <tr>
+            <td style="padding:10px; border:1px solid #ddd;">LAYERS</td>
+            <td style="padding:10px; border:1px solid #ddd;">Full layer name, e.g. city:wards</td>
+        </tr>
+        <tr style="background:#f9fbfd;">
+            <td style="padding:10px; border:1px solid #ddd;">TILED</td>
+            <td style="padding:10px; border:1px solid #ddd;">true to request tiles instead of one big image</td>
+        </tr>
+        <tr>
+            <td style="padding:10px; border:1px solid #ddd;">serverType</td>
+            <td style="padding:10px; border:1px solid #ddd;">'geoserver' to use its tiling conventions</td>
+        </tr>
+    </table>
+</div>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> If the layer works in Layer Preview but not in your page, check CORS first.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> If the map is blank, open the WMS GetCapabilities URL in a browser first to confirm the layer name.</p>
 </div>
+HTML;
+
+echo $topic_11_16;
+?>

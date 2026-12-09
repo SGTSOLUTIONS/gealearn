@@ -1,127 +1,64 @@
-{{-- resources/views/learning/lessons/15-8-arcpy.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 15.8: ArcPy Reference
+$topic_15_8 = <<<'HTML'
 <p>
-    ArcPy is the Python package of ArcGIS Pro. It runs geoprocessing tools, reads and edits data and automates maps and layouts.
-    It needs ArcGIS Pro (and a licence) and does not run on its own.
+    ArcPy is the Python package of ArcGIS Pro. It runs geoprocessing tools, reads and edits data and automates maps.
+    ArcPy needs ArcGIS Pro and a valid licence, and does not run on its own.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Set the workspace and run geoprocessing tools</li>
-    <li>Read rows fast with <code>arcpy.da</code> cursors</li>
-    <li>Find the right toolbox for a tool</li>
+    <li>Know what ArcPy needs</li>
+    <li>Set a workspace</li>
+    <li>Run tools and read rows</li>
 </ul>
 
-<h2>Visual Guide: ArcPy Python Window Example</h2>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 48%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Settings and tools</div>
-        <div style="padding: 8px; background: #fff; text-align: left; font-family: Consolas, monospace; font-size: 10px;">
-            import arcpy<br><br>
-            arcpy.env.workspace = "C:/gis/data.gdb"<br>
-            arcpy.env.overwriteOutput = True<br><br>
-            arcpy.analysis.Buffer("roads", "roads_buf", "50 Meters")
-        </div>
+<h3>Visual Guide: Running a Tool with ArcPy</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Step 1</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Open Python window in Pro</div>
     </div>
-    <div style="width: 48%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Read rows</div>
-        <div style="padding: 8px; background: #fff; text-align: left; font-family: Consolas, monospace; font-size: 10px;">
-            fields = ["name", "SHAPE@AREA"]<br><br>
-            with arcpy.da.SearchCursor("parcels", fields) as cur:<br>
-            &nbsp;&nbsp;for name, area in cur:<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;print(name, area)
-        </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">Step 2</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Import arcpy &amp; set workspace</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">Step 3</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Allow output overwrite if needed</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Step 4</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Run tool such as Buffer</div>
     </div>
 </div>
-<div style="text-align: center; background: #f1f1f1; padding: 8px; border-radius: 4px; margin-bottom: 20px; font-size: 12px;">
-    <strong>Toolboxes:</strong> <code>arcpy.analysis</code>, <code>arcpy.management</code>, <code>arcpy.da</code>, <code>arcpy.mp</code><br>
-    <strong>Rule of thumb:</strong> run a tool from the Geoprocessing pane first, then copy it as a Python snippet from History.
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Open &rarr; Import &rarr; Overwrite &rarr; Run &rarr; Read
 </div>
 
-<p>
-    The diagram separates two common ArcPy jobs: setting the workspace and running tools, and reading rows quickly with cursors.
-</p>
-
-<h2>Key Points (Q&amp;A)</h2>
+<h3>ArcPy building blocks</h3>
 <ul>
-    <li><strong>What is ArcPy?</strong> The Python package of ArcGIS Pro; it does not run without ArcGIS Pro (and a licence).</li>
-    <li><strong>How are tools grouped?</strong> By toolbox: <code>arcpy.analysis</code>, <code>arcpy.management</code> and so on.</li>
-    <li><strong>Why set the workspace?</strong> Set <code>arcpy.env.workspace</code> once so you can use short layer names.</li>
-    <li><strong>Why use <code>arcpy.da</code> cursors?</strong> They are much faster than the old <code>arcpy.SearchCursor</code> and support tokens like <code>SHAPE@AREA</code>, <code>SHAPE@XY</code> and <code>OID@</code>.</li>
-    <li><strong>How do I find the right toolbox for a tool?</strong> Run the tool once in the Geoprocessing pane, open <strong>History</strong>, right-click the result and choose <em>Copy Python Command</em> — that gives you the exact <code>arcpy.&lt;toolbox&gt;.&lt;tool&gt;</code> call.</li>
-    <li><strong>How do I make scripts repeatable?</strong> Set <code>arcpy.env.overwriteOutput = True</code> and wrap work in <code>try/except</code> with <code>arcpy.GetMessages()</code> for error details.</li>
-    <li><strong>Can I automate maps and layouts?</strong> Yes — use the <code>arcpy.mp</code> module to open an <code>.aprx</code>, change layers, and export layouts to PDF or PNG.</li>
+    <li><code>arcpy.env</code> sets the workspace and overwrite settings.</li>
+    <li><code>arcpy.analysis</code> provides Buffer, Clip and Intersect.</li>
+    <li><code>arcpy.management</code> offers Project, Merge, GetCount and field tools.</li>
+    <li><code>arcpy.da</code> cursors search, update and insert rows quickly.</li>
 </ul>
 
-<h2>Code Example: Buffer and Read Results</h2>
-<pre style="background: #f7f7f7; border-left: 4px solid #04AA6D; padding: 10px; overflow-x: auto; font-size: 12px;"><code>import arcpy
+<h3>Licensing & Mapping</h3>
+<ul>
+    <li><strong>Licensing:</strong> ArcPy needs ArcGIS Pro and a valid licence, and does not run on its own. Detailed messages from a failed tool can be read with the <code>GetMessages</code> function.</li>
+    <li><strong>Mapping:</strong> <code>arcpy.mp</code> automates maps and layouts, such as producing the same map for every ward. It saves repeated manual work.</li>
+    <li><strong>Where scripts run:</strong> Scripts can run in the Python window, in a notebook or as a script tool. A script tool gives other users a normal tool window.</li>
+    <li><strong>Listing data:</strong> Functions such as <code>ListFeatureClasses</code> show what a workspace holds. They are useful for batch jobs over many datasets.</li>
+</ul>
 
-# 1. Set environment
-arcpy.env.workspace = "C:/gis/data.gdb"
-arcpy.env.overwriteOutput = True
-
-try:
-    # 2. Run a geoprocessing tool (from the analysis toolbox)
-    arcpy.analysis.Buffer(
-        in_features="roads",
-        out_feature_class="roads_buf",
-        buffer_distance_or_field="50 Meters"
-    )
-
-    # 3. Read the output fast with a da cursor
-    fields = ["name", "SHAPE@AREA"]
-    with arcpy.da.SearchCursor("roads_buf", fields) as cur:
-        for name, area in cur:
-            print(name, area)
-
-except arcpy.ExecuteError:
-    print(arcpy.GetMessages(2))
-except Exception as e:
-    print(e)
-</code></pre>
-
-<h2>Quick Reference</h2>
-<table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 20px;">
-    <thead>
-        <tr style="background: #282A35; color: #fff;">
-            <th style="padding: 6px; text-align: left;">Toolbox</th>
-            <th style="padding: 6px; text-align: left;">Use for</th>
-            <th style="padding: 6px; text-align: left;">Example</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr style="border-bottom: 1px solid #ddd;">
-            <td style="padding: 6px;"><code>arcpy.analysis</code></td>
-            <td style="padding: 6px;">Overlay &amp; proximity</td>
-            <td style="padding: 6px;"><code>arcpy.analysis.Buffer(...)</code></td>
-        </tr>
-        <tr style="border-bottom: 1px solid #ddd; background: #fafafa;">
-            <td style="padding: 6px;"><code>arcpy.management</code></td>
-            <td style="padding: 6px;">Data management</td>
-            <td style="padding: 6px;"><code>arcpy.management.Project(...)</code></td>
-        </tr>
-        <tr style="border-bottom: 1px solid #ddd;">
-            <td style="padding: 6px;"><code>arcpy.da</code></td>
-            <td style="padding: 6px;">Fast cursors</td>
-            <td style="padding: 6px;"><code>arcpy.da.UpdateCursor(...)</code></td>
-        </tr>
-        <tr style="background: #fafafa;">
-            <td style="padding: 6px;"><code>arcpy.mp</code></td>
-            <td style="padding: 6px;">Maps &amp; layouts</td>
-            <td style="padding: 6px;"><code>arcpy.mp.ArcGISProject(...)</code></td>
-        </tr>
-    </tbody>
-</table>
-
-<div style="background: #fff8e1; border-left: 4px solid #ffb300; padding: 10px; border-radius: 4px; font-size: 12px;">
-    <strong>⚠️ Note:</strong> ArcPy is bundled with ArcGIS Pro's Python environment (typically <code>arcgispro-py3</code>). Run scripts from the ArcGIS Pro <em>Python window</em>, a <em>notebook</em>, or the <em>Python Command Prompt</em> — not from a plain system Python install.
+<div class="tip">
+    <p style="margin:0"><strong>Practical tip:</strong> Run a tool from the Geoprocessing pane first, then copy it as a Python snippet from History.</p>
 </div>
+HTML;
 
-<h2>Exercise</h2>
-<ol>
-    <li>Set the workspace to a file geodatabase and turn on <code>overwriteOutput</code>.</li>
-    <li>Buffer a roads layer by 100 meters.</li>
-    <li>Use <code>arcpy.da.SearchCursor</code> to print the name and area of each buffered feature.</li>
-    <li>Bonus: open an <code>.aprx</code> with <code>arcpy.mp</code> and export its first layout to PDF.</li>
-</ol>
+echo $topic_15_8;
+?>

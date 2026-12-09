@@ -1,48 +1,55 @@
+<?php
+// Topic 12.10: Terrain and Elevation Layers
+$topic_12_10 = <<<'HTML'
 <p>
-    Terrain analysis derives new information from a DEM: steepness, direction, shading and roughness.
+    Terrain layers give the 3D shape of the ground. They are built from elevation data such as a DEM and displayed as a mesh under the imagery.
+    A DEM is a raster where each cell stores a height. For 3D display it is turned into a mesh of small triangles and cut into tiles so it can be streamed.
 </p>
 
 <h3>Learning goals</h3>
 <ul>
-    <li>Name the main terrain products</li>
-    <li>Know where the tools are</li>
-    <li>Understand roughness measures</li>
-    <li>Prepare the DEM correctly</li>
+    <li>Convert a DEM raster into a streamable terrain mesh</li>
+    <li>Choose appropriate elevation resolution for regional vs. site work</li>
+    <li>Distinguish a bare-earth DTM from a surface DSM</li>
 </ul>
 
-<h3>Products derived from a DEM</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#282A35; color:white; padding:10px; font-weight:bold;">Slope</div>
-        <div style="padding:15px; font-size:14px;">Steepness.</div>
+<h3>Visual Guide: From DEM to Mesh</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 DEM</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Raster of cell heights</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#04AA6D; color:white; padding:10px; font-weight:bold;">Aspect</div>
-        <div style="padding:15px; font-size:14px;">Facing direction.</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">2 Terrain Mesh</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Triangle tiles built from DEM</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#2196F3; color:white; padding:10px; font-weight:bold;">Hillshade</div>
-        <div style="padding:15px; font-size:14px;">Lit relief for display.</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">3 Imagery</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Photo draped on mesh</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#FF9800; color:white; padding:10px; font-weight:bold;">Contours</div>
-        <div style="padding:15px; font-size:14px;">Lines of equal height.</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">4 Exaggeration</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Optional scaling (e.g. &times;2)</div>
     </div>
+</div>
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    DEM &rarr; Mesh &rarr; Imagery &rarr; Exaggeration
 </div>
 
-<h3>Tools and settings</h3>
-<div style="border-radius:8px; overflow:hidden; margin:15px 0;">
-    <table style="width:100%; border-collapse:collapse; font-size:14px;">
-        <tr style="background:#eef3f8;">
-            <th style="padding:10px; text-align:left;">Item</th>
-            <th style="padding:10px; text-align:left;">Detail</th>
-        </tr>
-        <tr><td style="padding:10px;">Tools</td><td style="padding:10px;">Raster &gt; Analysis and Raster &gt; Extraction &gt; Contour</td></tr>
-        <tr><td style="padding:10px;">Roughness, TRI, TPI</td><td style="padding:10px;">Show how rugged the surface is</td></tr>
-        <tr><td style="padding:10px;">DEM CRS</td><td style="padding:10px;">A projected CRS (metres), so horizontal and vertical units match</td></tr>
-    </table>
-</div>
+<h3>Resolution & Ground vs Surface</h3>
+<ul>
+    <li><strong>Resolution:</strong> Cell size sets the level of detail. A 30 m DEM suits regional views, while 1 to 5 m LiDAR or drone terrain suits city and site work. Finer data means much larger files.</li>
+    <li><strong>Using your own terrain:</strong> Project areas often use local terrain made from LiDAR or drone surveys. It can be tiled with tools such as Cesium ion or a terrain server and loaded in place of the global terrain.</li>
+    <li><strong>Ground or surface:</strong> A terrain model (DTM) is the bare ground, while a surface model (DSM) includes buildings and trees. Use the DTM as terrain and place buildings on top of it.</li>
+</ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Practical tip:</strong> Place a semi-transparent coloured DEM over a hillshade for a classic terrain map.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Use a bare-earth model (DTM) for the terrain. A surface model with buildings built in will double the heights.</p>
 </div>
+HTML;
+
+echo $topic_12_10;
+?>

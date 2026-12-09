@@ -1,82 +1,65 @@
-{{-- resources/views/learning/lessons/11-12-wmts.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 11.12: Web Map Tile Service (WMTS)
+$topic_11_12 = <<<'HTML'
 <p>
     WMTS serves small pre-cut map tiles from a fixed grid, which makes busy web maps fast.
-    It is the standard for background layers in web mapping.
+    The browser asks for many small tiles from a fixed grid and assembles them into the map, and stored tiles make repeat requests fast.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand tile grids and zoom levels</li>
-    <li>Build a GetTile request</li>
-    <li>Know when to use WMTS vs WMS</li>
+    <li>Write a GetTile request</li>
+    <li>Explain tile matrix sets</li>
+    <li>Choose WMTS or WMS</li>
 </ul>
 
-<h2>Visual Guide: WMTS Tile Flow</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Zoom level</div>
-        <div style="padding: 8px; background: #fff;">tilematrix</div>
+<h3>Visual Guide: How a Tiled Map is Built</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #1565C0; color: #fff; padding: 6px; font-weight: bold;">Zoom level</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Tilematrix</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Tile grid</div>
-        <div style="padding: 8px; background: #fff;">row and column</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">Tile grid</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Row and column</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Cache</div>
-        <div style="padding: 8px; background: #fff;">stored tile</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">Cache</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Stored tile</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">Browser</div>
-        <div style="padding: 8px; background: #fff;">assembles map</div>
-    </div>
-</div>
-
-<div style="display: flex; justify-content: space-between; margin: 20px 0; font-size: 11px;">
-    <div style="width: 55%; border-radius: 6px; overflow: hidden; background: #282A35; color: #fff;">
-        <div style="padding: 6px 12px; background: #1e2b3c; font-size: 11px;">gettile.txt</div>
-        <div style="padding: 10px; font-family: Consolas, monospace; text-align: left;">
-            http://localhost:8080/geoserver/gwc/service/wmts<br>
-            ?service=WMTS&version=1.0.0<br>
-            &request=GetTile<br>
-            &layer=city:wards<br>
-            &tilematrixset=EPSG:900913<br>
-            &tilematrix=EPSG:900913:12<br>
-            &tilerow=1800&tilecol=2900<br>
-            &format=image/png
-        </div>
-    </div>
-    <div style="width: 40%; border: 2px solid #04AA6D; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #04AA6D; font-size: 12px;">Key ideas</strong>
-        <ul style="font-size: 11px; margin: 5px 0 0 15px; padding: 0; text-align: left;">
-            <li>Fixed zoom levels and grid</li>
-            <li>Tiles are cached</li>
-            <li>GetCapabilities lists gridsets</li>
-            <li>Endpoint: /gwc/service/wmts</li>
-        </ul>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Browser</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Assembles the map</div>
     </div>
 </div>
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Zoom &rarr; Grid &rarr; Cache &rarr; Browser
+</div>
 
-<p>
-    The diagram shows the WMTS tile flow and the key concepts behind tile-based map serving.
-</p>
+<h3>A GetTile request</h3>
+<p>GetTile asks for one tile by its zoom level, row and column in a named grid, and returns that single image.</p>
+<div style="margin: 15px 0; padding: 10px 14px; background: #282A35; color: #fff; border-radius: 4px; font-family: monospace; font-size: 13px; overflow-x:auto;">
+    http://localhost:8080/geoserver/gwc/service/wmts<br>
+    ?service=WMTS&amp;version=1.0.0&amp;request=GetTile<br>
+    &amp;layer=city:wards<br>
+    &amp;tilematrixset=EPSG:900913<br>
+    &amp;tilematrix=EPSG:900913:12<br>
+    &amp;tilerow=1800&amp;tilecol=2900&amp;format=image/png
+</div>
 
-<h2>Key Points (Q&A)</h2>
+<h3>Key ideas</h3>
 <ul>
-    <li><strong>What is WMTS?</strong> Web Map Tile Service: serves pre-cut map tiles from a fixed grid.</li>
-    <li><strong>What is a tile matrix set?</strong> A grid definition: zoom levels, tile size and origin.</li>
-    <li><strong>What does GetTile need?</strong> layer, tilematrixset, tilematrix, tilerow, tilecol and format.</li>
-    <li><strong>Why is it fast?</strong> Tiles are cached, so repeat requests need no new drawing.</li>
-    <li><strong>Which grids come by default?</strong> EPSG:4326 and EPSG:900913 (web Mercator).</li>
-    <li><strong>Where is the endpoint?</strong> <code>/geoserver/gwc/service/wmts</code>.</li>
-    <li><strong>WMS or WMTS?</strong> WMTS for busy public maps; WMS for custom extents, sizes and styles.</li>
-    <li><strong>Is a tile cache always fresh?</strong> No. Truncate or reseed it after data or style changes.</li>
+    <li>A tile matrix set defines the zoom levels, tile size and origin; default grids are EPSG:4326 and EPSG:900913; the endpoint is /geoserver/gwc/service/wmts.</li>
+    <li>Use WMTS for busy public maps and WMS for custom extents, sizes and styles; truncate or reseed the cache after data or style changes.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Use WMTS for background layers and WMS when you need a custom view.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Use WMTS for background layers and WMS when you need a custom view.</p>
 </div>
+HTML;
+
+echo $topic_11_12;
+?>

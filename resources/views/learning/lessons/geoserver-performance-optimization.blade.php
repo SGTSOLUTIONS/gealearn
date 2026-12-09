@@ -1,82 +1,73 @@
-{{-- resources/views/learning/lessons/11-15-performance.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 11.15: GeoServer Performance Optimization
+$topic_11_15 = <<<'HTML'
 <p>
-    Most slowness comes from the data, the styles or the memory settings; fix those before buying hardware.
-    Performance tuning is about finding the bottleneck and applying the right fix.
+    GeoServer performance optimization speeds up map rendering, spatial queries and tile delivery across large datasets.
+    Spatial indexes, tile caches, simplified geometries and focused extents cut latency without losing accuracy.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Identify performance bottlenecks</li>
-    <li>Apply caching and indexing</li>
-    <li>Tune JVM memory</li>
+    <li>Measure before optimising</li>
+    <li>Name five common speed-ups</li>
+    <li>Use indexes, caches and pyramids</li>
 </ul>
 
-<h2>Visual Guide: Performance Tuning Workflow</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Measure</div>
-        <div style="padding: 8px; background: #fff;">find slow layer</div>
+<h3>Visual Guide: Tuning GeoServer</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Measure</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Find the slow layer</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Cache</div>
-        <div style="padding: 8px; background: #fff;">GeoWebCache</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Index</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Spatial + pyramid</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Index</div>
-        <div style="padding: 8px; background: #fff;">database + rasters</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Cache</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Tile cache / GWC</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">Tune</div>
-        <div style="padding: 8px; background: #fff;">JVM memory</div>
-    </div>
-</div>
-
-<div style="display: flex; justify-content: space-between; margin: 20px 0; font-size: 11px;">
-    <div style="width: 55%; border-radius: 6px; overflow: hidden; background: #282A35; color: #fff;">
-        <div style="padding: 6px 12px; background: #1e2b3c; font-size: 11px;">tuning.sh</div>
-        <div style="padding: 10px; font-family: Consolas, monospace; text-align: left;">
-            # Give the JVM enough memory (before startup)<br>
-            export JAVA_OPTS="-Xms1g -Xmx4g"<br><br>
-            # Keep database statistics current<br>
-            VACUUM ANALYZE wards;<br><br>
-            # Limit heavy WFS requests<br>
-            &count=1000
-        </div>
-    </div>
-    <div style="width: 40%; border: 2px solid #04AA6D; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #04AA6D; font-size: 12px;">Speed-up checklist</strong>
-        <ul style="font-size: 11px; margin: 5px 0 0 15px; padding: 0; text-align: left;">
-            <li>Cache with GeoWebCache</li>
-            <li>Spatial indexes</li>
-            <li>Scale ranges in styles</li>
-            <li>Tiled GeoTIFF with overviews</li>
-            <li>Limit WFS and WMS requests</li>
-            <li>Disable unused services</li>
-        </ul>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Slim</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Simplify + trim fields</div>
     </div>
 </div>
+<div style="margin: 15px 0; padding: 10px 14px; background: #f4f7fa; border-left: 4px solid #04AA6D; border-radius: 4px; font-family: monospace; font-size: 13px; text-align: center;">
+    Measure Bottleneck &rarr; Add Indexes &amp; Pyramids &rarr; Enable Tile Caching &rarr; Simplify &amp; Trim Fields
+</div>
 
-<p>
-    The diagram shows the four-step performance tuning workflow and the speed-up checklist.
-</p>
+<h3>Five speed-ups</h3>
+<p>Always measure first to pinpoint the slowest layer or operation before tuning. Five common speed-ups are spatial indexes, geometry simplification, raster pyramids, scale rules and tile caches.</p>
 
-<h2>Key Points (Q&A)</h2>
-<ul>
-    <li><strong>What is the first thing to do?</strong> Measure: find which layer or request is slow.</li>
-    <li><strong>How can the database help?</strong> Add GiST spatial indexes and keep statistics current.</li>
-    <li><strong>How can styles help?</strong> Use scale ranges so heavy layers draw only at useful zoom levels.</li>
-    <li><strong>How should rasters be prepared?</strong> Tiled GeoTIFF or COG with overviews.</li>
-    <li><strong>How do I set memory?</strong> Use <code>-Xms</code> and <code>-Xmx</code> in <code>JAVA_OPTS</code>.</li>
-    <li><strong>How do I limit heavy requests?</strong> Use the control-flow extension, WFS limits and WMS limits.</li>
-    <li><strong>What should I cache?</strong> Static layers with GeoWebCache; add a CDN for public tiles.</li>
-    <li><strong>What about unused services?</strong> Disable any service you do not publish.</li>
-</ul>
+<h3>Optimization details</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left; width:35%;">Item</th>
+            <th style="padding:10px; text-align:left; width:65%;">Detail</th>
+        </tr>
+        <tr>
+            <td style="padding:10px; border:1px solid #ddd;">Spatial Index &amp; Pyramids</td>
+            <td style="padding:10px; border:1px solid #ddd;">Indexes speed up queries/draws; pyramids (including COG) speed up zoomed-out views</td>
+        </tr>
+        <tr style="background:#f9fbfd;">
+            <td style="padding:10px; border:1px solid #ddd;">Data Choices</td>
+            <td style="padding:10px; border:1px solid #ddd;">Use GeoPackage or PostGIS instead of huge shapefiles and keep only needed fields</td>
+        </tr>
+        <tr>
+            <td style="padding:10px; border:1px solid #ddd;">Tile Caching</td>
+            <td style="padding:10px; border:1px solid #ddd;">Enable GeoWebCache and seed popular zoom levels</td>
+        </tr>
+    </table>
+</div>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Change one setting at a time and measure again, or you will not know what helped.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Optimise the slowest thing first; one change often solves most of the delay.</p>
 </div>
+HTML;
+
+echo $topic_11_15;
+?>

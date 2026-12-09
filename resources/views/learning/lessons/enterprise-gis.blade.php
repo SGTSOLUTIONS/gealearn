@@ -1,64 +1,76 @@
-{{-- resources/views/learning/lessons/7-21-enterprise-gis.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 7.21: Enterprise GIS
+$topic_7_21 = <<<'HTML'
 <p>
-    Enterprise GIS shares one managed GIS across many users, departments and applications.
-    It provides a single source of truth with controlled access and versioning.
+    Enterprise GIS centralizes spatial databases, services, governance, and applications across teams and departments.
+    Role-based access, schema standards, backups, and versioning keep multi-user data reliable and secure.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Understand the central geodatabase</li>
-    <li>Define user roles</li>
-    <li>Recognise the need for versioning and backups</li>
+    <li>Describe the central geodatabase</li>
+    <li>Explain user roles</li>
+    <li>Explain versioning</li>
+    <li>Name what the system also needs</li>
 </ul>
-
-<h2>Visual Guide: Enterprise GIS Model</h2>
-<div style="border: 1px solid #ccc; border-radius: 6px; padding: 15px; background: #fff; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px;">
-        <div style="width: 25%; display: flex; flex-direction: column; gap: 15px;">
-            <div style="border: 2px solid #282A35; border-radius: 6px; padding: 8px; background: #f9f9f9;">
-                <strong>Editors</strong><br>read + write
-            </div>
-            <div style="border: 2px solid #04AA6D; border-radius: 6px; padding: 8px; background: #f9f9f9;">
-                <strong>Field staff</strong><br>mobile read + write
-            </div>
-        </div>
-        
-        <div style="width: 40%; display: flex; justify-content: center;">
-            <div style="width: 100px; height: 80px; background: #e3f2fd; border: 2px solid #2196F3; border-radius: 10px; border-top-left-radius: 50px; border-top-right-radius: 50px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; color: #282A35; box-shadow: 0 5px 0 #90caf9;">
-                Central<br>geodatabase
-            </div>
-        </div>
-        
-        <div style="width: 25%; display: flex; flex-direction: column; gap: 15px;">
-            <div style="border: 2px solid #FF9800; border-radius: 6px; padding: 8px; background: #f9f9f9;">
-                <strong>Analysts</strong><br>read + analyse
-            </div>
-            <div style="border: 2px solid #9C27B0; border-radius: 6px; padding: 8px; background: #f9f9f9;">
-                <strong>Public viewers</strong><br>read only
-            </div>
-        </div>
+<h3>Visual Guide: Enterprise GIS Roles &amp; Operations</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Central DB</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Single source of truth (PostGIS)</div>
     </div>
-    <div style="margin-top: 20px; background: #f1f1f1; padding: 8px; border-radius: 4px; font-weight: bold; color: #282A35;">
-        roles &bull; versioning &bull; backups &bull; security
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Roles &amp; Edit</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Editors, analysts, field, viewers</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Versioning</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Concurrent edits without clobber</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Ops &amp; Rules</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Backups, naming, metadata, logs</div>
     </div>
 </div>
 
+<div style="margin: 15px 0; padding: 10px 14px; background: #f4f7fa; border-left: 4px solid #04AA6D; border-radius: 4px; font-family: monospace; font-size: 13px;">
+    Central Geodatabase &rarr; Role Permissions &amp; Versioning &rarr; Live Web Services &rarr; Backups, Standards &amp; Monitoring
+</div>
+
+<h3>Users, Roles &amp; Versioning</h3>
 <p>
-    The diagram shows the central geodatabase at the heart of Enterprise GIS, with different user roles (editors, field staff, analysts, public viewers) connecting to it with different permissions.
+    Enterprise GIS assigns permissions by role—editors write, analysts read and analyze, field staff edit mobile data, and public viewers read.
+    Versioning lets multiple editors work concurrently without overwriting each other's changes.
 </p>
 
-<h2>Key Points (Q&A)</h2>
-<ul>
-    <li><strong>What is enterprise GIS?</strong> A GIS shared across an organisation with central data, many users and managed security.</li>
-    <li><strong>What is the central geodatabase?</strong> One spatial database (e.g. PostGIS) that is the single source of truth.</li>
-    <li><strong>What are user roles?</strong> Editors write, analysts query, viewers read only; access follows the role.</li>
-    <li><strong>What does versioning do?</strong> It lets several editors work at once without overwriting each other.</li>
-    <li><strong>What else is needed?</strong> Backups, naming and metadata standards, and monitoring.</li>
-    <li><strong>Why share through web services?</strong> Users get live data without keeping local copies.</li>
-</ul>
+<h3>Central Geodatabase &amp; System Needs</h3>
+<p>
+    A central spatial database such as PostGIS serves as the single source of truth and feeds live web services without local copies.
+    Complete deployments also require backups, naming and metadata standards, and ongoing monitoring.
+</p>
+
+
+
+<h3>What the system needs</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left;">Component</th>
+            <th style="padding:10px; text-align:left;">Purpose</th>
+        </tr>
+        <tr><td style="padding:10px;">Central Geodatabase &amp; Roles</td><td style="padding:10px;">Single source of truth with read/write access matched to editors, analysts, field staff, and viewers</td></tr>
+        <tr style="background:#f9fbfd;"><td style="padding:10px;">Versioning &amp; Services</td><td style="padding:10px;">Supports parallel editing and live web services without local copies</td></tr>
+        <tr><td style="padding:10px;">Governance &amp; Ops</td><td style="padding:10px;">Backups, naming and metadata standards, and monitoring</td></tr>
+    </table>
+</div>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Agree naming, metadata and editing rules before adding users.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Agree naming, metadata, and editing rules before adding users.</p>
 </div>
+HTML;
+
+echo $topic_7_21;
+?>
