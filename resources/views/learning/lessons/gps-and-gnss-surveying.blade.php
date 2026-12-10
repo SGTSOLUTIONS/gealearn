@@ -10,17 +10,7 @@ $topic_13_7 = <<<'HTML'
     <li>Judge solution quality</li>
 </ul>
 
-<h3>Taking a boundary point</h3>
-<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Connect the rover to corrections
-2. Wait for a FIXED solution
-3. Check that HDOP is low
-4. Hold the pole level on the mark
-5. Save the point with its name</code></pre>
-</div>
 
 <h3>Parts of an RTK survey</h3>
 <p>RTK uses corrections so that a moving receiver can be positioned accurately in real time.</p>
@@ -51,7 +41,17 @@ $topic_13_7 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>Taking a boundary point</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Connect the rover to corrections
+2. Wait for a FIXED solution
+3. Check that HDOP is low
+4. Hold the pole level on the mark
+5. Save the point with its name</code></pre>
+</div>
 <h3>Terms to know</h3>
 <p>These values tell you how far a position can be trusted.</p>
 <ul>

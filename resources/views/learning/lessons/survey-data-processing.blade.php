@@ -10,17 +10,7 @@ $topic_13_6 = <<<'HTML'
     <li>Build features from codes</li>
 </ul>
 
-<h3>From file to map</h3>
-<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Keep a copy of the raw file
-2. Import the points with the correct CRS
-3. Remove duplicates and wrong codes
-4. Join points into lines and shapes
-5. Check against known points</code></pre>
-</div>
 
 <h3>Processing steps</h3>
 <p>The work moves from importing the raw file to checking the finished layer.</p>
@@ -51,7 +41,17 @@ $topic_13_6 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>From file to map</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Keep a copy of the raw file
+2. Import the points with the correct CRS
+3. Remove duplicates and wrong codes
+4. Join points into lines and shapes
+5. Check against known points</code></pre>
+</div>
 <h3>Quality checks</h3>
 <p>Errors are much easier to fix before the data is used by others.</p>
 <ul>

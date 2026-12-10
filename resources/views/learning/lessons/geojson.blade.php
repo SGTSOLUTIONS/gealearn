@@ -10,20 +10,7 @@
     <li>Spot swapped coordinates</li>
 </ul>
 
-<h3>Example GeoJSON</h3>
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">point.geojson</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>{
-  "type": "FeatureCollection",
-  "features": [
-    {
-      "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [78.0, 20.5] },
-      "properties": { "name": "Station A" }
-    }
-  ]
-}</code></pre>
-</div>
+
 
 <h3>Structure</h3>
 <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
@@ -46,7 +33,20 @@
         </div>
     </div>
 </div>
-
+<h3>Example GeoJSON</h3>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">point.geojson</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [78.0, 20.5] },
+      "properties": { "name": "Station A" }
+    }
+  ]
+}</code></pre>
+</div>
 <h3>Key facts</h3>
 <ul>
     <li>Geometry types – Point, LineString, Polygon and their Multi versions.</li>

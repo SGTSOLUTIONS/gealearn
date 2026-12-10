@@ -10,17 +10,7 @@ $topic_13_17 = <<<'HTML'
     <li>Report on spatial revenue</li>
 </ul>
 
-<h3>Mapping revenue collection</h3>
-<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Import the revenue database
-2. Join the data to ward polygons
-3. Create a choropleth map
-4. Analyse areas with low collection
-5. Generate a summary report</code></pre>
-</div>
 
 <h3>Revenue metrics</h3>
 <p>Visualizing different financial metrics helps identify trends and problems.</p>
@@ -51,7 +41,17 @@ $topic_13_17 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>Mapping revenue collection</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Import the revenue database
+2. Join the data to ward polygons
+3. Create a choropleth map
+4. Analyse areas with low collection
+5. Generate a summary report</code></pre>
+</div>
 <h3>Visualizing revenue</h3>
 <p>Maps make it easy for decision-makers to see which areas need attention.</p>
 <ul>

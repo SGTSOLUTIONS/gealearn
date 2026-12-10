@@ -10,17 +10,7 @@ $topic_13_13 = <<<'HTML'
     <li>Link a footprint to an address</li>
 </ul>
 
-<h3>Drawing a footprint</h3>
-<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Load the high-resolution image
-2. Create a new polygon layer
-3. Trace the building outline
-4. Square the corners using tools
-5. Enter the building details</code></pre>
-</div>
 
 <h3>Footprint properties</h3>
 <p>A good building footprint is simple, accurate, and linked to the right record.</p>
@@ -51,7 +41,17 @@ $topic_13_13 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>Drawing a footprint</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Load the high-resolution image
+2. Create a new polygon layer
+3. Trace the building outline
+4. Square the corners using tools
+5. Enter the building details</code></pre>
+</div>
 <h3>Quality rules</h3>
 <p>Bad footprints make spatial analysis unreliable, so follow these rules.</p>
 <ul>

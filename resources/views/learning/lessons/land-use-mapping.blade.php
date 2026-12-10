@@ -10,17 +10,7 @@ $topic_13_12 = <<<'HTML'
     <li>Use zoning maps</li>
 </ul>
 
-<h3>Classifying a parcel</h3>
-<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Review the local zoning rules
-2. Inspect the current physical use
-3. Select the correct land use code
-4. Assign the code to the parcel
-5. Review with the planning team</code></pre>
-</div>
 
 <h3>Land use and land cover</h3>
 <p>These two concepts are related but describe different things about a piece of land.</p>
@@ -51,7 +41,17 @@ $topic_13_12 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>Classifying a parcel</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Review the local zoning rules
+2. Inspect the current physical use
+3. Select the correct land use code
+4. Assign the code to the parcel
+5. Review with the planning team</code></pre>
+</div>
 <h3>Classifying correctly</h3>
 <p>A consistent classification system makes the map useful for planning.</p>
 <ul>

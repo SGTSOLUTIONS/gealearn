@@ -10,15 +10,7 @@
     <li>Save the result as a spatial file</li>
 </ul>
 
-<h3>Example points.csv</h3>
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">points.csv</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>id,name,lon,lat
-1,Site A,78.10,20.40
-2,Site B,78.45,20.60
-3,Site C,78.30,20.15
-4,Site D,78.70,20.35</code></pre>
-</div>
+
 
 <h3>Add Delimited Text Layer</h3>
 <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
@@ -47,7 +39,15 @@
         </div>
     </div>
 </div>
-
+<h3>Example points.csv</h3>
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">points.csv</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>id,name,lon,lat
+1,Site A,78.10,20.40
+2,Site B,78.45,20.60
+3,Site C,78.30,20.15
+4,Site D,78.70,20.35</code></pre>
+</div>
 <h3>Prepare and load</h3>
 <ul>
     <li>QGIS: Layer &gt; Add Layer &gt; Add Delimited Text Layer, then choose the X (lon) and Y (lat) fields.</li>

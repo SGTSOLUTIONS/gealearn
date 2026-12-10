@@ -10,17 +10,7 @@ $topic_13_9 = <<<'HTML'
     <li>Digitise from an image</li>
 </ul>
 
-<h3>From flight to map</h3>
-<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Plan the flight with high overlap
-2. Place and survey ground control points
-3. Fly and collect the photos
-4. Process the photos into map products
-5. Check accuracy and digitise</code></pre>
-</div>
 
 <h3>Main products</h3>
 <p>Each product answers a different mapping need.</p>
@@ -51,7 +41,17 @@ $topic_13_9 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>From flight to map</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Plan the flight with high overlap
+2. Place and survey ground control points
+3. Fly and collect the photos
+4. Process the photos into map products
+5. Check accuracy and digitise</code></pre>
+</div>
 <h3>Terms to know</h3>
 <p>These two terms control how accurate and detailed the result is.</p>
 <ul>

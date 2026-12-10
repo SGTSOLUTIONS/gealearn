@@ -10,17 +10,7 @@ $topic_13_18 = <<<'HTML'
     <li>Validate attribute fields</li>
 </ul>
 
-<h3>Validating a dataset</h3>
-<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Check the coordinate system
-2. Run geometry validity checks
-3. Apply topology rules
-4. Review attribute domains
-5. Fix errors and re-check</code></pre>
-</div>
 
 <h3>What to validate</h3>
 <p>Validation looks at both the physical shapes and the data stored with them.</p>
@@ -51,7 +41,17 @@ $topic_13_18 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>Validating a dataset</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Check the coordinate system
+2. Run geometry validity checks
+3. Apply topology rules
+4. Review attribute domains
+5. Fix errors and re-check</code></pre>
+</div>
 <h3>Tools and rules</h3>
 <p>GIS software provides tools to automate finding and fixing these errors.</p>
 <ul>

@@ -10,17 +10,7 @@ $topic_13_4 = <<<'HTML'
     <li>Check areas after changes</li>
 </ul>
 
-<h3>Splitting a parcel</h3>
-<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Confirm the approved split
-2. Close the old parcel with an end date
-3. Draw the new parcels
-4. Link each new parcel to the old one
-5. Check that the areas add up</code></pre>
-</div>
 
 <h3>Types of change</h3>
 <p>Each kind of change affects the shape or the owner in a different way.</p>
@@ -51,7 +41,17 @@ $topic_13_4 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>Splitting a parcel</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Confirm the approved split
+2. Close the old parcel with an end date
+3. Draw the new parcels
+4. Link each new parcel to the old one
+5. Check that the areas add up</code></pre>
+</div>
 <h3>Good practice</h3>
 <p>A clear history lets anyone trace how a present parcel was formed.</p>
 <ul>

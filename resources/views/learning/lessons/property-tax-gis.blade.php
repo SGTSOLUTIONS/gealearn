@@ -10,17 +10,7 @@ $topic_13_14 = <<<'HTML'
     <li>Find missing properties</li>
 </ul>
 
-<h3>Checking a tax record</h3>
-<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Select the property on the map
-2. View the linked tax assessment
-3. Check the building footprint area
-4. Compare with the declared area
-5. Flag discrepancies for inspection</code></pre>
-</div>
 
 <h3>What tax GIS links</h3>
 <p>The map is the key to finding and verifying all the information needed for taxation.</p>
@@ -51,7 +41,17 @@ $topic_13_14 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>Checking a tax record</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Select the property on the map
+2. View the linked tax assessment
+3. Check the building footprint area
+4. Compare with the declared area
+5. Flag discrepancies for inspection</code></pre>
+</div>
 <h3>Finding untaxed properties</h3>
 <p>GIS makes it easy to spot properties that should be paying tax but are not.</p>
 <ul>

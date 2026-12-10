@@ -10,17 +10,7 @@ $topic_13_15 = <<<'HTML'
     <li>Prevent accidental damage</li>
 </ul>
 
-<h3>Mapping a water line</h3>
-<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Set the correct CRS for the area
-2. Draw the pipeline as a line feature
-3. Place valve points along the line
-4. Add attributes like diameter and depth
-5. Publish the layer for field teams</code></pre>
-</div>
 
 <h3>Utility feature types</h3>
 <p>Utilities are modeled using different geometry types depending on what they represent.</p>
@@ -51,7 +41,17 @@ $topic_13_15 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>Mapping a water line</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Set the correct CRS for the area
+2. Draw the pipeline as a line feature
+3. Place valve points along the line
+4. Add attributes like diameter and depth
+5. Publish the layer for field teams</code></pre>
+</div>
 <h3>Data for field safety</h3>
 <p>Utility maps are critical for preventing accidents during excavation.</p>
 <ul>

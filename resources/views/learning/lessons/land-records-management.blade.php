@@ -10,17 +10,7 @@ $topic_13_5 = <<<'HTML'
     <li>Keep history and privacy</li>
 </ul>
 
-<h3>Updating an owner</h3>
-<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Find the parcel by its ID
-2. Check the transfer documents
-3. End the old record with a date
-4. Add the new owner record
-5. Note who made the change</code></pre>
-</div>
 
 <h3>What a record holds</h3>
 <p>A useful record describes the land, the people connected with it and the dates.</p>
@@ -51,7 +41,17 @@ $topic_13_5 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>Updating an owner</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Find the parcel by its ID
+2. Check the transfer documents
+3. End the old record with a date
+4. Add the new owner record
+5. Note who made the change</code></pre>
+</div>
 <h3>Terms to know</h3>
 <p>Names of record processes vary between regions.</p>
 <ul>

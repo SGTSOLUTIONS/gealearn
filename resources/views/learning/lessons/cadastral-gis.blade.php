@@ -10,17 +10,7 @@ $topic_13_2 = <<<'HTML'
     <li>Link a parcel to its record</li>
 </ul>
 
-<h3>Finding one parcel</h3>
-<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Open the parcel layer
-2. Search by the parcel ID
-3. Select the matching parcel
-4. Read its survey number and area
-5. Check the linked record</code></pre>
-</div>
 
 <h3>Main layers</h3>
 <p>A cadastre is built from several layers that share one coordinate reference system.</p>
@@ -51,7 +41,17 @@ $topic_13_2 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>Finding one parcel</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Open the parcel layer
+2. Search by the parcel ID
+3. Select the matching parcel
+4. Read its survey number and area
+5. Check the linked record</code></pre>
+</div>
 <h3>Terms to know</h3>
 <p>These words are used throughout land records, although local names can differ.</p>
 <ul>

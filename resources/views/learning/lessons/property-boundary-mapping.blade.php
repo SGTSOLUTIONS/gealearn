@@ -10,17 +10,7 @@ $topic_13_3 = <<<'HTML'
     <li>Avoid gaps and overlaps</li>
 </ul>
 
-<h3>From corners to a boundary</h3>
-<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Collect deeds and old maps
-2. Locate the corner marks on site
-3. Survey each corner point
-4. Join the corners into a closed shape
-5. Check against neighbouring parcels</code></pre>
-</div>
 
 <h3>Sources of a boundary</h3>
 <p>Good boundary mapping compares several kinds of evidence before a line is accepted.</p>
@@ -51,7 +41,17 @@ $topic_13_3 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>From corners to a boundary</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Collect deeds and old maps
+2. Locate the corner marks on site
+3. Survey each corner point
+4. Join the corners into a closed shape
+5. Check against neighbouring parcels</code></pre>
+</div>
 <h3>Rules to follow</h3>
 <p>Neighbouring parcels must be drawn so that they fit together exactly.</p>
 <ul>

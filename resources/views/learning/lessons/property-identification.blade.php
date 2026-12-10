@@ -10,17 +10,7 @@ $topic_13_11 = <<<'HTML'
     <li>Handle splits</li>
 </ul>
 
-<h3>Building a property ID</h3>
-<p>These simple steps show how the work is done, in order from start to finish.</p>
 
-<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
-    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
-    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Take the ward number: 12
-2. Take the block number: 03
-3. Take the sequence number: 0045
-4. Join them as 12-03-0045
-5. Never reuse the ID</code></pre>
-</div>
 
 <h3>Ways to find a property</h3>
 <p>The ID is the key, and other details help people locate the property.</p>
@@ -51,7 +41,17 @@ $topic_13_11 = <<<'HTML'
         </div>
     </div>
 </div>
+<h3>Building a property ID</h3>
+<p>These simple steps show how the work is done, in order from start to finish.</p>
 
+<div style="background:#1e293b; color:#fff; border-radius:8px; overflow:hidden; margin:15px 0;">
+    <div style="background:#29384d; padding:10px 15px; font-size:13px;">steps.txt</div>
+    <pre style="padding:16px; margin:0; white-space:pre-wrap; font-size:13px; line-height:1.9; color:#f1f5f9;"><code>1. Take the ward number: 12
+2. Take the block number: 03
+3. Take the sequence number: 0045
+4. Join them as 12-03-0045
+5. Never reuse the ID</code></pre>
+</div>
 <h3>Rules for IDs</h3>
 <p>A good ID stays the same even when other details change.</p>
 <ul>
