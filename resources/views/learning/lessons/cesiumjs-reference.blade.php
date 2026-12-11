@@ -1,59 +1,62 @@
-{{-- resources/views/learning/lessons/15-14-cesiumjs.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 15.14: CesiumJS Reference
+$topic_15_14 = <<<'HTML'
 <p>
-    CesiumJS is a JavaScript library for 3D globes and maps. It shows terrain, buildings, point clouds and time-based data in the browser.
+    CesiumJS is an open-source JavaScript library for creating high-performance 3D globes and maps.
+    It is designed for visualizing massive 3D datasets, including terrain, 3D Tiles, and dynamic entities.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Create a 3D viewer with terrain</li>
-    <li>Fly the camera to a location</li>
-    <li>Load 3D Tiles and GeoJSON</li>
+    <li>Set up a Cesium Viewer and load global terrain</li>
+    <li>Add 3D models and geometry entities</li>
+    <li>Manage camera views and animations</li>
 </ul>
 
-<h2>Visual Guide: CesiumJS 3D Globe Example</h2>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 48%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Viewer and camera</div>
-        <div style="padding: 8px; background: #fff; text-align: left; font-family: Consolas, monospace; font-size: 10px;">
-            const viewer = new Cesium.Viewer(<br>
-              "cesiumContainer", {<br>
-                terrain: Cesium.Terrain.fromWorldTerrain()<br>
-            });<br><br>
-            viewer.camera.flyTo({<br>
-              destination: Cesium.Cartesian3.fromDegrees(78, 20, 5000)<br>
-            });
-        </div>
+<h3>Visual Guide: Setting up CesiumJS</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Step 1</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Include Cesium JS &amp; CSS</div>
     </div>
-    <div style="width: 48%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Load 3D Tiles</div>
-        <div style="padding: 8px; background: #fff; text-align: left; font-family: Consolas, monospace; font-size: 10px;">
-            const ts = await Cesium.Cesium3DTileset<br>
-              .fromUrl("tileset.json");<br><br>
-            viewer.scene.primitives.add(ts);
-        </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">Step 2</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Create a Viewer container</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">Step 3</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Set camera destination</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Step 4</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Load 3D Tiles or Entities</div>
     </div>
 </div>
-<div style="text-align: center; background: #f1f1f1; padding: 8px; border-radius: 4px; margin-bottom: 20px; font-size: 12px;">
-    <strong>Coordinates:</strong> longitude, latitude, height (metres above the ellipsoid)<br>
-    <strong>Rule of thumb:</strong> keep 3D scenes light: stream tiles and avoid loading every building at once.
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Import &rarr; Viewer &rarr; Camera &rarr; Data
 </div>
 
-<p>
-    The diagram shows the two essentials: creating a viewer and moving the camera, then loading a 3D Tiles dataset.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Viewer and Scene</h3>
 <ul>
-    <li><strong>What are the coordinates?</strong> Longitude, latitude, height (metres above the ellipsoid).</li>
-    <li><strong>Which 3D format does it use?</strong> The open 3D Tiles format for large 3D datasets.</li>
-    <li><strong>Do I need a token?</strong> Terrain and imagery often need a free Cesium ion access token.</li>
-    <li><strong>How do I make buildings 3D?</strong> Extrude building footprints by setting a polygon's <code>extrudedHeight</code>.</li>
-    <li><strong>How do I show time-based data?</strong> Supports time-dynamic data through CZML and the timeline widget.</li>
-    <li><strong>What browser does it need?</strong> A modern browser with WebGL.</li>
+    <li><strong>Viewer:</strong> The main widget (<code>new Cesium.Viewer('container')</code>) that wraps the Scene, Canvas, and default UI widgets.</li>
+    <li><strong>Imagery and Terrain:</strong> Configure with <code>Cesium.createWorldTerrain()</code> or custom providers. Imagery is added via <code>viewer.imageryLayers.addImageryProvider()</code>.</li>
+    <li><strong>Camera:</strong> Control the view using <code>viewer.camera.flyTo()</code> or <code>setView()</code> with <code>Cesium.Cartesian3.fromDegrees()</code> coordinates.</li>
+</ul>
+
+<h3>Entities and 3D Tiles</h3>
+<ul>
+    <li><strong>Entities:</strong> High-level API for adding points, polygons, polylines, and models (glTF/GLB) directly to the scene.</li>
+    <li><strong>3D Tiles:</strong> Add massive datasets using <code>viewer.scene.primitives.add(new Cesium.Cesium3DTileset({url: 'tileset.json'}))</code>.</li>
+    <li><strong>Styling:</strong> Apply <code>Cesium3DTileStyle</code> to color features based on attribute data dynamically.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Keep 3D scenes light: stream tiles and avoid loading every building at once.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Disable unnecessary widgets (like the base layer picker or timeline) in the Viewer constructor to improve performance and clean up the UI.</p>
 </div>
+HTML;
+
+echo $topic_15_14;
+?>

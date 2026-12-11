@@ -1,49 +1,64 @@
-{{-- resources/views/learning/lessons/15-11-geoserver.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 15.11: GeoServer Reference
+$topic_15_11 = <<<'HTML'
 <p>
-    GeoServer is an open-source map server. It publishes data from PostGIS, shapefiles and rasters as web services (WMS, WFS, WCS, WMTS)
-    that any client can consume.
+    GeoServer is an open-source map server that publishes data from PostGIS, shapefiles and rasters as web services.
+    The admin page is at localhost port 8080 under /geoserver—change the default login at once.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Follow the publishing flow from workspace to services</li>
-    <li>Know what each component does</li>
-    <li>Secure and cache published layers</li>
+    <li>Know the publishing steps</li>
+    <li>Preview a layer</li>
+    <li>Protect the server</li>
 </ul>
 
-<h2>Visual Guide: GeoServer Publishing Flow</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 18%; border: 2px solid #282A35; border-radius: 6px; padding: 8px; background: #fff; font-weight: bold;">Workspace</div>
-    <div style="width: 4%; font-size: 18px; color: #282A35;">→</div>
-    <div style="width: 18%; border: 2px solid #04AA6D; border-radius: 6px; padding: 8px; background: #e8f5e9; font-weight: bold;">Store</div>
-    <div style="width: 4%; font-size: 18px; color: #282A35;">→</div>
-    <div style="width: 18%; border: 2px solid #FF9800; border-radius: 6px; padding: 8px; background: #fff3e0; font-weight: bold;">Layer</div>
-    <div style="width: 4%; font-size: 18px; color: #282A35;">→</div>
-    <div style="width: 18%; border: 2px solid #2196F3; border-radius: 6px; padding: 8px; background: #e3f2fd; font-weight: bold;">Style</div>
-    <div style="width: 4%; font-size: 18px; color: #282A35;">→</div>
-    <div style="width: 18%; border: 2px solid #9C27B0; border-radius: 6px; padding: 8px; background: #f3e5f5; font-weight: bold;">Services</div>
+<h3>Visual Guide: Publishing a Layer</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Step 1</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Create workspace to group data</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">Step 2</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Add store connecting to data</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">Step 3</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Publish layer, CRS &amp; bounds</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Step 4</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Attach style for colours/symbols</div>
+    </div>
 </div>
-<div style="text-align: center; background: #f1f1f1; padding: 8px; border-radius: 4px; margin-bottom: 20px; font-size: 12px;">
-    <strong>Services:</strong> WMS · WFS · WCS · WMTS for any client<br>
-    <strong>Rule of thumb:</strong> set the correct native CRS and compute bounding boxes when you publish a layer.
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Workspace &rarr; Store &rarr; Publish &rarr; Style &rarr; Test
 </div>
 
-<p>
-    The diagram shows the five-step publishing flow: a workspace groups data, a store connects to it, a layer publishes it, a style colours it, and services expose it to clients.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>GeoServer building blocks</h3>
 <ul>
-    <li><strong>Where is the admin page?</strong> <code>http://localhost:8080/geoserver</code>.</li>
-    <li><strong>What should I change first?</strong> Change the default login (admin / geoserver) as soon as you install it.</li>
-    <li><strong>What is the publishing flow?</strong> Create a workspace, add a store, then publish a layer.</li>
-    <li><strong>How do I test a layer?</strong> Use Layer Preview to test a layer in OpenLayers straight away.</li>
-    <li><strong>How do I handle heavy traffic?</strong> Turn on tile caching (GeoWebCache) for layers that many users view.</li>
-    <li><strong>How do I secure layers?</strong> Restrict layers with security rules before exposing the server to the internet.</li>
+    <li><strong>Workspace:</strong> A namespace grouping related data.</li>
+    <li><strong>Store:</strong> A connection to PostGIS, a shapefile or a GeoTIFF.</li>
+    <li><strong>Layer:</strong> Published data with its CRS and bounding box.</li>
+    <li><strong>Style:</strong> SLD or CSS rules for colour and symbols.</li>
+</ul>
+
+<h3>Speed & Security</h3>
+<ul>
+    <li><strong>Web admin access:</strong> Layers are offered through WMS, WFS, WCS and WMTS services.</li>
+    <li><strong>Tile caching:</strong> GeoWebCache stores map tiles for layers that many users view. This reduces the load on the server.</li>
+    <li><strong>Security rules:</strong> Restrict layers by role before exposing the server to the internet. Never leave the default password.</li>
+    <li><strong>Layer Preview:</strong> It opens a layer in OpenLayers straight from the admin page. It is the quickest way to test a new layer.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Set the correct native CRS and compute bounding boxes when you publish a layer.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Set the correct native CRS and compute bounding boxes when you publish a layer.</p>
 </div>
+HTML;
+
+echo $topic_15_11;
+?>

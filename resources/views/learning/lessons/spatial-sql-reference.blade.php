@@ -1,62 +1,64 @@
-{{-- resources/views/learning/lessons/15-19-spatial-sql.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 15.19: Spatial SQL Reference
+$topic_15_19 = <<<'HTML'
 <p>
-    Spatial SQL functions in PostGIS let you create, measure, relate, process and convert geometries with ordinary SQL queries.
+    Spatial SQL extends standard SQL with functions to query, manipulate, and analyze geometric data in a spatial database.
+    It is the standard way to interact with PostGIS, allowing you to filter, transform, and join data based on location.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Know the six categories of spatial SQL functions</li>
-    <li>Write spatial tests in WHERE and JOIN</li>
-    <li>Use indexes for fast queries</li>
+    <li>Write basic SELECT queries with spatial filters</li>
+    <li>Use spatial relationship functions (ST_Intersects, ST_Within)</li>
+    <li>Perform spatial joins and measurements</li>
 </ul>
 
-<h2>Visual Guide: Spatial SQL Function Groups</h2>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 31%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Create &amp; Measure</div>
-        <div style="padding: 8px; background: #fff; text-align: left; font-size: 10px;">
-            ST_MakePoint, ST_GeomFromText<br>
-            ST_SetSRID<br><br>
-            ST_Area, ST_Length, ST_Distance
-        </div>
+<h3>Visual Guide: Querying Spatial Data</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Select</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Choose your columns</div>
     </div>
-    <div style="width: 31%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Relate &amp; Process</div>
-        <div style="padding: 8px; background: #fff; text-align: left; font-size: 10px;">
-            ST_Intersects, ST_Contains,<br>
-            ST_Within, ST_DWithin<br><br>
-            ST_Buffer, ST_Union, ST_Intersection, ST_Centroid
-        </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">2 Join</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Link tables by ID or Location</div>
     </div>
-    <div style="width: 31%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Convert &amp; Check</div>
-        <div style="padding: 8px; background: #fff; text-align: left; font-size: 10px;">
-            ST_Transform, ST_AsGeoJSON, ST_AsText<br><br>
-            ST_IsValid, ST_MakeValid, ST_SRID
-        </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">3 Filter</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">ST_Intersects or BBox</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">4 Measure</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Calculate area or distance</div>
     </div>
 </div>
-<div style="text-align: center; background: #f1f1f1; padding: 8px; border-radius: 4px; margin-bottom: 20px; font-size: 12px;">
-    <strong>Spatial join:</strong> <code>JOIN ward w ON ST_Within(p.geom, w.geom)</code><br>
-    <strong>Rule of thumb:</strong> use <code>ST_DWithin(a, b, distance)</code> instead of <code>ST_Distance(a, b) &lt; distance</code>; it is much faster.
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Select &rarr; Join &rarr; Filter &rarr; Measure
 </div>
 
-<p>
-    The diagram groups the functions into create and measure, relate and process, and convert and check.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Key Spatial Functions</h3>
 <ul>
-    <li><strong>How do spatial queries work?</strong> Spatial queries combine normal SQL (SELECT, WHERE, JOIN) with <code>ST_</code> functions.</li>
-    <li><strong>How do I use the spatial index?</strong> Use <code>ST_Intersects</code> or <code>ST_DWithin</code> in the WHERE clause so the spatial index is used.</li>
-    <li><strong>What must match in a function?</strong> Both geometries in a function must have the same SRID.</li>
-    <li><strong>How do I write a spatial join?</strong> <code>JOIN ward w ON ST_Within(p.geom, w.geom)</code>.</li>
-    <li><strong>Why are degrees bad for measuring?</strong> Distance and area in degrees are meaningless; use a projected SRID or the <code>geography</code> type.</li>
-    <li><strong>How do I test safely?</strong> Test on a small table with <code>LIMIT</code> before you run on millions of rows.</li>
+    <li><strong>ST_Intersects(A, B):</strong> Returns true if geometries A and B share any space.</li>
+    <li><strong>ST_Contains(A, B):</strong> Returns true if geometry A completely contains B.</li>
+    <li><strong>ST_Distance(A, B):</strong> Returns the shortest distance between two geometries.</li>
+    <li><strong>ST_Buffer(A, radius):</strong> Creates a polygon around geometry A at a given distance.</li>
+    <li><strong>ST_Area(A):</strong> Returns the area of a polygon.</li>
+</ul>
+
+<h3>Writing Spatial Queries</h3>
+<ul>
+    <li><strong>Spatial Filter:</strong> <code>SELECT * FROM parcels WHERE ST_Intersects(geom, ST_MakeEnvelope(78.0, 20.0, 79.0, 21.0, 4326));</code></li>
+    <li><strong>Spatial Join:</strong> <code>SELECT w.name, SUM(p.area) FROM wards w JOIN parcels p ON ST_Intersects(w.geom, p.geom) GROUP BY w.name;</code></li>
+    <li><strong>Bounding Box Operator:</strong> The <code>&amp;&amp;</code> operator uses the spatial index for fast filtering before running precise functions: <code>WHERE geom &amp;&amp; ST_MakeEnvelope(...)</code>.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Use <code>ST_DWithin(a, b, distance)</code> instead of <code>ST_Distance(a, b) &lt; distance</code>; it is much faster.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Always use the bounding box operator (<code>&amp;&amp;</code>) alongside exact spatial functions like <code>ST_Intersects</code> to ensure the database uses the GiST index for speed.</p>
 </div>
+HTML;
+
+echo $topic_15_19;
+?>

@@ -1,63 +1,63 @@
-{{-- resources/views/learning/lessons/15-15-geojson.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 15.15: GeoJSON Reference
+$topic_15_15 = <<<'HTML'
 <p>
-    GeoJSON is a simple text format for geographic features, based on JSON. It is the standard way web maps and APIs exchange vector data.
+    GeoJSON is an open standard format designed for representing simple geographical features, along with their non-spatial attributes.
+    It is based on JSON and is the most common format for exchanging vector data on the web.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Read the structure of a GeoJSON feature</li>
-    <li>Know the geometry types and coordinate order</li>
-    <li>Validate a file before using it</li>
+    <li>Understand the structure of a GeoJSON object</li>
+    <li>Identify geometry types (Point, LineString, Polygon)</li>
+    <li>Read feature properties and coordinate arrays</li>
 </ul>
 
-<h2>Visual Guide: A GeoJSON Feature</h2>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 48%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Feature</div>
-        <div style="padding: 8px; background: #fff; text-align: left; font-family: Consolas, monospace; font-size: 10px;">
-            {<br>
-              "type": "Feature",<br>
-              "properties": {<br>
-                "parcel_id": "P-102",<br>
-                "land_use": "Residential"<br>
-              },<br>
-              "geometry": {<br>
-                "type": "Point",<br>
-                "coordinates": [78.0, 20.0]<br>
-              }<br>
-            }
-        </div>
+<h3>Visual Guide: GeoJSON Structure</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 FeatureCollection</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">The root wrapper object</div>
     </div>
-    <div style="width: 48%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Building blocks</div>
-        <div style="padding: 8px; background: #fff; text-align: left; font-size: 10px;">
-            <strong>Geometry types</strong><br>Point, LineString, Polygon, Multi-versions<br><br>
-            <strong>Feature</strong><br>One geometry + properties<br><br>
-            <strong>FeatureCollection</strong><br>A list of features (a whole layer)
-        </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">2 Features</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Array of individual items</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">3 Geometry</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Point, LineString, Polygon</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">4 Properties</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Key-value attribute data</div>
     </div>
 </div>
-<div style="text-align: center; background: #f1f1f1; padding: 8px; border-radius: 4px; margin-bottom: 20px; font-size: 12px;">
-    <strong>Coordinates:</strong> [longitude, latitude] in EPSG:4326 (RFC 7946)<br>
-    <strong>Rule of thumb:</strong> paste GeoJSON into geojson.io to see it on a map and spot coordinate-order errors.
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Collection &rarr; Feature &rarr; Geometry &rarr; Properties
 </div>
 
-<p>
-    The diagram shows a single GeoJSON feature and the three building blocks: geometry types, features and feature collections.
-</p>
-
-<h2>Key Points (Q&A)</h2>
+<h3>Geometry Types & Coordinates</h3>
 <ul>
-    <li><strong>What is the coordinate order?</strong> Always [longitude, latitude] in EPSG:4326 (the current standard, RFC 7946).</li>
-    <li><strong>What is a layer?</strong> A FeatureCollection containing many Feature objects.</li>
-    <li><strong>How must polygon rings close?</strong> The first and last coordinate are the same.</li>
-    <li><strong>Why is it popular?</strong> It is plain text, so it is easy to read, edit and send through APIs.</li>
-    <li><strong>What about large datasets?</strong> Files get large quickly; use GeoPackage or vector tiles for big datasets.</li>
-    <li><strong>How do I validate a file?</strong> Validate with geojson.io or QGIS before using a file in an app.</li>
+    <li><strong>Coordinates:</strong> GeoJSON uses the WGS84 datum (EPSG:4326) with longitude first, then latitude. Heights can be added as a third value.</li>
+    <li><strong>Point:</strong> <code>"coordinates": [lon, lat]</code></li>
+    <li><strong>LineString:</strong> <code>"coordinates": [[lon, lat], [lon, lat]]</code></li>
+    <li><strong>Polygon:</strong> An array of linear rings. The first ring is the exterior; others are holes. The first and last coordinate must be identical to close the ring.</li>
+</ul>
+
+<h3>Rules and Best Practices</h3>
+<ul>
+    <li><strong>Right-Hand Rule:</strong> Exterior rings should be counterclockwise; holes should be clockwise.</li>
+    <li><strong>No CRS object:</strong> In standard GeoJSON (RFC 7946), the CRS is always WGS84. Do not use custom projections in standard GeoJSON.</li>
+    <li><strong>File Size:</strong> Because it is text-based, GeoJSON can get very large. Simplify geometries or use TopoJSON for web applications.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Paste GeoJSON into geojson.io to see it on a map and spot coordinate-order errors.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Use an online tool like geojson.io to quickly draw, edit, and validate your GeoJSON features.</p>
 </div>
+HTML;
+
+echo $topic_15_15;
+?>

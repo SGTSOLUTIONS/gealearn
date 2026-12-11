@@ -1,51 +1,77 @@
-{{-- resources/views/learning/lessons/15-18-coordinate-systems.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 15.18: Coordinate Systems Reference
+$topic_15_18 = <<<'HTML'
 <p>
-    Coordinate reference systems (CRS) are identified by EPSG codes. Pick the right one for the job and always check it before combining layers.
+    A Coordinate Reference System (CRS) defines how the 2D or 3D coordinates on a map relate to real locations on the Earth.
+    It consists of a datum (the model of the Earth) and a projection (how the curved Earth is flattened onto a map).
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Recognise the main EPSG codes</li>
-    <li>Choose geographic vs projected CRS</li>
-    <li>Reproject data with the right tool</li>
+    <li>Differentiate geographic and projected systems</li>
+    <li>Know the standard EPSG codes</li>
+    <li>Reproject data correctly</li>
 </ul>
 
-<h2>Visual Guide: Common EPSG Codes</h2>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 31%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">4326 — WGS 84</div>
-        <div style="padding: 8px; background: #fff;">GPS data, GeoJSON, data exchange</div>
+<h3>Visual Guide: The CRS Workflow</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Datum</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Model of the Earth's shape</div>
     </div>
-    <div style="width: 31%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">3857 — Pseudo-Mercator</div>
-        <div style="padding: 8px; background: #fff;">Web map tiles (OSM, Google); not for measuring</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">2 Projection</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Flattening the globe</div>
     </div>
-    <div style="width: 31%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">32644 — UTM 44N</div>
-        <div style="padding: 8px; background: #fff;">Metre-based work, about 78°E to 84°E (e.g. Chennai)</div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">3 Coordinates</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">X/Y or Lat/Lon values</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">4 EPSG Code</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Unique ID (e.g., 4326)</div>
     </div>
 </div>
-<div style="text-align: center; background: #f1f1f1; padding: 8px; border-radius: 4px; margin-bottom: 20px; font-size: 12px;">
-    <strong>Others:</strong> 32643 UTM 43N (72°E–78°E) · 4269 NAD83 (North America) · 27700 British National Grid<br>
-    <strong>Rule of thumb:</strong> choose the UTM zone (or national grid) that covers your study area before measuring.
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Datum &rarr; Projection &rarr; Coordinates &rarr; EPSG
 </div>
 
-<p>
-    The diagram highlights three codes you will meet most: 4326 for exchange, 3857 for web display, and 32644 for metre-based work around Chennai.
-</p>
+<h3>Common EPSG Codes</h3>
+<div style="border-radius:8px; overflow-x:auto; margin:15px 0;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <tr style="background:#eef3f8;">
+            <th style="padding:10px; text-align:left; width:35%;">Code</th>
+            <th style="padding:10px; text-align:left; width:65%;">Description</th>
+        </tr>
+        <tr>
+            <td style="padding:10px; border:1px solid #ddd;">EPSG:4326</td>
+            <td style="padding:10px; border:1px solid #ddd;">WGS 84 (Geographic). Standard for GPS and GeoJSON. Uses degrees.</td>
+        </tr>
+        <tr style="background:#f9fbfd;">
+            <td style="padding:10px; border:1px solid #ddd;">EPSG:3857</td>
+            <td style="padding:10px; border:1px solid #ddd;">Web Mercator. Standard for web maps (Google Maps, OSM). Uses metres.</td>
+        </tr>
+        <tr>
+            <td style="padding:10px; border:1px solid #ddd;">EPSG:326XX</td>
+            <td style="padding:10px; border:1px solid #ddd;">WGS 84 / UTM zone XXN. Used for accurate local measurements.</td>
+        </tr>
+    </table>
+</div>
 
-<h2>Key Points (Q&A)</h2>
+<h3>Geographic vs Projected</h3>
 <ul>
-    <li><strong>What is the difference between geographic and projected CRS?</strong> Geographic CRS (e.g. 4326) uses degrees; projected CRS (e.g. UTM) uses metres.</li>
-    <li><strong>When do I measure distance and area?</strong> Measure distance and area in a projected CRS that suits your area.</li>
-    <li><strong>When do I use 4326 vs 3857?</strong> Use EPSG:4326 for storage and exchange, and EPSG:3857 only for web display.</li>
-    <li><strong>How do I reproject?</strong> Reproject with QGIS Export, <code>ogr2ogr -t_srs</code>, GeoPandas <code>to_crs</code> or <code>ST_Transform</code>.</li>
-    <li><strong>Where can I look up a code?</strong> Search any code at epsg.io to see its area of use and parameters.</li>
-    <li><strong>What is the most common error?</strong> Mixed CRS in one analysis is the most common cause of layers not lining up.</li>
+    <li><strong>Geographic (e.g., 4326):</strong> Uses a 3D spherical surface. Best for storing global data. Units are decimal degrees.</li>
+    <li><strong>Projected (e.g., 3857, UTM):</strong> Flattens the Earth onto a 2D plane. Best for web display and distance/area calculations. Units are linear (metres/feet).</li>
+    <li><strong>On-the-fly Reprojection:</strong> GIS software (QGIS, GeoServer) can transform data from its native CRS to a different display CRS dynamically.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Tip:</strong> Choose the UTM zone (or national grid) that covers your study area before measuring.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Always calculate area or distance using a projected CRS (like a local UTM zone), never in EPSG:4326, as degrees are not consistent in size.</p>
 </div>
+HTML;
+
+echo $topic_15_18;
+?>
