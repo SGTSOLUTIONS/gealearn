@@ -1,84 +1,71 @@
-{{-- resources/views/learning/lessons/19-6-geoprocessing-tools-reference.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 19.6: Geoprocessing Tools Reference
+$topic_19_6 = <<<'HTML'
 <p>
-    The tools used most often, grouped by what they do.
+    The geoprocessing tools used most often, grouped by what they do.
+    Name the question first (what is inside, near, or common to both?), then choose the tool.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Know the main geoprocessing operations</li>
-    <li>Understand overlay operations</li>
-    <li>Choose the right tool for the question</li>
+    <li>Group tools by what they do</li>
+    <li>Tell the four overlay tools apart</li>
+    <li>Pick a tool by naming the question first</li>
 </ul>
 
-<h2>Visual Guide: Overlay operations</h2>
-<div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="width: 100%; max-width: 650px; display: flex; flex-direction: column; align-items: center; background: #eef4f0; padding: 15px; border-radius: 6px;">
-        <div style="font-weight: bold; color: #005a70; margin-bottom: 10px;">Overlay operations</div>
-        
-        <svg viewBox="0 0 650 300" style="width: 100%; font-family: sans-serif;">
-            <!-- Intersection -->
-            <rect x="10" y="20" width="150" height="250" fill="#fff" stroke="#ccc" stroke-width="1" rx="6" />
-            <text x="85" y="45" font-size="13" fill="#005a70" font-weight="bold" text-anchor="middle">Intersection</text>
-            
-            <circle cx="60" cy="120" r="35" fill="none" stroke="#005a70" stroke-width="2" />
-            <circle cx="110" cy="120" r="35" fill="none" stroke="#005a70" stroke-width="2" />
-            <path d="M 85 90 A 35 35 0 0 1 85 150 A 35 35 0 0 1 85 90" fill="#d35400" />
-            
-            <text x="45" y="180" font-size="12" fill="#005a70" font-weight="bold">A</text>
-            <text x="115" y="180" font-size="12" fill="#005a70" font-weight="bold">B</text>
-            <text x="85" y="240" font-size="12" fill="#666" font-style="italic" text-anchor="middle">A and B</text>
-
-            <!-- Union -->
-            <rect x="170" y="20" width="150" height="250" fill="#fff" stroke="#ccc" stroke-width="1" rx="6" />
-            <text x="245" y="45" font-size="13" fill="#005a70" font-weight="bold" text-anchor="middle">Union</text>
-            
-            <circle cx="220" cy="120" r="35" fill="#d35400" stroke="#005a70" stroke-width="2" />
-            <circle cx="270" cy="120" r="35" fill="#d35400" stroke="#005a70" stroke-width="2" opacity="0.8" />
-            
-            <text x="205" y="180" font-size="12" fill="#005a70" font-weight="bold">A</text>
-            <text x="275" y="180" font-size="12" fill="#005a70" font-weight="bold">B</text>
-            <text x="245" y="240" font-size="12" fill="#666" font-style="italic" text-anchor="middle">A or B</text>
-
-            <!-- Difference -->
-            <rect x="330" y="20" width="150" height="250" fill="#fff" stroke="#ccc" stroke-width="1" rx="6" />
-            <text x="405" y="45" font-size="13" fill="#005a70" font-weight="bold" text-anchor="middle">Difference</text>
-            
-            <circle cx="380" cy="120" r="35" fill="#d35400" stroke="#005a70" stroke-width="2" />
-            <circle cx="430" cy="120" r="35" fill="#fff" stroke="#005a70" stroke-width="2" />
-            <path d="M 405 90 A 35 35 0 0 1 405 150 A 35 35 0 0 1 405 90" fill="#fff" />
-            
-            <text x="365" y="180" font-size="12" fill="#005a70" font-weight="bold">A</text>
-            <text x="435" y="180" font-size="12" fill="#005a70" font-weight="bold">B</text>
-            <text x="405" y="240" font-size="12" fill="#666" font-style="italic" text-anchor="middle">A not B</text>
-
-            <!-- Symmetrical -->
-            <rect x="490" y="20" width="150" height="250" fill="#fff" stroke="#ccc" stroke-width="1" rx="6" />
-            <text x="565" y="45" font-size="13" fill="#005a70" font-weight="bold" text-anchor="middle">Symmetrical</text>
-            
-            <circle cx="540" cy="120" r="35" fill="#d35400" stroke="#005a70" stroke-width="2" />
-            <circle cx="590" cy="120" r="35" fill="#d35400" stroke="#005a70" stroke-width="2" />
-            <path d="M 565 90 A 35 35 0 0 1 565 150 A 35 35 0 0 1 565 90" fill="#fff" />
-            
-            <text x="525" y="180" font-size="12" fill="#005a70" font-weight="bold">A</text>
-            <text x="595" y="180" font-size="12" fill="#005a70" font-weight="bold">B</text>
-            <text x="565" y="240" font-size="12" fill="#666" font-style="italic" text-anchor="middle">A or B, not both</text>
-        </svg>
-        <div style="text-align: center; font-size: 11px; color: #d9534f; margin-top: 10px;">what is kept from layers A and B</div>
+<h3>Visual Guide: Choosing a Geoprocessing Tool</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Step 1</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Write question in one line</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">Step 2</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Pick group: extract, overlay, prox.</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">Step 3</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Check same CRS &amp; valid geom</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Step 4</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Run tool to new output layer</div>
     </div>
 </div>
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Question &rarr; Group &rarr; Check &rarr; Run &rarr; Verify
+</div>
 
-<h2>Key points</h2>
+<h3>Tool groups</h3>
 <ul>
-    <li><strong>Extract</strong> – Clip, Select by Location, Extract by Attribute.</li>
-    <li><strong>Overlay</strong> – Intersection, Union, Difference, Symmetrical Difference.</li>
-    <li><strong>Proximity</strong> – Buffer, Nearest Neighbour, Distance Matrix, Service Area.</li>
-    <li><strong>Generalise</strong> – Dissolve, Merge, Simplify, Aggregate.</li>
-    <li><strong>Management</strong> – Reproject, Fix Geometries, Join Attributes by Location, Add Field.</li>
-    <li><strong>Raster</strong> – Raster Calculator, Reclassify, Zonal Statistics, Slope and Aspect.</li>
+    <li><strong>Extract:</strong> Clip, Select by Location, Extract by Attribute.</li>
+    <li><strong>Overlay:</strong> Intersection, Union, Difference, Symmetrical Difference.</li>
+    <li><strong>Proximity:</strong> Buffer, Nearest Neighbour, Distance Matrix, Service Area.</li>
+    <li><strong>Generalise:</strong> Dissolve, Merge, Simplify, Aggregate.</li>
+</ul>
+
+<h3>Overlay operations in plain words</h3>
+<ul>
+    <li><strong>Intersection:</strong> Keeps A and B.</li>
+    <li><strong>Union:</strong> Keeps A or B.</li>
+    <li><strong>Difference:</strong> Keeps A but not B.</li>
+    <li><strong>Symmetrical Difference:</strong> Keeps A or B, but not both.</li>
+</ul>
+
+<h3>Management and raster tools</h3>
+<ul>
+    <li><strong>Management:</strong> Reproject, Fix Geometries, Join Attributes by Location and Add Field.</li>
+    <li><strong>Raster:</strong> Raster Calculator, Reclassify, Zonal Statistics, Slope and Aspect.</li>
+    <li><strong>Order of work:</strong> Fix geometries and reproject first, then analyse.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Quick tip:</strong> Name the question first (what is inside, near, or common to both?), then choose the tool.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Name the question first (what is inside, near, or common to both?), then choose the tool.</p>
 </div>
+HTML;
+
+echo $topic_19_6;
+?>

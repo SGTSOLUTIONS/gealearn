@@ -1,79 +1,69 @@
-{{-- resources/views/learning/lessons/19-5-gis-file-format-reference.blade.php --}}
-{{-- CONTENT ONLY --}}
-
+<?php
+// Topic 19.5: GIS File Format Reference
+$topic_19_5 = <<<'HTML'
 <p>
-    Common GIS file formats, what they hold and when to use them.
+    Common GIS file formats, what each one holds and when to use it.
+    GeoPackage is the modern choice for storage (one file holds many layers), and GeoJSON is the standard for web sharing.
 </p>
 
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Know common vector and raster formats</li>
-    <li>Choose the right format for the job</li>
-    <li>Understand the limits of shapefiles</li>
+    <li>Name the common vector, raster and table formats</li>
+    <li>Say which files make up a shapefile</li>
+    <li>Choose a format for storage or the web</li>
 </ul>
 
-<h2>Visual Guide: Common formats at a glance</h2>
-<div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="width: 100%; max-width: 650px; display: flex; flex-direction: column; align-items: center; background: #eef4f0; padding: 15px; border-radius: 6px;">
-        <div style="font-weight: bold; color: #005a70; margin-bottom: 10px;">Common formats at a glance</div>
-        
-        <svg viewBox="0 0 650 320" style="width: 100%; font-family: sans-serif;">
-            <!-- Shapefile -->
-            <rect x="20" y="20" width="190" height="120" fill="#fff" stroke="#005a70" stroke-width="2" rx="6" />
-            <text x="115" y="55" font-size="16" fill="#005a70" font-weight="bold" text-anchor="middle">.shp</text>
-            <text x="115" y="80" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">Shapefile</text>
-            <rect x="60" y="100" width="110" height="25" fill="#005a70" rx="12" />
-            <text x="115" y="117" font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">vector</text>
-
-            <!-- GeoPackage -->
-            <rect x="230" y="20" width="190" height="120" fill="#fff" stroke="#2ecc71" stroke-width="2" rx="6" />
-            <text x="325" y="55" font-size="16" fill="#2ecc71" font-weight="bold" text-anchor="middle">.gpkg</text>
-            <text x="325" y="80" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">GeoPackage</text>
-            <rect x="270" y="100" width="110" height="25" fill="#2ecc71" rx="12" />
-            <text x="325" y="117" font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">vector + raster</text>
-
-            <!-- GeoJSON -->
-            <rect x="440" y="20" width="190" height="120" fill="#fff" stroke="#2980b9" stroke-width="2" rx="6" />
-            <text x="535" y="55" font-size="16" fill="#2980b9" font-weight="bold" text-anchor="middle">.geojson</text>
-            <text x="535" y="80" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">GeoJSON</text>
-            <rect x="480" y="100" width="110" height="25" fill="#2980b9" rx="12" />
-            <text x="535" y="117" font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">vector, web</text>
-
-            <!-- KML -->
-            <rect x="20" y="160" width="190" height="120" fill="#fff" stroke="#8e44ad" stroke-width="2" rx="6" />
-            <text x="115" y="195" font-size="16" fill="#8e44ad" font-weight="bold" text-anchor="middle">.kml .kmz</text>
-            <text x="115" y="220" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">KML / KMZ</text>
-            <rect x="60" y="240" width="110" height="25" fill="#8e44ad" rx="12" />
-            <text x="115" y="257" font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">display</text>
-
-            <!-- GeoTIFF -->
-            <rect x="230" y="160" width="190" height="120" fill="#fff" stroke="#d35400" stroke-width="2" rx="6" />
-            <text x="325" y="195" font-size="16" fill="#d35400" font-weight="bold" text-anchor="middle">.tif</text>
-            <text x="325" y="220" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">GeoTIFF</text>
-            <rect x="270" y="240" width="110" height="25" fill="#d35400" rx="12" />
-            <text x="325" y="257" font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">raster</text>
-
-            <!-- CSV -->
-            <rect x="440" y="160" width="190" height="120" fill="#fff" stroke="#666" stroke-width="2" rx="6" />
-            <text x="535" y="195" font-size="16" fill="#666" font-weight="bold" text-anchor="middle">.csv</text>
-            <text x="535" y="220" font-size="13" fill="#333" font-weight="bold" text-anchor="middle">CSV</text>
-            <rect x="480" y="240" width="110" height="25" fill="#666" rx="12" />
-            <text x="535" y="257" font-size="11" fill="#fff" font-weight="bold" text-anchor="middle">table</text>
-        </svg>
-        <div style="text-align: center; font-size: 11px; color: #d9534f; margin-top: 10px;">vector · raster · table</div>
+<h3>Visual Guide: Choosing a File Format</h3>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Step 1</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Identify vector, raster or table</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">Step 2</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">New storage &rarr; GeoPackage (.gpkg)</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">Step 3</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Web sharing &rarr; GeoJSON (.geojson)</div>
+    </div>
+    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
+    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Step 4</div>
+        <div style="padding: 6px; background: #fff; flex: 1;">Imagery/DEM &rarr; GeoTIFF (.tif)</div>
     </div>
 </div>
+<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+    Identify &rarr; Storage &rarr; Web &rarr; Imagery
+</div>
 
-<h2>Key points</h2>
+<h3>Common formats at a glance</h3>
 <ul>
-    <li><strong>Shapefile (.shp, .shx, .dbf, .prj)</strong> – widely supported vector format made of several files; field names are limited to 10 characters.</li>
-    <li><strong>GeoPackage (.gpkg)</strong> – one SQLite file holding vector and raster data; the modern choice for new work.</li>
-    <li><strong>GeoJSON (.geojson)</strong> – text format for web mapping, in WGS 84 coordinates.</li>
-    <li><strong>KML / KMZ</strong> – Google Earth display format; KMZ is the zipped version.</li>
-    <li><strong>GeoTIFF (.tif)</strong> – georeferenced raster, used for imagery and DEMs.</li>
-    <li><strong>CSV</strong> – plain table; needs X and Y columns to become points.</li>
+    <li><strong>Shapefile (.shp):</strong> Stores vector data across multiple files with field names limited to 10 characters.</li>
+    <li><strong>GeoPackage (.gpkg):</strong> Holds both vector and raster layers in one file.</li>
+    <li><strong>GeoJSON (.geojson):</strong> A plain-text web format in WGS 84.</li>
+    <li><strong>GeoTIFF (.tif):</strong> A georeferenced raster for imagery and DEMs.</li>
+</ul>
+
+<h3>Other formats you will meet</h3>
+<ul>
+    <li><strong>KML and KMZ:</strong> Google Earth display formats (KMZ is the zipped archive).</li>
+    <li><strong>CSV:</strong> A plain text table that requires X and Y coordinate columns to be loaded as points.</li>
+</ul>
+
+<h3>Why GeoPackage is the modern choice</h3>
+<ul>
+    <li><strong>One file:</strong> A single SQLite file holds many layers, so nothing gets separated or lost.</li>
+    <li><strong>Fewer limits:</strong> Long field names and several geometry types are allowed.</li>
+    <li><strong>Shapefile parts:</strong> The .shp, .shx, .dbf and .prj files must always stay together.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Quick tip:</strong> Prefer GeoPackage for storage and GeoJSON for the web.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Prefer GeoPackage for storage and GeoJSON for the web.</p>
 </div>
+HTML;
+
+echo $topic_19_5;
+?>

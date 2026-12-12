@@ -83,16 +83,21 @@
     </div>
 </div>
 
-<h2>Key points</h2>
+<h3>Key objects in a spatial table</h3>
 <ul>
-    <li><strong>Geometry</strong> – a flat-plane type; measurements use the units of its SRID.</li>
-    <li><strong>Geography</strong> – a spherical type; distances are returned in metres.</li>
-    <li><strong>SRID</strong> – the number that identifies the CRS of a geometry, usually the EPSG code.</li>
-    <li><strong>Spatial index (GiST)</strong> – speeds up spatial queries by searching bounding boxes first.</li>
-    <li><strong>Primary key / foreign key</strong> – a unique row identifier / a link to another table.</li>
-    <li><strong>Transaction</strong> – a group of changes that succeed or fail together (BEGIN, COMMIT, ROLLBACK).</li>
+    <li><strong>Geometry:</strong> A flat-plane type measured in the units of its SRID. Faster and offers more functions, so it is the usual choice for local work.</li>
+    <li><strong>Geography:</strong> A spherical type returning distances in metres. Handles the curved Earth, which suits data spread over large areas.</li>
+    <li><strong>SRID:</strong> Identifies the CRS (usually an EPSG code).</li>
+    <li><strong>GIST index:</strong> Speeds up spatial queries by searching bounding boxes first. Without it, every query has to read the whole table.</li>
+</ul>
+
+<h3>Keys and transactions</h3>
+<ul>
+    <li><strong>Primary key:</strong> Uniquely identifies each row in a table.</li>
+    <li><strong>Foreign key:</strong> Links rows to another table.</li>
+    <li><strong>Transaction (BEGIN, COMMIT, ROLLBACK):</strong> Groups changes so they succeed or fail atomically.</li>
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Quick tip:</strong> Create a GiST index on every geometry column that you query.</p>
+    <p style="margin:0"><strong>Practical tip:</strong> Create a GIST index on every geometry column that you query.</p>
 </div>
