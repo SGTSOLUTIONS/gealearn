@@ -6,6 +6,7 @@ use App\Http\Controllers\CourseModuleController;
 use App\Http\Controllers\LearningController;
 use App\Http\Controllers\LessonController;
 use App\Http\Controllers\QuizController;
+use App\Http\Controllers\TrainingController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -15,7 +16,8 @@ Route::middleware('guest')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
 });
-
+Route::get('/training', [TrainingController::class, 'index'])
+    ->name('training');
 Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', function () {

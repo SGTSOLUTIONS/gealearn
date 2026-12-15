@@ -10,14 +10,14 @@
     @php
         // 1. Reset the keys to 0, 1, 2, 3 so +1 and -1 always work
         $sortedLessons = $flatLessons->values();
-        
+
         // 2. Find exactly where this lesson is in that reset list
         $currIndex = $lesson ? $sortedLessons->search(fn($l) => $l->id == $lesson->id) : false;
-        
+
         // 3. Get Prev and Next safely (using ->get() prevents out-of-bounds errors)
-        $prev = ($currIndex !== false && $currIndex > 0) ? $sortedLessons->get($currIndex - 1) : null;
-        $next = ($currIndex !== false) ? $sortedLessons->get($currIndex + 1) : null;
-        
+        $prev = $currIndex !== false && $currIndex > 0 ? $sortedLessons->get($currIndex - 1) : null;
+        $next = $currIndex !== false ? $sortedLessons->get($currIndex + 1) : null;
+
         $percent = $totalLessons > 0 ? round(($lessonIndex / $totalLessons) * 100) : 0;
     @endphp
 
@@ -56,17 +56,19 @@
                     {{-- Top Navigation --}}
                     <div class="w3-pn">
                         @if ($prev)
-                            <a class="btn" href="{{ route('learning.lesson', ['course' => $course->slug, 'lesson' => $prev->id]) }}">
+                            <a class="btn"
+                                href="{{ route('learning.lesson', ['course' => $course->slug, 'lesson' => $prev->id]) }}">
                                 &#10094; Previous
                             </a>
                         @else
                             <span class="btn" style="visibility: hidden;">&#10094; Previous</span>
                         @endif
-                        
+
                         <span class="spacer"></span>
-                        
+
                         @if ($next)
-                            <a class="btn" href="{{ route('learning.lesson', ['course' => $course->slug, 'lesson' => $next->id]) }}">
+                            <a class="btn"
+                                href="{{ route('learning.lesson', ['course' => $course->slug, 'lesson' => $next->id]) }}">
                                 Next &#10095;
                             </a>
                         @else
@@ -90,17 +92,19 @@
                     {{-- Bottom Navigation --}}
                     <div class="w3-pn bottom">
                         @if ($prev)
-                            <a class="btn" href="{{ route('learning.lesson', ['course' => $course->slug, 'lesson' => $prev->id]) }}">
+                            <a class="btn"
+                                href="{{ route('learning.lesson', ['course' => $course->slug, 'lesson' => $prev->id]) }}">
                                 &#10094; Previous
                             </a>
                         @else
                             <span class="btn" style="visibility: hidden;">&#10094; Previous</span>
                         @endif
-                        
+
                         <span class="spacer"></span>
-                        
+
                         @if ($next)
-                            <a class="btn" href="{{ route('learning.lesson', ['course' => $course->slug, 'lesson' => $next->id]) }}">
+                            <a class="btn"
+                                href="{{ route('learning.lesson', ['course' => $course->slug, 'lesson' => $next->id]) }}">
                                 Next &#10095;
                             </a>
                         @else
@@ -121,6 +125,11 @@
                     <h4>Your progress</h4>
                     <div class="w3-progress"><span style="width: {{ $percent }}%"></span></div>
                     <small>Lesson {{ $lessonIndex }} of {{ $totalLessons }} ({{ $percent }}%)</small>
+                </div>
+                <div class="w3-card">
+                    <a class="btn btn-success" href="{{ route('training') }}">
+                        Training
+                    </a>
                 </div>
 
                 <div class="w3-card">
