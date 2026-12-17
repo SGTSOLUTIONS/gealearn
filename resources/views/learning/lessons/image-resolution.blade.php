@@ -14,37 +14,37 @@ $topic_6_5 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: The Four Pillars of Image Resolution</h3>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 23%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Spatial</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Size of one pixel on the ground (e.g., 10 m vs 30 m)</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Spatial</div>
+        <div class="gx-body">Size of one pixel on the ground (e.g., 10 m vs 30 m)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">+</div>
-    <div style="width: 23%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Spectral</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Number and width of wavelength bands recorded</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Spectral</div>
+        <div class="gx-body">Number and width of wavelength bands recorded</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">+</div>
-    <div style="width: 23%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Temporal</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">How frequently a satellite revisits the same location</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Temporal</div>
+        <div class="gx-body">How frequently a satellite revisits the same location</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">+</div>
-    <div style="width: 23%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Radiometric</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Bit depth &amp; brightness sensitivity per pixel (8-bit, 12-bit)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Radiometric</div>
+        <div class="gx-body">Bit depth &amp; brightness sensitivity per pixel (8-bit, 12-bit)</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Sensor Trade-Off Rule: Higher Spatial Detail = Smaller Swath &amp; Longer Revisit Time &rarr;
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">2-bit = 4 Levels</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">8-bit = 256 Levels</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">12-bit = 4,096 Levels</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Sentinel-2: 10 m / 5 days</div>
+<div class="gx-chips">
+    <div class="gx-chip">2-bit = 4 Levels</div>
+    <div class="gx-chip">8-bit = 256 Levels</div>
+    <div class="gx-chip">12-bit = 4,096 Levels</div>
+    <div class="gx-chip">Sentinel-2: 10 m / 5 days</div>
 </div>
 
 <h3>Lower and higher examples</h3>

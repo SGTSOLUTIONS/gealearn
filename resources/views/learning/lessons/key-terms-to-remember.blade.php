@@ -6,29 +6,29 @@ $crs_18 = <<<'HTML'
 </p>
 
 <h3>Visual Guide: Core CRS Vocabulary</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Lat / Lon</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Equator &amp; Prime Meridian angles</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Lat / Lon</div>
+        <div class="gx-body">Equator &amp; Prime Meridian angles</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&harr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 GCS / PCS</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Geographic vs. projected coords</div>
+    <div class="gx-arrow">&harr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 GCS / PCS</div>
+        <div class="gx-body">Geographic vs. projected coords</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&harr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Datum / Ellipsoid</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Reference frame &amp; shape model</div>
+    <div class="gx-arrow">&harr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Datum / Ellipsoid</div>
+        <div class="gx-body">Reference frame &amp; shape model</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&harr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Assign / Reproject</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Label metadata vs. convert values</div>
+    <div class="gx-arrow">&harr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Assign / Reproject</div>
+        <div class="gx-body">Label metadata vs. convert values</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Easting = X, Northing = Y, EPSG = unique CRS ID &rarr;
 </div>
 

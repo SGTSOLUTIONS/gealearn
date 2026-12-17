@@ -12,24 +12,24 @@ $topic_9_14 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: The normal forms</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1NF</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">One value per cell and no repeating groups.</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1NF</div>
+        <div class="gx-body">One value per cell and no repeating groups.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2NF</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Every column depends on the whole primary key.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2NF</div>
+        <div class="gx-body">Every column depends on the whole primary key.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3NF</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Columns depend only on the key, not on other non-key columns.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3NF</div>
+        <div class="gx-body">Columns depend only on the key, not on other non-key columns.</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; each fact stored once &rarr;
 </div>
 

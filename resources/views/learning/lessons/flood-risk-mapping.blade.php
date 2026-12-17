@@ -16,34 +16,34 @@ $topic_7_14 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Hazard, Exposure &amp; Vulnerability to Risk</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Terrain &amp; Flow</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Low elevation, flat slope, river dist</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Terrain &amp; Flow</div>
+        <div class="gx-body">Low elevation, flat slope, river dist</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Flood Hazard</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Likelihood &amp; severity of flooding</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Flood Hazard</div>
+        <div class="gx-body">Likelihood &amp; severity of flooding</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">+</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Exposure</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Buildings, roads &amp; population in zone</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Exposure</div>
+        <div class="gx-body">Buildings, roads &amp; population in zone</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">+</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Vulnerability</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Susceptibility &amp; coping capacity</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Vulnerability</div>
+        <div class="gx-body">Susceptibility &amp; coping capacity</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Flood Risk</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Prioritized assets &amp; evacuation routes</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Flood Risk</div>
+        <div class="gx-body">Prioritized assets &amp; evacuation routes</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Static elevation/index maps omit unsteady flow &amp; drainage capacity &rarr;
 </div>
 

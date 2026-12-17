@@ -32,7 +32,7 @@
         <span>Undo</span>
     </div>
     <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
-        <div style="width: 40px; height: 40px; background: #04AA6D; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 18px;">+</div>
+        <div class="gx-arrow">+</div>
         <span>New Field</span>
     </div>
     <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
@@ -46,13 +46,13 @@
 </div>
 
 <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 20px;">
-    <div style="border: 1px solid #ccc; padding: 8px 15px; border-radius: 20px; width: 60%; text-align: center; font-size: 12px; background: #f9f9f9; margin-bottom: 5px;">1. Toggle Editing (pencil)</div>
-    <div style="color: #FF9800; font-size: 16px; font-weight: bold; line-height: 1;">&darr;</div>
-    <div style="border: 1px solid #ccc; padding: 8px 15px; border-radius: 20px; width: 60%; text-align: center; font-size: 12px; background: #f9f9f9; margin-bottom: 5px;">2. Edit cells or add a field</div>
-    <div style="color: #FF9800; font-size: 16px; font-weight: bold; line-height: 1;">&darr;</div>
-    <div style="border: 1px solid #ccc; padding: 8px 15px; border-radius: 20px; width: 60%; text-align: center; font-size: 12px; background: #f9f9f9; margin-bottom: 5px;">3. Save Edits</div>
-    <div style="color: #FF9800; font-size: 16px; font-weight: bold; line-height: 1;">&darr;</div>
-    <div style="border: 1px solid #ccc; padding: 8px 15px; border-radius: 20px; width: 60%; text-align: center; font-size: 12px; background: #f9f9f9;">4. Toggle Editing off</div>
+    <div class="gx-chip">1. Toggle Editing (pencil)</div>
+    <div class="gx-arrow">&darr;</div>
+    <div class="gx-chip">2. Edit cells or add a field</div>
+    <div class="gx-arrow">&darr;</div>
+    <div class="gx-chip">3. Save Edits</div>
+    <div class="gx-arrow">&darr;</div>
+    <div class="gx-chip">4. Toggle Editing off</div>
 </div>
 
 <p>

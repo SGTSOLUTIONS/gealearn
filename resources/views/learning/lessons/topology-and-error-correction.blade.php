@@ -14,9 +14,9 @@
 </ul>
 
 <h2>Visual Guide: Topology Errors and Fixes</h2>
-<div style="display: flex; justify-content: space-between; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 30%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #d9534f;">Gap</strong>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <strong class="gx-head">Gap</strong>
         <div style="display: flex; justify-content: center; margin: 8px 0;">
             <div style="width: 40px; height: 30px; background: #c8e6c9; border: 1px solid #04AA6D;"></div>
             <div style="width: 15px; height: 30px; border: 2px dashed #d9534f; background: #ffcdd2;"></div>
@@ -29,8 +29,8 @@
         </div>
         <div style="font-size: 10px; color: #666;">Snap geometries to layer</div>
     </div>
-    <div style="width: 30%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #d9534f;">Overlap</strong>
+    <div class="gx-card gx-c2">
+        <strong class="gx-head">Overlap</strong>
         <div style="display: flex; justify-content: center; margin: 8px 0;">
             <div style="width: 40px; height: 30px; background: #c8e6c9; border: 1px solid #04AA6D;"></div>
             <div style="width: 20px; height: 30px; background: #ffcdd2; border: 2px solid #d9534f;"></div>
@@ -43,8 +43,8 @@
         </div>
         <div style="font-size: 10px; color: #666;">Geometry Checker resolve overlap</div>
     </div>
-    <div style="width: 30%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #d9534f;">Dangle (undershoot)</strong>
+    <div class="gx-card gx-c3">
+        <strong class="gx-head">Dangle (undershoot)</strong>
         <div style="height: 50px; position: relative; margin: 8px 0;">
             <div style="position: absolute; top: 25px; left: 10px; width: 80%; height: 2px; background: #282A35;"></div>
             <div style="position: absolute; top: 10px; left: 50%; width: 2px; height: 30px; background: #282A35;"></div>

@@ -11,18 +11,18 @@
 </ul>
 
 <h3>Before and after</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#282A35; color:white; padding:10px; font-weight:bold;">Before</div>
-        <div style="padding:15px; font-size:14px;">24 polygons with a land_use field.</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Before</div>
+        <div class="gx-body">24 polygons with a land_use field.</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#04AA6D; color:white; padding:10px; font-weight:bold;">Dissolve field</div>
-        <div style="padding:15px; font-size:14px;">land_use groups the features.</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Dissolve field</div>
+        <div class="gx-body">land_use groups the features.</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#2196F3; color:white; padding:10px; font-weight:bold;">After</div>
-        <div style="padding:15px; font-size:14px;">3 features, one per class: Residential, Commercial, Park.</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">After</div>
+        <div class="gx-body">3 features, one per class: Residential, Commercial, Park.</div>
     </div>
 </div>
 

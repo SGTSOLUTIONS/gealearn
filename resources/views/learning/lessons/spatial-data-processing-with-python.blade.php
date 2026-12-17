@@ -39,177 +39,32 @@
     summarising results, and exporting the output.
 </p>
 
-<style>
-    .pipeline-flow {
-        margin: 25px 0;
-        padding: 24px 15px;
-        background: #f4f7fb;
-        border: 1px solid #e1e8f0;
-        border-radius: 12px;
-    }
-
-    .pipeline-flow-track {
-        display: flex;
-        align-items: stretch;
-        justify-content: center;
-        gap: 8px;
-    }
-
-    .pipeline-step {
-        flex: 1;
-        min-width: 0;
-        min-height: 170px;
-        padding: 17px 10px;
-        background: #ffffff;
-        border: 1px solid #dce5ef;
-        border-top: 4px solid #2878b5;
-        border-radius: 10px;
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-    }
-
-    .pipeline-step.analysis {
-        border-top-color: #e69b28;
-    }
-
-    .pipeline-step.summary {
-        border-top-color: #8056a8;
-    }
-
-    .pipeline-step.export {
-        border-top-color: #269b63;
-    }
-
-    .pipeline-number {
-        width: 43px;
-        height: 43px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        background: #e8f2fb;
-        color: #2878b5;
-        font-size: 17px;
-        font-weight: bold;
-        margin-bottom: 12px;
-    }
-
-    .pipeline-step.analysis .pipeline-number {
-        background: #fff1d9;
-        color: #d88916;
-    }
-
-    .pipeline-step.summary .pipeline-number {
-        background: #f0e9f8;
-        color: #8056a8;
-    }
-
-    .pipeline-step.export .pipeline-number {
-        background: #e5f5eb;
-        color: #269b63;
-    }
-
-    .pipeline-step h3 {
-        margin: 0 0 8px;
-        font-size: 14px;
-        color: #24364b;
-    }
-
-    .pipeline-step p {
-        margin: 0;
-        font-size: 12px;
-        line-height: 1.5;
-        color: #596779;
-    }
-
-    .pipeline-arrow {
-        flex: 0 0 auto;
-        display: flex;
-        align-items: center;
-        color: #df8a22;
-        font-size: 22px;
-        font-weight: bold;
-    }
-
-    .pipeline-footer {
-        margin-top: 20px;
-        padding: 12px;
-        background: #e8eef6;
-        border-radius: 7px;
-        text-align: center;
-        color: #344b63;
-        font-size: 13px;
-        font-weight: 600;
-    }
-
-    @media (max-width: 700px) {
-        .pipeline-flow-track {
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .pipeline-step {
-            width: 100%;
-            min-height: 120px;
-            box-sizing: border-box;
-            padding: 15px;
-        }
-
-        .pipeline-arrow {
-            transform: rotate(90deg);
-            font-size: 20px;
-        }
-    }
-</style>
-
-<div class="pipeline-flow">
-
-    <div class="pipeline-flow-track">
-
-        <div class="pipeline-step">
-            <div class="pipeline-number">01</div>
-            <h3>Read Data</h3>
-            <p>Load the required spatial datasets.</p>
-        </div>
-
-        <div class="pipeline-arrow">➜</div>
-
-        <div class="pipeline-step">
-            <div class="pipeline-number">02</div>
-            <h3>Reproject</h3>
-            <p>Convert layers into a common coordinate system.</p>
-        </div>
-
-        <div class="pipeline-arrow">➜</div>
-
-        <div class="pipeline-step analysis">
-            <div class="pipeline-number">03</div>
-            <h3>Spatial Analysis</h3>
-            <p>Join points with polygons to identify their locations.</p>
-        </div>
-
-        <div class="pipeline-arrow">➜</div>
-
-        <div class="pipeline-step summary">
-            <div class="pipeline-number">04</div>
-            <h3>Summarise</h3>
-            <p>Count the number of schools in each ward.</p>
-        </div>
-
-        <div class="pipeline-arrow">➜</div>
-
-        <div class="pipeline-step export">
-            <div class="pipeline-number">05</div>
-            <h3>Export</h3>
-            <p>Save the processed results as GIS or table files.</p>
-        </div>
-
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Read Data</div>
+        <div class="gx-body">Load the required spatial datasets.</div>
     </div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Reproject</div>
+        <div class="gx-body">Convert layers into a common coordinate system.</div>
+    </div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Spatial Analysis</div>
+        <div class="gx-body">Join points with polygons to identify their locations.</div>
+    </div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Summarise</div>
+        <div class="gx-body">Count the number of schools in each ward.</div>
+    </div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Export</div>
+        <div class="gx-body">Save the processed results as GIS or table files.</div>
+    </div>
+
 
     <div class="pipeline-footer">
         GIS Pipeline: Read → Reproject → Analyse → Summarise → Export

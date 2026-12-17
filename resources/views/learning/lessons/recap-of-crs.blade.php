@@ -6,29 +6,29 @@ $crs_19 = <<<'HTML'
 </p>
 
 <h3>Visual Guide: Self-Check &amp; Practice Flow</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Quiz (1&ndash;5)</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">CRS, GCS, units, WGS 84 &amp; reproject</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Quiz (1&ndash;5)</div>
+        <div class="gx-body">CRS, GCS, units, WGS 84 &amp; reproject</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Answer Key</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">1-A, 2-B, 3-B, 4-B, 5-B</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Answer Key</div>
+        <div class="gx-body">1-A, 2-B, 3-B, 4-B, 5-B</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 UTM &amp; Repair</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Calc UTM, Assign CRS &amp; Reproject</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 UTM &amp; Repair</div>
+        <div class="gx-body">Calc UTM, Assign CRS &amp; Reproject</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Overlay Prep</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Align 4326 roads to 32644 layers</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Overlay Prep</div>
+        <div class="gx-body">Align 4326 roads to 32644 layers</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Answer all 5 questions first &rarr; Verify against key &rarr; Complete hands-on checklist &rarr;
 </div>
 

@@ -11,18 +11,18 @@
 </ul>
 
 <h3>GPS data types</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#282A35; color:white; padding:10px; font-weight:bold;">Waypoints</div>
-        <div style="padding:15px; font-size:14px;">Single points with a specific coordinate (e.g., a water sample site).</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Waypoints</div>
+        <div class="gx-body">Single points with a specific coordinate (e.g., a water sample site).</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#04AA6D; color:white; padding:10px; font-weight:bold;">Tracks</div>
-        <div style="padding:15px; font-size:14px;">Continuous lines recorded as you move (e.g., a hiking trail or road).</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Tracks</div>
+        <div class="gx-body">Continuous lines recorded as you move (e.g., a hiking trail or road).</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#2196F3; color:white; padding:10px; font-weight:bold;">Areas</div>
-        <div style="padding:15px; font-size:14px;">Polygons recorded by walking the perimeter of a field or building.</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Areas</div>
+        <div class="gx-body">Polygons recorded by walking the perimeter of a field or building.</div>
     </div>
 </div>
 

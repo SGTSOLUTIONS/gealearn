@@ -12,20 +12,20 @@ $topic_9_16 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: PostgreSQL architecture</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Client</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">psql, pgAdmin, QGIS.</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Client</div>
+        <div class="gx-body">psql, pgAdmin, QGIS.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Server</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">PostgreSQL process, port 5432.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Server</div>
+        <div class="gx-body">PostgreSQL process, port 5432.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Database</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">gisdb (tables, schemas).</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Database</div>
+        <div class="gx-body">gisdb (tables, schemas).</div>
     </div>
 </div>
 

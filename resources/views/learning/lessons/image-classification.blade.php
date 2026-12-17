@@ -11,24 +11,24 @@
 </ul>
 
 <h3>Visual Guide: From Pixels to Thematic Map</h3>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 30%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 8px; font-weight: bold;">Satellite Image</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">Pixel values (continuous data)</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Satellite Image</div>
+        <div class="gx-body">Pixel values (continuous data)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 30%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 8px; font-weight: bold;">Classification</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">Sort pixels by spectral values</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Classification</div>
+        <div class="gx-body">Sort pixels by spectral values</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 30%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 8px; font-weight: bold;">Thematic Map</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">Water, Forest, Cropland, Urban, Bare soil</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Thematic Map</div>
+        <div class="gx-body">Water, Forest, Cropland, Urban, Bare soil</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Continuous &rarr; Categorical &rarr; Map &rarr;
 </div>
 

@@ -14,28 +14,28 @@ $topic_12_10 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: From DEM to Mesh</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 DEM</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Raster of cell heights</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 DEM</div>
+        <div class="gx-body">Raster of cell heights</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">2 Terrain Mesh</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Triangle tiles built from DEM</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Terrain Mesh</div>
+        <div class="gx-body">Triangle tiles built from DEM</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">3 Imagery</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Photo draped on mesh</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Imagery</div>
+        <div class="gx-body">Photo draped on mesh</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">4 Exaggeration</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Optional scaling (e.g. &times;2)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Exaggeration</div>
+        <div class="gx-body">Optional scaling (e.g. &times;2)</div>
     </div>
 </div>
-<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+<div class="gx-caption">
     DEM &rarr; Mesh &rarr; Imagery &rarr; Exaggeration
 </div>
 

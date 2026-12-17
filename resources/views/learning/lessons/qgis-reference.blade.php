@@ -14,28 +14,28 @@ $topic_15_1 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Making a First Map</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Step 1</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Open Data Source Manager &amp; add layer</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Step 1</div>
+        <div class="gx-body">Open Data Source Manager &amp; add layer</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">Step 2</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Open attribute table to check data</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Step 2</div>
+        <div class="gx-body">Open attribute table to check data</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">Step 3</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Style layer in Layer Styling panel</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Step 3</div>
+        <div class="gx-body">Style layer in Layer Styling panel</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Step 4</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Run tool from Processing Toolbox</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Step 4</div>
+        <div class="gx-body">Run tool from Processing Toolbox</div>
     </div>
 </div>
-<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+<div class="gx-caption">
     Data &rarr; Table &rarr; Style &rarr; Tool &rarr; Print
 </div>
 

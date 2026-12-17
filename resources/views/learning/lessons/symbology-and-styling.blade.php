@@ -10,28 +10,28 @@
 </ul>
 
 <h3>Main renderers</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Single Symbol</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Single Symbol</div>
+        <div class="gx-body">
             <p>Every feature looks the same.</p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Categorized</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Categorized</div>
+        <div class="gx-body">
             <p>One style per text value, e.g. land use or type.</p>
         </div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Graduated</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Graduated</div>
+        <div class="gx-body">
             <p>A colour ramp for number ranges, e.g. population or area.</p>
         </div>
     </div>
-    <div style="border:1px solid #6d28d9; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#6d28d9; color:white; padding:12px; font-weight:bold; text-align:center;">Rule-based</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Rule-based</div>
+        <div class="gx-body">
             <p>Styles driven by conditions you write.</p>
         </div>
     </div>

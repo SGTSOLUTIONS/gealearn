@@ -14,25 +14,25 @@ $topic_7_13 = <<<'HTML'
     <li>Keep navigation smooth</li>
 </ul>
 <h3>Visual Guide: Building &amp; Scaling a 3D Terrain View</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 DEM Surface</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Supplies 3D elevation shape</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 DEM Surface</div>
+        <div class="gx-body">Supplies 3D elevation shape</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Drape Layers</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Imagery, topo maps &amp; vector lines</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Drape Layers</div>
+        <div class="gx-body">Imagery, topo maps &amp; vector lines</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Exaggeration</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">1x true scale vs. 1.5&ndash;3x relief boost</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Exaggeration</div>
+        <div class="gx-body">1x true scale vs. 1.5&ndash;3x relief boost</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Smooth Nav</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Tune terrain resolution &amp; tile size</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Smooth Nav</div>
+        <div class="gx-body">Tune terrain resolution &amp; tile size</div>
     </div>
 </div>
 <h3>Draping on a DEM</h3>

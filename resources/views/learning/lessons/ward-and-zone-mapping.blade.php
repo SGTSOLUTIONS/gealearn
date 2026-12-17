@@ -15,28 +15,31 @@ $topic_13_16 = <<<'HTML'
 <h3>Administrative levels</h3>
 <p>Cities are usually divided into multiple nested levels for efficient management.</p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Zone</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Zone</div>
+        <div class="gx-body">
             <p>Large regions for planning.</p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Ward</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Ward</div>
+        <div class="gx-body">
             <p>Smaller areas for local admin.</p>
         </div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Block</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Block</div>
+        <div class="gx-body">
             <p>Groups of adjacent parcels.</p>
         </div>
     </div>
-    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">Boundaries</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Boundaries</div>
+        <div class="gx-body">
             <p>Must not overlap.</p>
         </div>
     </div>

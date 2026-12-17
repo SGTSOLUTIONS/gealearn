@@ -206,6 +206,7 @@
 
 .w3-pn .spacer {
     flex: 1;
+   
 }
 
 .w3-article {
@@ -927,3 +928,40 @@
         padding-bottom: 10px;
     }
 }
+
+/* ===== Common lesson box design (gx-*) ===== */
+.gx-flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:6px;margin:20px 0;text-align:center;font-size:11px}
+.gx-card{--gx:#282A35;flex:1 1 135px;min-width:120px;display:flex;flex-direction:column;border:2px solid var(--gx);border-radius:6px;overflow:hidden;background:#fff;color:#000;text-align:center;font-size:11px;box-sizing:border-box}
+.gx-c2{--gx:#04AA6D}.gx-c3{--gx:#2196F3}.gx-c4{--gx:#9C27B0}.gx-c5{--gx:#FF9800}
+.gx-card>.gx-head.gx-head{display:block;margin:0;padding:6px;background:var(--gx);color:#fff;font:bold 11px/1.5 inherit;font-family:inherit;text-align:center;border:0;border-radius:0}
+.gx-card>.gx-body.gx-body{flex:1;margin:0;padding:6px;background:#fff}
+.gx-card>:not(.gx-head):not(.gx-body){margin:6px}
+.gx-card p{margin:0;font-size:11px}
+.gx-arrow{display:flex;align-items:center;justify-content:center;font-size:16px;color:#FF9800}
+.gx-stack{flex-direction:column}
+.gx-stack>.gx-card{flex:none}
+.gx-chips{display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px;margin:0 0 20px;font-size:11px;text-align:center}
+.gx-chip{border:1px solid #ccc;border-radius:4px;padding:5px 10px;background:#f9f9f9;color:#000}
+.gx-caption{text-align:center;font-size:11px;color:#d9534f;margin:0 0 20px}
+.gx-row{--gx:#282A35;display:flex;align-items:stretch;margin:0 0 8px;border:2px solid var(--gx);border-radius:6px;overflow:hidden;background:#fff;color:#000}
+.gx-row>.gx-num{flex:0 0 38px;display:flex;align-items:center;justify-content:center;background:var(--gx);color:#fff;font-weight:bold}
+.gx-row>:not(.gx-num){padding:8px 10px}
+/* override the older per-lesson <style> boxes */
+.gx-card.gx-card.gx-card{border:2px solid var(--gx)!important;border-radius:6px!important;padding:0!important;background:#fff!important;box-shadow:none!important}
+.gx-card.gx-card>.gx-head.gx-head{order:-1;width:auto!important;height:auto!important;margin:0!important;padding:6px!important;background:var(--gx)!important;color:#fff!important;border-radius:0!important;font-size:11px!important}
+.gx-row.gx-c2{--gx:#04AA6D}.gx-row.gx-c3{--gx:#2196F3}.gx-row.gx-c4{--gx:#9C27B0}.gx-row.gx-c5{--gx:#FF9800}
+.gx-card.gx-card.gx-card{display:flex!important;flex-direction:column!important}
+.gx-card.gx-card>.gx-head.gx-head{align-self:stretch!important}
+/* box text size: title 15px bold, content 14px */
+.gx-card.gx-card>.gx-head.gx-head{font-size:15px!important;font-weight:700!important}
+.gx-card.gx-card>:not(.gx-head),.gx-card.gx-card>:not(.gx-head) *{font-size:14px!important}
+/* mobile: one box per row, text left aligned */
+@media (max-width:767px){
+.gx-flow{flex-direction:column;flex-wrap:nowrap;gap:14px}
+.gx-flow>.gx-card{flex:0 0 auto;width:100%;min-width:0}
+.gx-flow>.gx-arrow{transform:rotate(90deg)}
+.gx-card.gx-card>:not(.gx-head){text-align:left}
+}
+/* boxes with lists: left aligned, Examples panel directly under the text */
+.gx-card.gx-card:has(ul,ol)>:not(.gx-head){text-align:left}
+.gx-card [style*="margin-top:auto"]{margin-top:12px!important}

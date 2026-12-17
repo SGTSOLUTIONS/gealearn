@@ -15,42 +15,42 @@
 </ul>
 
 <h2>Visual Guide: Field Data Integration Cycle</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 18%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Plan</div>
-        <div style="padding: 6px; background: #fff;">Design layers, fields and dropdown lists</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Plan</div>
+        <div class="gx-body">Design layers, fields and dropdown lists</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Collect</div>
-        <div style="padding: 6px; background: #fff;">Mobile app in the field: points, photos, notes</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Collect</div>
+        <div class="gx-body">Mobile app in the field: points, photos, notes</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Sync</div>
-        <div style="padding: 6px; background: #fff;">Upload to cloud or cable to the office</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Sync</div>
+        <div class="gx-body">Upload to cloud or cable to the office</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Review</div>
-        <div style="padding: 6px; background: #fff;">Check position, attributes, photos</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Review</div>
+        <div class="gx-body">Check position, attributes, photos</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Merge</div>
-        <div style="padding: 6px; background: #fff;">Add to master dataset; keep raw copy</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Merge</div>
+        <div class="gx-body">Add to master dataset; keep raw copy</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; next survey round &rarr;
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">QField</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Mergin Maps</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">ArcGIS Field Maps</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">ODK / KoBoToolbox</div>
+<div class="gx-chips">
+    <div class="gx-chip">QField</div>
+    <div class="gx-chip">Mergin Maps</div>
+    <div class="gx-chip">ArcGIS Field Maps</div>
+    <div class="gx-chip">ODK / KoBoToolbox</div>
 </div>
 
 

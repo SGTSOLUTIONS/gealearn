@@ -12,26 +12,26 @@
 
 <h2>Learning Goals</h2>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:15px 0;">
+<div class="gx-flow">
 
-    <div style="border:1px solid #343744; border-radius:7px; overflow:hidden;">
-        <div style="background:#343744; color:white; padding:8px; text-align:center; font-weight:bold;">01 Read Data</div>
-        <div style="padding:10px; text-align:center; font-size:13px;">Load shapefiles and other vector formats.</div>
+    <div class="gx-card gx-c1">
+        <div class="gx-head">01 Read Data</div>
+        <div class="gx-body">Load shapefiles and other vector formats.</div>
     </div>
 
-    <div style="border:1px solid #00ad75; border-radius:7px; overflow:hidden;">
-        <div style="background:#00ad75; color:white; padding:8px; text-align:center; font-weight:bold;">02 Manage Data</div>
-        <div style="padding:10px; text-align:center; font-size:13px;">Filter, select and modify spatial attributes.</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">02 Manage Data</div>
+        <div class="gx-body">Filter, select and modify spatial attributes.</div>
     </div>
 
-    <div style="border:1px solid #2196f3; border-radius:7px; overflow:hidden;">
-        <div style="background:#2196f3; color:white; padding:8px; text-align:center; font-weight:bold;">03 Analyse Data</div>
-        <div style="padding:10px; text-align:center; font-size:13px;">Perform spatial operations and calculations.</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">03 Analyse Data</div>
+        <div class="gx-body">Perform spatial operations and calculations.</div>
     </div>
 
-    <div style="border:1px solid #a020b0; border-radius:7px; overflow:hidden;">
-        <div style="background:#a020b0; color:white; padding:8px; text-align:center; font-weight:bold;">04 Visualise Data</div>
-        <div style="padding:10px; text-align:center; font-size:13px;">Create maps using geographic information.</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">04 Visualise Data</div>
+        <div class="gx-body">Create maps using geographic information.</div>
     </div>
 
 </div>
@@ -44,23 +44,23 @@
     that stores geographic features such as points, lines and polygons.
 </p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:15px 0;">
+<div class="gx-flow">
 
-    <div style="background:#f5f8fc; border:1px solid #343744; border-radius:7px; padding:12px;">
-        <h3 style="color:#343744; margin:0 0 8px;">Pandas DataFrame</h3>
+    <div class="gx-card gx-c1">
+        <h3 class="gx-head">Pandas DataFrame</h3>
         <p style="font-size:13px;">Stores ordinary tabular information such as names, population and area.</p>
-        <div style="background:white; padding:8px; border:1px solid #ddd; border-radius:5px; font-size:12px;">
-            <strong>Name</strong> &nbsp; Population<br>
+        <div class="gx-card gx-c1">
+            <strong class="gx-head">Name</strong> &nbsp; Population<br>
             Ward A &nbsp; 5400<br>
             Ward B &nbsp; 4100
         </div>
     </div>
 
-    <div style="background:#f5f8fc; border:1px solid #00ad75; border-radius:7px; padding:12px;">
-        <h3 style="color:#00ad75; margin:0 0 8px;">GeoDataFrame</h3>
+    <div class="gx-card gx-c2">
+        <h3 class="gx-head">GeoDataFrame</h3>
         <p style="font-size:13px;">Stores attribute information together with geographic geometry.</p>
-        <div style="background:white; padding:8px; border:1px solid #ddd; border-radius:5px; font-size:12px;">
-            <strong>Name</strong> &nbsp; Population &nbsp; Geometry<br>
+        <div class="gx-card gx-c1">
+            <strong class="gx-head">Name</strong> &nbsp; Population &nbsp; Geometry<br>
             Ward A &nbsp; 5400 &nbsp; Polygon<br>
             Ward B &nbsp; 4100 &nbsp; Polygon
         </div>
@@ -145,16 +145,16 @@ print(big_wards)</code></pre>
     is essential for accurate spatial measurements and mapping.
 </p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:12px 0;">
+<div class="gx-flow">
 
-    <div style="border:1px solid #2196f3; border-radius:7px; padding:11px; background:#f5f8fc;">
-        <h3 style="margin:0 0 6px; color:#2196f3; font-size:16px;">EPSG:4326</h3>
-        <p style="font-size:13px; margin:0;">Geographic coordinates represented using longitude and latitude.</p>
+    <div class="gx-card gx-c1">
+        <h3 class="gx-head">EPSG:4326</h3>
+        <p class="gx-body">Geographic coordinates represented using longitude and latitude.</p>
     </div>
 
-    <div style="border:1px solid #00ad75; border-radius:7px; padding:11px; background:#f5f8fc;">
-        <h3 style="margin:0 0 6px; color:#00ad75; font-size:16px;">EPSG:32644</h3>
-        <p style="font-size:13px; margin:0;">UTM Zone 44N, a projected coordinate system useful for measurements in its area of use.</p>
+    <div class="gx-card gx-c2">
+        <h3 class="gx-head">EPSG:32644</h3>
+        <p class="gx-body">UTM Zone 44N, a projected coordinate system useful for measurements in its area of use.</p>
     </div>
 
 </div>
@@ -179,26 +179,26 @@ wards_projected = wards.to_crs(epsg=32644)</code></pre>
     relationships between geographic features.
 </p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; margin:15px 0;">
+<div class="gx-flow">
 
-    <div style="border:1px solid #343744; border-radius:7px; overflow:hidden;">
-        <div style="background:#343744; color:white; padding:7px; text-align:center; font-weight:bold;">Buffer</div>
-        <div style="padding:9px; font-size:12px;">Creates a zone around geographic features.</div>
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Buffer</div>
+        <div class="gx-body">Creates a zone around geographic features.</div>
     </div>
 
-    <div style="border:1px solid #00ad75; border-radius:7px; overflow:hidden;">
-        <div style="background:#00ad75; color:white; padding:7px; text-align:center; font-weight:bold;">Clip</div>
-        <div style="padding:9px; font-size:12px;">Extracts features within a specified boundary.</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Clip</div>
+        <div class="gx-body">Extracts features within a specified boundary.</div>
     </div>
 
-    <div style="border:1px solid #2196f3; border-radius:7px; overflow:hidden;">
-        <div style="background:#2196f3; color:white; padding:7px; text-align:center; font-weight:bold;">Dissolve</div>
-        <div style="padding:9px; font-size:12px;">Combines features based on common attribute values.</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Dissolve</div>
+        <div class="gx-body">Combines features based on common attribute values.</div>
     </div>
 
-    <div style="border:1px solid #a020b0; border-radius:7px; overflow:hidden;">
-        <div style="background:#a020b0; color:white; padding:7px; text-align:center; font-weight:bold;">Spatial Join</div>
-        <div style="padding:9px; font-size:12px;">Combines records based on spatial relationships.</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Spatial Join</div>
+        <div class="gx-body">Combines records based on spatial relationships.</div>
     </div>
 
 </div>
@@ -234,26 +234,26 @@ wards_projected = wards.to_crs(epsg=32644)</code></pre>
     populated wards, calculate their areas and prepare a thematic map.
 </p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; margin:15px 0;">
+<div class="gx-flow">
 
-    <div style="border:1px solid #343744; border-radius:7px; overflow:hidden;">
-        <div style="background:#343744; color:white; padding:7px; text-align:center; font-weight:bold;">Load Data</div>
-        <div style="padding:9px; font-size:12px;">Read ward boundaries.</div>
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Load Data</div>
+        <div class="gx-body">Read ward boundaries.</div>
     </div>
 
-    <div style="border:1px solid #00ad75; border-radius:7px; overflow:hidden;">
-        <div style="background:#00ad75; color:white; padding:7px; text-align:center; font-weight:bold;">Filter Wards</div>
-        <div style="padding:9px; font-size:12px;">Select population above 5,000.</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Filter Wards</div>
+        <div class="gx-body">Select population above 5,000.</div>
     </div>
 
-    <div style="border:1px solid #2196f3; border-radius:7px; overflow:hidden;">
-        <div style="background:#2196f3; color:white; padding:7px; text-align:center; font-weight:bold;">Calculate Area</div>
-        <div style="padding:9px; font-size:12px;">Calculate area in hectares.</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Calculate Area</div>
+        <div class="gx-body">Calculate area in hectares.</div>
     </div>
 
-    <div style="border:1px solid #a020b0; border-radius:7px; overflow:hidden;">
-        <div style="background:#a020b0; color:white; padding:7px; text-align:center; font-weight:bold;">Create Map</div>
-        <div style="padding:9px; font-size:12px;">Visualise population distribution.</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Create Map</div>
+        <div class="gx-body">Visualise population distribution.</div>
     </div>
 
 </div>

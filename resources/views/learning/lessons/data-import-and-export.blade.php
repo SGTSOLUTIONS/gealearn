@@ -11,22 +11,22 @@
 </ul>
 
 <h3>Import sources</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Files</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Files</div>
+        <div class="gx-body">
             <p><code>.shp, .csv, .tif</code></p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Databases</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Databases</div>
+        <div class="gx-body">
             <p>PostGIS</p>
         </div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Web services</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Web services</div>
+        <div class="gx-body">
             <p>WMS and WFS</p>
         </div>
     </div>

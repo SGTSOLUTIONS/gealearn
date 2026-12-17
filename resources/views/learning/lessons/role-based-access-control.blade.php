@@ -15,22 +15,22 @@ $topic_10_20 = <<<'HTML'
 <h3>Typical roles</h3>
 <p>A small set of roles is enough for most web maps, and each role adds a few new abilities.</p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Viewer</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Viewer</div>
+        <div class="gx-body">
             <p>Can view the map.</p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Editor</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Editor</div>
+        <div class="gx-body">
             <p>Can add and change features.</p>
         </div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Admin</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Admin</div>
+        <div class="gx-body">
             <p>Can manage users and data.</p>
         </div>
     </div>

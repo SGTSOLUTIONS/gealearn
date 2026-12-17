@@ -14,30 +14,30 @@
 </ul>
 
 <h2>Visual Guide: CRS Handling</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 20%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Native CRS</div>
-        <div style="padding: 8px; background: #fff;">as stored: 32644</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Native CRS</div>
+        <div class="gx-body">as stored: 32644</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 20%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Declared CRS</div>
-        <div style="padding: 8px; background: #fff;">reported to clients</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Declared CRS</div>
+        <div class="gx-body">reported to clients</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 20%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Request CRS</div>
-        <div style="padding: 8px; background: #fff;">e.g. EPSG:3857</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Request CRS</div>
+        <div class="gx-body">e.g. EPSG:3857</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 20%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">Reproject</div>
-        <div style="padding: 8px; background: #fff;">on the fly</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Reproject</div>
+        <div class="gx-body">on the fly</div>
     </div>
 </div>
 
 <div style="display: flex; justify-content: space-between; margin: 20px 0; font-size: 11px;">
-    <div style="width: 55%; border-radius: 6px; overflow: hidden; background: #282A35; color: #fff;">
+    <div style="width:45%; border-radius: 6px; overflow: hidden; background: #282A35; color: #fff;">
         <div style="padding: 6px 12px; background: #1e2b3c; font-size: 11px;">axis_order.txt</div>
         <div style="padding: 10px; font-family: Consolas, monospace; text-align: left;">
             # WMS 1.1.x (lon, lat order)<br>
@@ -48,8 +48,9 @@
             bbox=miny,minx,maxy,maxx
         </div>
     </div>
-    <div style="width: 40%; border: 2px solid #04AA6D; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #04AA6D; font-size: 12px;">Common codes</strong>
+    <!-- <div class="gx-card gx-c1"> -->
+        <div style="width: 40%; border: 2px solid #04AA6D; border-radius: 6px; padding: 10px; background: #fff;">
+        <strong class="gx-head">Common codes</strong>
         <ul style="font-size: 11px; margin: 5px 0 0 15px; padding: 0; text-align: left;">
             <li>EPSG:4326 WGS 84 (lon/lat)</li>
             <li>EPSG:3857 Web Mercator</li>

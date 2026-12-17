@@ -1,18 +1,16 @@
-{{-- resources/views/learning/lessons/16-11-connect-postgis-geoserver.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 16.11: Connect PostGIS with GeoServer
+$topic_16_11 = <<<'HTML'
+<p>GeoServer publishes PostGIS tables as standard web services such as WMS and WFS.</p>
 
-<p>
-    GeoServer reads a PostGIS table and publishes it as a map service that any web map can use.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Create a workspace and data store</li>
-    <li>Publish a PostGIS table as a layer</li>
-    <li>Use WMS and WFS services</li>
+    <li>Add PostGIS as a data store</li>
+    <li>Publish a layer</li>
+    <li>Test WMS and WFS endpoints</li>
 </ul>
 
-<h2>Visual Guide: From database table to map service</h2>
+<h3>Visual Guide: From database table to map service</h3>
 <div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
     <div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; background: #eef4f0; padding: 15px; border-radius: 6px;">
         <div style="font-weight: bold; color: #005a70; margin-bottom: 10px;">From database table to map service</div>
@@ -65,34 +63,34 @@
     </div>
 </div>
 
-<h2>Steps</h2>
-<div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">1</div>
-        <div>Make sure the PostGIS table has a geometry column, an SRID and a spatial index.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">2</div>
-        <div>In GeoServer, create a <strong>workspace</strong> for the project.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">3</div>
-        <div>Add a <strong>PostGIS data store</strong> with host, port, database, user and password.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">4</div>
-        <div>Publish the table as a <strong>layer</strong>; check the native CRS and compute the bounding boxes.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">5</div>
-        <div>Set a style (SLD) and use <strong>Layer Preview</strong> to test the layer.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">6</div>
-        <div>Note the <strong>WMS</strong> and <strong>WFS</strong> addresses for use in web maps.</div>
-    </div>
-</div>
+<h3>Connecting GeoServer to PostGIS</h3>
+<ol>
+    <li>Open GeoServer and log in to the web admin interface.</li>
+    <li>Go to Stores &gt; Add new Store &gt; PostGIS and enter the host, database, user and password.</li>
+    <li>Save the data store and test the connection.</li>
+    <li>Go to Layers &gt; Add a new resource, choose the store and select your spatial table.</li>
+    <li>Set the native and declared CRS, then publish the layer.</li>
+    <li>Test WMS GetMap and WFS GetFeature in a browser or QGIS.</li>
+</ol>
 
-<div class="tip">
-    <p style="margin:0"><strong>Quick tip:</strong> Use a read-only database account for the GeoServer connection.</p>
+<h3>Services and settings</h3>
+<p>Publishing exposes your table through standard OGC services.</p>
+<ul>
+    <li><strong>WMS:</strong> Returns map images for display.</li>
+    <li><strong>WFS:</strong> Returns vector features for querying and editing.</li>
+    <li><strong>CRS:</strong> Set the correct native and declared CRS so clients align the layer properly.</li>
+</ul>
+
+<h3>Checks after publishing</h3>
+<ul>
+    <li><strong>Layer preview:</strong> Use GeoServer's Layer Preview to confirm the style and extent.</li>
+    <li><strong>Performance:</strong> Ensure the geometry column has a spatial index in PostGIS.</li>
+    <li><strong>Access:</strong> Use workspaces and security rules to control who can read or edit layers.</li>
+</ul>
+
+<div class="tip" style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Test the WMS and WFS URLs in QGIS before wiring them into a web map.</p>
 </div>
+HTML;
+echo $topic_16_11;
+?>

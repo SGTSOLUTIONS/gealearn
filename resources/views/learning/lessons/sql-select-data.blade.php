@@ -12,34 +12,34 @@ $topic_9_10 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: The order the database reads a query</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">FROM</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Which table.</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">FROM</div>
+        <div class="gx-body">Which table.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">WHERE</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Which rows.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">WHERE</div>
+        <div class="gx-body">Which rows.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">GROUP BY</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Which groups.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">GROUP BY</div>
+        <div class="gx-body">Which groups.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">SELECT</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Which columns.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">SELECT</div>
+        <div class="gx-body">Which columns.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">ORDER BY / LIMIT</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Sort and trim.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">ORDER BY / LIMIT</div>
+        <div class="gx-body">Sort and trim.</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; not the order you write it &rarr;
 </div>
 

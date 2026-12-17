@@ -14,36 +14,36 @@ $topic_6_8 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Hyperspectral Data Cube &amp; Processing Flow</h3>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Data Cube</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">3D stack of X, Y space plus narrow wavelength bands</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Data Cube</div>
+        <div class="gx-body">3D stack of X, Y space plus narrow wavelength bands</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Fine Spectrum</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Continuous curve detects subtle absorption features</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Fine Spectrum</div>
+        <div class="gx-body">Continuous curve detects subtle absorption features</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Band Reduction</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Use PCA or band selection to cut redundancy</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Band Reduction</div>
+        <div class="gx-body">Use PCA or band selection to cut redundancy</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Material Map</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Identify minerals, plant stress &amp; water quality</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Material Map</div>
+        <div class="gx-body">Identify minerals, plant stress &amp; water quality</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; High spectral detail &rarr; Redundant adjacent bands &rarr; Dimensionality reduction &rarr; Targeted classification &rarr;
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Sensors: AVIRIS, EnMAP, PRISMA</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">No Wavelength Gaps</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Large File Sizes &amp; Cost</div>
+<div class="gx-chips">
+    <div class="gx-chip">Sensors: AVIRIS, EnMAP, PRISMA</div>
+    <div class="gx-chip">No Wavelength Gaps</div>
+    <div class="gx-chip">Large File Sizes &amp; Cost</div>
 </div>
 
 <h3>Multispectral and hyperspectral</h3>

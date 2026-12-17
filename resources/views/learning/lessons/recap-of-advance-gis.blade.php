@@ -12,39 +12,39 @@
 </ul>
 
 <h2>Visual Guide: The Advanced GIS Workflow</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; text-align: center; margin: 30px 0; font-size: 11px;">
-    <div style="width: 18%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Analyse</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Analyse</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            7.1 Advanced analysis<br>7.2 Spatial statistics<br>7.3 Geostatistics<br>7.4 Interpolation<br>7.5 Kriging / IDW
+            8.1 Advanced analysis<br>8.2 Spatial statistics<br>8.3 Geostatistics<br>8.4 Interpolation<br>8.5 Kriging / IDW
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Raster + water</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Raster + water</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            7.6 Advanced raster<br>7.7 Hydrology<br>7.8 Watershed<br>7.9 Flood risk
+            8.6 Advanced raster<br>8.7 Hydrology<br>8.8 Watershed<br>8.9 Flood risk
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Decide</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Decide</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            7.10 Suitability<br>7.11 MCDA
+            8.10 Suitability<br>8.11 MCDA
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 3D + time</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 3D + time</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            7.12 3D GIS<br>7.13 3D terrain<br>7.14 3D buildings<br>7.15 Time series<br>7.16 Spatiotemporal
+            8.12 3D GIS<br>8.13 3D terrain<br>8.14 3D buildings<br>8.15 Time series<br>8.16 Spatiotemporal
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Deliver</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Deliver</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            7.17 Automation<br>7.18 Model Builder<br>7.19 Cartography<br>7.20 Web GIS<br>7.21 Enterprise<br>7.22 Performance
+            8.17 Automation<br>8.18 Model Builder<br>8.19 Cartography<br>8.20 Web GIS<br>8.21 Enterprise<br>8.22 Performance
         </div>
     </div>
 </div>

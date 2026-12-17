@@ -14,41 +14,41 @@ $topic_7_3 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Semivariogram &amp; Kriging Workflow</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Explore Data</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Inspect values &amp; spread of samples</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Explore Data</div>
+        <div class="gx-body">Inspect values &amp; spread of samples</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Nugget</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Variance at tiny distance (noise)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Nugget</div>
+        <div class="gx-body">Variance at tiny distance (noise)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Range &amp; Sill</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Range = reach; Sill = plateau</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Range &amp; Sill</div>
+        <div class="gx-body">Range = reach; Sill = plateau</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Fit &amp; Krige</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Fit curve &amp; predict unsampled spots</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Fit &amp; Krige</div>
+        <div class="gx-body">Fit curve &amp; predict unsampled spots</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Check Errors</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Cross-validation error check</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Check Errors</div>
+        <div class="gx-body">Cross-validation error check</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Sample differences grow with distance &rarr; Plateau at sill &rarr; Model weights kriging &rarr;
 </div>
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Spherical / Exponential / Gaussian</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Enough Well-Spread Samples</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Rainfall, Soil &amp; Pollution</div>
+<div class="gx-chips">
+    <div class="gx-chip">Spherical / Exponential / Gaussian</div>
+    <div class="gx-chip">Enough Well-Spread Samples</div>
+    <div class="gx-chip">Rainfall, Soil &amp; Pollution</div>
 </div>
 
 <h3>Parts of a semivariogram</h3>

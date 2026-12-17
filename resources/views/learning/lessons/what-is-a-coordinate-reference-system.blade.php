@@ -13,41 +13,41 @@ $crs_1 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Coordinates &amp; CRS Role</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Raw Numbers</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Coordinates alone need CRS context</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Raw Numbers</div>
+        <div class="gx-body">Coordinates alone need CRS context</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Apply CRS</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Maps numbers to Earth &amp; units</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Apply CRS</div>
+        <div class="gx-body">Maps numbers to Earth &amp; units</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Lat / Lon</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Geographic angles in degrees (&deg;)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Lat / Lon</div>
+        <div class="gx-body">Geographic angles in degrees (&deg;)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 X / Y Grid</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Easting &amp; Northing usually in metres</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 X / Y Grid</div>
+        <div class="gx-body">Easting &amp; Northing usually in metres</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Map Place</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Finds your school accurately on map</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Map Place</div>
+        <div class="gx-body">Finds your school accurately on map</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Coordinate pair &rarr; CRS definition &rarr; Degrees (&deg;) vs. Metres (m) &rarr; Verify CRS before analysis &rarr;
 </div>
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">13.0827&deg;, 80.2707&deg;</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Easting 620000 m, Northing 1445000 m</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Check Every Layer First</div>
+<div class="gx-chips">
+    <div class="gx-chip">13.0827&deg;, 80.2707&deg;</div>
+    <div class="gx-chip">Easting 620000 m, Northing 1445000 m</div>
+    <div class="gx-chip">Check Every Layer First</div>
 </div>
 
 <h3>Coordinate types at a glance</h3>

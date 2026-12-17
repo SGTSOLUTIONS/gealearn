@@ -15,22 +15,22 @@ $topic_10_22 = <<<'HTML'
 <h3>What changes with size</h3>
 <p>On small screens, the map, the panels and the controls all need to shrink or move so that the user can still reach the information.</p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Layout</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Layout</div>
+        <div class="gx-body">
             <p>Stack panels on mobile.</p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Map size</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Map size</div>
+        <div class="gx-body">
             <p>Use vh units, not fixed px.</p>
         </div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Touch</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Touch</div>
+        <div class="gx-body">
             <p>Bigger buttons for fingers.</p>
         </div>
     </div>

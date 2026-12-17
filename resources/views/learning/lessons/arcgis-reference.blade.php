@@ -14,28 +14,28 @@ $topic_15_2 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Moving a Task from QGIS to ArcGIS Pro</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Step 1</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Find the same tool by searching ribbon</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Step 1</div>
+        <div class="gx-body">Find the same tool by searching ribbon</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">Step 2</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Add data from .gdb or shapefile</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Step 2</div>
+        <div class="gx-body">Add data from .gdb or shapefile</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">Step 3</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Run tool from Analysis tab</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Step 3</div>
+        <div class="gx-body">Run tool from Analysis tab</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Step 4</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Build layout: Insert &gt; New Layout</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Step 4</div>
+        <div class="gx-body">Build layout: Insert &gt; New Layout</div>
     </div>
 </div>
-<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+<div class="gx-caption">
     Tool &rarr; Data &rarr; Analysis &rarr; Layout &rarr; Share
 </div>
 

@@ -15,28 +15,28 @@ $topic_10_12 = <<<'HTML'
 <h3>Core Cesium parts</h3>
 <p>Cesium replaces the flat map with a globe, and its main parts handle the widget, the view, the ground and large 3D datasets.</p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Viewer</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Viewer</div>
+        <div class="gx-body">
             <p>The 3D globe widget.</p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Camera</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Camera</div>
+        <div class="gx-body">
             <p>flyTo, lookAt.</p>
         </div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Terrain</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Terrain</div>
+        <div class="gx-body">
             <p>Real elevation.</p>
         </div>
     </div>
-    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">3D Tiles</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c4">
+        <div class="gx-head">3D Tiles</div>
+        <div class="gx-body">
             <p>Buildings, point clouds.</p>
         </div>
     </div>

@@ -1,18 +1,16 @@
-{{-- resources/views/learning/lessons/16-3-convert-csv-to-spatial-data.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 16.3: Convert CSV to Spatial Data
+$topic_16_3 = <<<'HTML'
+<p>A CSV file with longitude and latitude columns can be turned into a point layer.</p>
 
-<p>
-    A CSV file with longitude and latitude columns can be turned into a point layer.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Prepare a CSV with coordinates</li>
-    <li>Add it as a delimited text layer</li>
-    <li>Export the result as a spatial layer</li>
+    <li>Prepare a CSV for mapping</li>
+    <li>Create points from X and Y</li>
+    <li>Save the points as a layer</li>
 </ul>
 
-<h2>Visual Guide: CSV table to point layer</h2>
+<h3>Visual Guide: CSV table to point layer</h3>
 <div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
     <div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; background: #eef4f0; padding: 15px; border-radius: 6px;">
         <div style="font-weight: bold; color: #005a70; margin-bottom: 10px;">CSV table to point layer</div>
@@ -84,34 +82,42 @@
     </div>
 </div>
 
-<h2>Steps</h2>
-<div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">1</div>
-        <div>Prepare the CSV with a header row and numeric longitude and latitude columns (dots as decimals).</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">2</div>
-        <div>Open <strong>Layer > Add Layer > Add Delimited Text Layer</strong>.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">3</div>
-        <div>Choose CSV as the file format and select <strong>Point coordinates</strong>.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">4</div>
-        <div>Set X field = <strong>longitude</strong>, Y field = <strong>latitude</strong> and Geometry CRS = <strong>EPSG:4326</strong>.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">5</div>
-        <div>Click <strong>Add</strong>: the points appear on the map.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">6</div>
-        <div>Make it permanent with right-click > <strong>Export > Save Features As</strong> (GeoPackage or shapefile).</div>
-    </div>
-</div>
+<h3>Turning a table into points</h3>
+<ol>
+    <li>Prepare the CSV with a header row and numeric longitude and latitude columns (dots as decimals).</li>
+    <li>Open Layer &gt; Add Layer &gt; Add Delimited Text Layer.</li>
+    <li>Choose CSV as the file format and select Point coordinates.</li>
+    <li>Set X field = longitude, Y field = latitude and Geometry CRS = EPSG:4326.</li>
+    <li>Click Add: the points appear on the map.</li>
+    <li>Make it permanent with right-click &gt; Export &gt; Save Features As (GeoPackage or shapefile).</li>
+</ol>
 
-<div class="tip">
-    <p style="margin:0"><strong>Quick tip:</strong> Points in the wrong ocean usually mean X and Y are swapped.</p>
+<h3>What the CSV needs</h3>
+<p>The file is a plain table, so a few columns decide how it becomes a map.</p>
+<ul>
+    <li>Header row: Gives each column a clear name.</li>
+    <li>X field: Longitude, in decimal degrees.</li>
+    <li>Y field: Latitude, in decimal degrees.</li>
+    <li>Geometry CRS: EPSG:4326 for GPS coordinates.</li>
+</ul>
+
+<h3>Why points land in the wrong place</h3>
+<p>Most CSV problems come from the order or the format of the numbers.</p>
+<ul>
+    <li>Use dots as decimals and keep the columns numeric, with no text or units.</li>
+    <li>Points in the wrong ocean usually mean X and Y are swapped.</li>
+</ul>
+
+<h3>Saving and extending the table</h3>
+<ul>
+    <li><strong>Temporary layer:</strong> A delimited text layer is only a view of the file. Export it to GeoPackage or shapefile to keep the points.</li>
+    <li><strong>Other coordinate columns:</strong> If the CSV holds projected coordinates, choose that CRS instead of EPSG:4326. Check the units before you load.</li>
+    <li><strong>Next steps:</strong> Once the points exist, they can be joined to wards or buffered. This is how survey lists become analysis.</li>
+</ul>
+
+<div class="tip" style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Points in the wrong ocean usually mean X and Y are swapped.</p>
 </div>
+HTML;
+echo $topic_16_3;
+?>

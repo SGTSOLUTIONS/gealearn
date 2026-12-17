@@ -11,24 +11,24 @@
 </ul>
 
 <h3>Visual Guide: Unsupervised Clustering</h3>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 30%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 8px; font-weight: bold;">Unlabelled Pixels</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">Raw spectral data with no class labels</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Unlabelled Pixels</div>
+        <div class="gx-body">Raw spectral data with no class labels</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 30%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 8px; font-weight: bold;">Algorithm (K-means)</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">Groups similar pixels into clusters</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Algorithm (K-means)</div>
+        <div class="gx-body">Groups similar pixels into clusters</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 30%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 8px; font-weight: bold;">Analyst Names Clusters</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">Cluster 1 = water? Cluster 2 = forest?</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Analyst Names Clusters</div>
+        <div class="gx-body">Cluster 1 = water? Cluster 2 = forest?</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; No Samples &rarr; Grouping &rarr; Interpretation &rarr;
 </div>
 

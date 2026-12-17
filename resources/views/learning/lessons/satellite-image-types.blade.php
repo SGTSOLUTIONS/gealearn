@@ -14,42 +14,42 @@ $topic_6_6 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Five Satellite Image Types</h3>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 18%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Panchromatic</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">1 broad band, grey tones, sharpest spatial detail</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Panchromatic</div>
+        <div class="gx-body">1 broad band, grey tones, sharpest spatial detail</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Multispectral</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">4&ndash;13 bands across visible &amp; IR (e.g., Sentinel-2)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Multispectral</div>
+        <div class="gx-body">4&ndash;13 bands across visible &amp; IR (e.g., Sentinel-2)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Hyperspectral</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">100s of narrow continuous bands (e.g., EnMAP)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Hyperspectral</div>
+        <div class="gx-body">100s of narrow continuous bands (e.g., EnMAP)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Radar (SAR)</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Microwaves; penetrates clouds &amp; works at night</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Radar (SAR)</div>
+        <div class="gx-body">Microwaves; penetrates clouds &amp; works at night</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Thermal</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Measures emitted heat, fires &amp; urban warmth</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Thermal</div>
+        <div class="gx-body">Measures emitted heat, fires &amp; urban warmth</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Fine detail &rarr; Land mapping &rarr; Material ID &rarr; All-weather SAR &rarr; Heat detection &rarr;
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Landsat Pan / TIRS</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Sentinel-1 (SAR)</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Sentinel-2 (Multispectral)</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Pan-Sharpening Merge</div>
+<div class="gx-chips">
+    <div class="gx-chip">Landsat Pan / TIRS</div>
+    <div class="gx-chip">Sentinel-1 (SAR)</div>
+    <div class="gx-chip">Sentinel-2 (Multispectral)</div>
+    <div class="gx-chip">Pan-Sharpening Merge</div>
 </div>
 
 <h3>Choosing a type</h3>

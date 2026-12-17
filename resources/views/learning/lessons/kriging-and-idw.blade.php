@@ -14,41 +14,41 @@ $topic_7_5 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: IDW Weighting vs. Kriging</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Sample d=1</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Val 10 &rarr; w = 0.73 (strongest pull)</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Sample d=1</div>
+        <div class="gx-body">Val 10 &rarr; w = 0.73 (strongest pull)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">+</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Sample d=2</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Val 20 &rarr; w = 0.18 (power p = 2)</div>
+    <div class="gx-arrow">+</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Sample d=2</div>
+        <div class="gx-body">Val 20 &rarr; w = 0.18 (power p = 2)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">+</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Sample d=3</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Val 30 &rarr; w = 0.08 (1 / d&sup2;)</div>
+    <div class="gx-arrow">+</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Sample d=3</div>
+        <div class="gx-body">Val 30 &rarr; w = 0.08 (1 / d&sup2;)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 IDW Est.</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">0.73&times;10 + 0.18&times;20 + 0.08&times;30 = 13.5</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 IDW Est.</div>
+        <div class="gx-body">0.73&times;10 + 0.18&times;20 + 0.08&times;30 = 13.5</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Kriging</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Variogram weights + error map</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Kriging</div>
+        <div class="gx-body">Variogram weights + error map</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Weight = (1/d&sup2;) / &Sigma;(1/d&sup2;) &rarr; Higher power = more local &rarr; Kriging adds variance map &rarr;
 </div>
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">IDW Bull's-Eye Risk</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Bounded Within Min/Max</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Kriging Handles Clustering</div>
+<div class="gx-chips">
+    <div class="gx-chip">IDW Bull's-Eye Risk</div>
+    <div class="gx-chip">Bounded Within Min/Max</div>
+    <div class="gx-chip">Kriging Handles Clustering</div>
 </div>
 
 <h3>IDW or kriging?</h3>

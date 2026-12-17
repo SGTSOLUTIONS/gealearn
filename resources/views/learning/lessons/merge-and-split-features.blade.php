@@ -11,18 +11,18 @@
 </ul>
 
 <h3>Merge and split tools</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#282A35; color:white; padding:10px; font-weight:bold;">Merge Vector Layers</div>
-        <div style="padding:15px; font-size:14px;">Vector &gt; Data Management Tools. Stacks several layers of the same type into one.</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Merge Vector Layers</div>
+        <div class="gx-body">Vector &gt; Data Management Tools. Stacks several layers of the same type into one.</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#04AA6D; color:white; padding:10px; font-weight:bold;">Merge Selected Features</div>
-        <div style="padding:15px; font-size:14px;">Edit &gt; Edit Geometry. Joins features inside one layer.</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Merge Selected Features</div>
+        <div class="gx-body">Edit &gt; Edit Geometry. Joins features inside one layer.</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#2196F3; color:white; padding:10px; font-weight:bold;">Split Features</div>
-        <div style="padding:15px; font-size:14px;">Edit &gt; Edit Geometry. With editing on, draw a line across the feature.</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Split Features</div>
+        <div class="gx-body">Edit &gt; Edit Geometry. With editing on, draw a line across the feature.</div>
     </div>
 </div>
 

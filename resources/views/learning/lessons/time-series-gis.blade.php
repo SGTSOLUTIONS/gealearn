@@ -15,25 +15,25 @@ $topic_7_15 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Time Storage &amp; QGIS Temporal Controller</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Per-Date Layer</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Separate layer or raster per date</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Per-Date Layer</div>
+        <div class="gx-body">Separate layer or raster per date</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">or</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Date Field</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Dates stored in attribute column</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Date Field</div>
+        <div class="gx-body">Dates stored in attribute column</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Controller</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">View &rarr; Panels &rarr; Temporal Controller</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Controller</div>
+        <div class="gx-body">View &rarr; Panels &rarr; Temporal Controller</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Stay Consistent</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Same CRS, extent &amp; resolution</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Stay Consistent</div>
+        <div class="gx-body">Same CRS, extent &amp; resolution</div>
     </div>
 </div>
 <div style="margin: 15px 0; padding: 10px 14px; background: #f4f7fa; border-left: 4px solid #04AA6D; border-radius: 4px; font-family: monospace; font-size: 13px;">

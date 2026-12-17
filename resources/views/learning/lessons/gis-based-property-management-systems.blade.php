@@ -15,28 +15,31 @@ $topic_13_19 = <<<'HTML'
 <h3>System components</h3>
 <p>A complete property system connects people, data, and software in one workflow.</p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Database</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Database</div>
+        <div class="gx-body">
             <p>Stores property records.</p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Web map</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Web map</div>
+        <div class="gx-body">
             <p>The user interface.</p>
         </div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Workflow</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Workflow</div>
+        <div class="gx-body">
             <p>How staff update data.</p>
         </div>
     </div>
-    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">Security</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Security</div>
+        <div class="gx-body">
             <p>Roles and access control.</p>
         </div>
     </div>

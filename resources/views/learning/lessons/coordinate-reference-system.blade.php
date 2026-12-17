@@ -23,8 +23,8 @@
 </p>
 
 <div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 40%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Input + Mask</strong>
+    <div class="gx-card gx-c1">
+        <strong class="gx-head">Input + Mask</strong>
         <div style="height: 80px; position: relative; background: #f9f9f9; margin-top: 8px; border-radius: 4px;">
             <div style="position: absolute; top: 0; left: 0; width: 50%; height: 100%; background: #c8e6c9; border-right: 1px solid #ccc;"></div>
             <div style="position: absolute; top: 0; left: 50%; width: 50%; height: 100%; background: #ffe0b2; border-left: 1px solid #ccc;"></div>
@@ -32,8 +32,8 @@
         </div>
     </div>
     <div style="width: 15%; font-size: 20px; color: #FF9800; font-weight: bold;">Clip<br>&rarr;</div>
-    <div style="width: 40%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Output: Inside Mask Only</strong>
+    <div class="gx-card gx-c2">
+        <strong class="gx-head">Output: Inside Mask Only</strong>
         <div style="height: 80px; position: relative; background: #f9f9f9; margin-top: 8px; border-radius: 4px;">
             <div style="position: absolute; top: 15px; left: 20px; width: 30%; height: 60%; background: #c8e6c9; border-right: 1px solid #ccc;"></div>
             <div style="position: absolute; top: 15px; left: 50%; width: 30%; height: 60%; background: #ffe0b2; border-left: 1px solid #ccc;"></div>
@@ -52,18 +52,18 @@
 </p>
 
 <div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 40%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Layer A + Layer B</strong>
+    <div class="gx-card gx-c1">
+        <strong class="gx-head">Layer A + Layer B</strong>
         <div style="height: 80px; position: relative; background: #f9f9f9; margin-top: 8px; border-radius: 4px;">
             <div style="position: absolute; top: 5px; left: 5px; width: 40px; height: 60px; background: #c8e6c9; border: 1px solid #04AA6D;"></div>
             <div style="position: absolute; top: 20px; left: 30px; width: 40px; height: 60px; background: #ffe0b2; border: 1px solid #FF9800;"></div>
         </div>
     </div>
     <div style="width: 15%; font-size: 20px; color: #FF9800; font-weight: bold;">Intersect<br>&rarr;</div>
-    <div style="width: 40%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Output: Overlap Only</strong>
-        <div style="height: 80px; position: relative; background: #f9f9f9; margin-top: 8px; border-radius: 4px;">
-            <div style="position: absolute; top: 20px; left: 30px; width: 15px; height: 45px; background: #dcedc8; border: 1px solid #4caf50; display: flex; align-items: center; justify-content: center; font-size: 9px;">A+B</div>
+    <div class="gx-card gx-c2">
+        <strong class="gx-head">Output: Overlap Only</strong>
+        <div class="gx-chips">
+            <div class="gx-chip">A+B</div>
         </div>
     </div>
 </div>
@@ -79,16 +79,16 @@
 </p>
 
 <div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 40%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Layer A + Layer B</strong>
+    <div class="gx-card gx-c1">
+        <strong class="gx-head">Layer A + Layer B</strong>
         <div style="height: 80px; position: relative; background: #f9f9f9; margin-top: 8px; border-radius: 4px;">
             <div style="position: absolute; top: 5px; left: 5px; width: 40px; height: 60px; background: #c8e6c9; border: 1px solid #04AA6D;"></div>
             <div style="position: absolute; top: 20px; left: 30px; width: 40px; height: 60px; background: #ffe0b2; border: 1px solid #FF9800;"></div>
         </div>
     </div>
     <div style="width: 15%; font-size: 20px; color: #FF9800; font-weight: bold;">Union<br>&rarr;</div>
-    <div style="width: 40%; border: 1px solid #ccc; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #282A35;">Output: All Areas Split</strong>
+    <div class="gx-card gx-c2">
+        <strong class="gx-head">Output: All Areas Split</strong>
         <div style="height: 80px; position: relative; background: #f9f9f9; margin-top: 8px; border-radius: 4px;">
             <div style="position: absolute; top: 5px; left: 5px; width: 25px; height: 30px; background: #c8e6c9; border: 1px solid #04AA6D;"></div>
             <div style="position: absolute; top: 5px; left: 30px; width: 15px; height: 30px; background: #dcedc8; border: 1px solid #4caf50;"></div>

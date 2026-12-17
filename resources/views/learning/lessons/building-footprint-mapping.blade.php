@@ -15,28 +15,31 @@ $topic_13_13 = <<<'HTML'
 <h3>Footprint properties</h3>
 <p>A good building footprint is simple, accurate, and linked to the right record.</p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Outline</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Outline</div>
+        <div class="gx-body">
             <p>The 2D shape of the building.</p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Height</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Height</div>
+        <div class="gx-body">
             <p>Often stored as an attribute.</p>
         </div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Use type</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Use type</div>
+        <div class="gx-body">
             <p>Residential, commercial.</p>
         </div>
     </div>
-    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">Address</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Address</div>
+        <div class="gx-body">
             <p>Links the map to records.</p>
         </div>
     </div>

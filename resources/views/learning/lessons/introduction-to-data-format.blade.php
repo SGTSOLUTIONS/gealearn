@@ -11,28 +11,28 @@
 </ul>
 
 <h3>Spatial data families</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0; font-size: 13px">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Vector</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Vector</div>
+        <div class="gx-body">
             <p><code>.shp, .geojson, .gpkg, .kml / .kmz</code><br>Points, lines and polygons.</p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Raster</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Raster</div>
+        <div class="gx-body">
             <p><code>.tif (GeoTIFF), DEM, imagery</code><br>A grid of cells.</p>
         </div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Tabular</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Tabular</div>
+        <div class="gx-body">
             <p><code>.csv, .xlsx</code><br>Rows and columns; x and y columns make points.</p>
         </div>
     </div>
-    <div style="border:1px solid #6d28d9; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#6d28d9; color:white; padding:12px; font-weight:bold; text-align:center;">CAD</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c4">
+        <div class="gx-head">CAD</div>
+        <div class="gx-body">
             <p><code>.dxf, .dwg</code><br>Drawing layers; needs a CRS.</p>
         </div>
     </div>

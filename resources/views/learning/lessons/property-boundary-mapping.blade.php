@@ -15,28 +15,31 @@ $topic_13_3 = <<<'HTML'
 <h3>Sources of a boundary</h3>
 <p>Good boundary mapping compares several kinds of evidence before a line is accepted.</p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Survey</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Survey</div>
+        <div class="gx-body">
             <p>Measured corner positions.</p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Deeds</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Deeds</div>
+        <div class="gx-body">
             <p>Written description of the land.</p>
         </div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Village maps</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Village maps</div>
+        <div class="gx-body">
             <p>Earlier mapped boundaries.</p>
         </div>
     </div>
-    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">Field marks</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Field marks</div>
+        <div class="gx-body">
             <p>Stones and pins on site.</p>
         </div>
     </div>

@@ -29,15 +29,15 @@
             });
         </div>
     </div>
-    <div style="width: 45%; display: flex; flex-direction: column; gap: 8px; font-size: 11px;">
-        <div style="border: 2px solid #282A35; border-radius: 6px; padding: 6px; background: #fff; text-align: center;">
-            <strong>Entity</strong><br><span style="font-size: 10px; color: #666;">easy, high-level</span>
+    <div class="gx-flow">
+        <div class="gx-card gx-c1">
+            <strong class="gx-head">Entity</strong><br><span style="font-size: 10px; color: #666;">easy, high-level</span>
         </div>
-        <div style="border: 2px solid #04AA6D; border-radius: 6px; padding: 6px; background: #fff; text-align: center;">
-            <strong>Primitive</strong><br><span style="font-size: 10px; color: #666;">fast, low-level</span>
+        <div class="gx-card gx-c2">
+            <strong class="gx-head">Primitive</strong><br><span style="font-size: 10px; color: #666;">fast, low-level</span>
         </div>
-        <div style="border: 2px solid #2196F3; border-radius: 6px; padding: 6px; background: #fff; text-align: center;">
-            <strong>3D Tiles</strong><br><span style="font-size: 10px; color: #666;">many models</span>
+        <div class="gx-card gx-c3">
+            <strong class="gx-head">3D Tiles</strong><br><span style="font-size: 10px; color: #666;">many models</span>
         </div>
     </div>
 </div>

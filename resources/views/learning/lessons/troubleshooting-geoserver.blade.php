@@ -14,28 +14,28 @@ $topic_11_18 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Troubleshooting Flow</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #1565C0; color: #fff; padding: 6px; font-weight: bold;">1 Reproduce</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Same request, same error</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Reproduce</div>
+        <div class="gx-body">Same request, same error</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">2 Check Preview</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Layer Preview works?</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Check Preview</div>
+        <div class="gx-body">Layer Preview works?</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">3 Read Logs</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Find the exception</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Read Logs</div>
+        <div class="gx-body">Find the exception</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">4 Fix &amp; Test</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Apply and re-check</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Fix &amp; Test</div>
+        <div class="gx-body">Apply and re-check</div>
     </div>
 </div>
-<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+<div class="gx-caption">
     Reproduce &rarr; Preview &rarr; Logs &rarr; Fix
 </div>
 

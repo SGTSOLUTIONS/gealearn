@@ -12,37 +12,37 @@
 </ul>
 
 <h2>Visual Guide: The Data Management Workflow</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; text-align: center; margin: 30px 0; font-size: 13px;">
-    <div style="width: 18%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 8px; font-weight: bold;">1 Formats</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Formats</div>
         <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.4;">
             4.1 Data formats<br>4.2 Shapefile<br>4.3 GeoJSON<br>4.4 KML / KMZ<br>4.5 GeoPackage
         </div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 8px; font-weight: bold;">2 Sources</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Sources</div>
         <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.4;">
             4.6 CSV / Excel<br>4.7 GeoTIFF<br>4.8 DEM<br>4.9 CAD data
         </div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 8px; font-weight: bold;">3 Move</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Move</div>
         <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.4;">
             4.10 Import / Export<br>4.11 Conversion
         </div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
-        <div style="background: #9C27B0; color: #fff; padding: 8px; font-weight: bold;">4 Fix</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Fix</div>
         <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.4;">
             4.12 Cleaning<br>4.13 Attribute editing
         </div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 8px; font-weight: bold;">5 Verify</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Verify</div>
         <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.4;">
             4.14 Validation<br>4.15 Topology<br>4.16 Data quality
         </div>

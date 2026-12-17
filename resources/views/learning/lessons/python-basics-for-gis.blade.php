@@ -35,28 +35,28 @@
     The choice depends on the type of work you want to perform.
 </p>
 
-<div style="display: flex; align-items: center; justify-content: space-between; margin: 20px 0;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; text-align: center;">
-        <div style="background: #282A35; color: #fff; padding: 8px; font-size: 13px; font-weight: bold;">QGIS Python Console</div>
-        <div style="padding: 12px; font-size: 12px;">Run Python commands directly inside QGIS to access projects,
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">QGIS Python Console</div>
+        <div class="gx-body">Run Python commands directly inside QGIS to access projects,
             layers and geographic features.</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; text-align: center;">
-        <div style="background: #04AA6D; color: #fff; padding: 8px; font-size: 13px; font-weight: bold;">VS Code / IDLE</div>
-        <div style="padding: 12px; font-size: 12px;">Write, edit and run Python scripts in a code editor.
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">VS Code / IDLE</div>
+        <div class="gx-body">Write, edit and run Python scripts in a code editor.
             Suitable for developing and organising larger programs.</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; text-align: center;">
-        <div style="background: #2196F3; color: #fff; padding: 8px; font-size: 13px; font-weight: bold;">Jupyter Notebook</div>
-        <div style="padding: 12px; font-size: 12px;">Write and execute code in separate cells. Useful for
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Jupyter Notebook</div>
+        <div class="gx-body">Write and execute code in separate cells. Useful for
             experiments, data analysis and visualising results.</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #FF9800; border-radius: 6px; text-align: center;">
-        <div style="background: #FF9800; color: #fff; padding: 8px; font-size: 13px; font-weight: bold;">Command Line</div>
-        <div style="padding: 12px; font-size: 12px;">Execute Python scripts through a terminal or command prompt.
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Command Line</div>
+        <div class="gx-body">Execute Python scripts through a terminal or command prompt.
             Useful for running scripts and automating tasks.</div>
     </div>
 </div>

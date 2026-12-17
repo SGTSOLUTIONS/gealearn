@@ -14,28 +14,28 @@ $topic_11_1 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: From Data to Clients</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #1565C0; color: #fff; padding: 6px; font-weight: bold;">Data</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">PostGIS, GPKG, GeoTIFF</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Data</div>
+        <div class="gx-body">PostGIS, GPKG, GeoTIFF</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">GeoServer</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Stores, layers, styles</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">GeoServer</div>
+        <div class="gx-body">Stores, layers, styles</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">Services</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">WMS, WFS, WCS, WMTS</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Services</div>
+        <div class="gx-body">WMS, WFS, WCS, WMTS</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Clients</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">OpenLayers, QGIS</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Clients</div>
+        <div class="gx-body">OpenLayers, QGIS</div>
     </div>
 </div>
-<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+<div class="gx-caption">
     Data &rarr; GeoServer &rarr; Services &rarr; Clients
 </div>
 

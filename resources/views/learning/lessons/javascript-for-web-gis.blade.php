@@ -15,28 +15,28 @@ $topic_10_6 = <<<'HTML'
 <h3>JavaScript you will use most</h3>
 <p>A handful of language features cover most Web GIS work: storing values, working on lists and loading data asynchronously.</p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">const / let</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">const / let</div>
+        <div class="gx-body">
             <p>Variables.</p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">filter / map</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">filter / map</div>
+        <div class="gx-body">
             <p>Work on arrays.</p>
         </div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">getElementById</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c3">
+        <div class="gx-head">getElementById</div>
+        <div class="gx-body">
             <p>Find page elements.</p>
         </div>
     </div>
-    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">fetch / then</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c4">
+        <div class="gx-head">fetch / then</div>
+        <div class="gx-body">
             <p>Load data asynchronously.</p>
         </div>
     </div>

@@ -530,63 +530,34 @@ except OSError as error:
     saved repeatedly. Python makes these tasks easier by combining
     file operations with libraries such as GeoPandas.
 </p>
-
-<div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px; margin:20px 0; background:#f8fafc;">
-
-    <div style="text-align:center; font-weight:bold; color:#293548; margin-bottom:15px;">
-        GIS File Processing Workflow
+<h3>Visual Guide: GIS File Processing Workflow</h3>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Input Files</div>
+        <div class="gx-body">Shapefile, CSV and JSON</div>
     </div>
-
-    <div style="display:flex; flex-direction:column; align-items:center; gap:8px; font-size:13px;">
-
-        <div style="background:#dbeafe; border:1px solid #3182ce; border-radius:6px; padding:12px; width:85%; text-align:center;">
-            <strong>1. Input Files</strong><br>
-            <span>Shapefile, CSV and JSON</span>
-        </div>
-
-        <div style="font-size:20px; color:#64748b;">↓</div>
-
-        <div style="background:#e0f2fe; border:1px solid #0284c7; border-radius:6px; padding:12px; width:85%; text-align:center;">
-            <strong>2. Read Data</strong><br>
-            <span>open(), read(), read_file()</span>
-        </div>
-
-        <div style="font-size:20px; color:#64748b;">↓</div>
-
-        <div style="background:#fef3c7; border:1px solid #d97706; border-radius:6px; padding:12px; width:85%; text-align:center;">
-            <strong>3. Process Data</strong><br>
-            <span>Filter features and analyse attributes</span>
-        </div>
-
-        <div style="font-size:20px; color:#64748b;">↓</div>
-
-        <div style="background:#dcfce7; border:1px solid #16a34a; border-radius:6px; padding:12px; width:85%; text-align:center;">
-            <strong>4. Save Results</strong><br>
-            <span>write(), to_file(), csv.writer()</span>
-        </div>
-
-        <div style="font-size:20px; color:#64748b;">↓</div>
-
-        <div style="background:#ede9fe; border:1px solid #7c3aed; border-radius:6px; padding:12px; width:85%; text-align:center;">
-            <strong>5. Output Files</strong><br>
-            <span>Processed GIS datasets and reports</span>
-        </div>
-
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Read Data</div>
+        <div class="gx-body">open(), read(), read_file()</div>
+    </div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Process Data</div>
+        <div class="gx-body">Filter features and analyse attributes</div>
+    </div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Save Results</div>
+        <div class="gx-body">write(), to_file(), csv.writer()</div>
+    </div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Output Files</div>
+        <div class="gx-body">Processed GIS datasets and reports</div>
     </div>
 </div>
-
-<p>
-    This workflow demonstrates how Python reads input files,
-    processes geographic information and saves the results
-    for further analysis or use in GIS applications.
-</p>
-
-
+<p>This workflow demonstrates how Python reads input files, processes geographic information and saves the results for further analysis or use in GIS applications.</p>
 <div class="tip">
-    <p style="margin:0">
-        <strong>Practical tip:</strong>
-        Always verify the input file path, coordinate reference system
-        and output location before running a GIS processing script.
-        Keep a backup of important source datasets.
-    </p>
+    <p style="margin:0"><strong>Practical tip:</strong> Always verify the input file path, coordinate reference system and output location before running a GIS processing script. Keep a backup of important source datasets.</p>
 </div>

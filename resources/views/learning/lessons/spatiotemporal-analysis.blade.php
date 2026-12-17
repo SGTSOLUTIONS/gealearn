@@ -15,25 +15,25 @@ $topic_7_16 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Space-Time Approaches</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Trajectories</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Timestamped paths &amp; movement</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Trajectories</div>
+        <div class="gx-body">Timestamped paths &amp; movement</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">+</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Space-Time Cube</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Time steps stacked per spatial cell</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Space-Time Cube</div>
+        <div class="gx-body">Time steps stacked per spatial cell</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">+</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Hot Spots</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Clusters appearing or fading over time</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Hot Spots</div>
+        <div class="gx-body">Clusters appearing or fading over time</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Time Step</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Pick hour, day, or month bin first</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Time Step</div>
+        <div class="gx-body">Pick hour, day, or month bin first</div>
     </div>
 </div>
 

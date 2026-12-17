@@ -12,41 +12,41 @@ $crs_9 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: UTM Parameters &amp; Zone Calculation</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 60 Zones (6&deg;)</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">80&deg;S to 84&deg;N; scale 0.9996</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 60 Zones (6&deg;)</div>
+        <div class="gx-body">80&deg;S to 84&deg;N; scale 0.9996</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 False Easting</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">500,000 m on central meridian</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 False Easting</div>
+        <div class="gx-body">500,000 m on central meridian</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 False Northing</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">0 m North; 10,000,000 m South</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 False Northing</div>
+        <div class="gx-body">0 m North; 10,000,000 m South</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Zone Formula</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">floor((Lon + 180) / 6) + 1</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Zone Formula</div>
+        <div class="gx-body">floor((Lon + 180) / 6) + 1</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Chennai 44N</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">80.27&deg;E &rarr; Zone 44N (EPSG:32644)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Chennai 44N</div>
+        <div class="gx-body">80.27&deg;E &rarr; Zone 44N (EPSG:32644)</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Numbered 1&ndash;60 east from 180&deg;W &rarr; Central meridian = (6 &times; Zone) &minus; 183 &rarr; 326xx North / 327xx South &rarr;
 </div>
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Polar Regions: UPS</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">False Easting Prevents Negative X</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">EPSG:32644 (Chennai 80.27&deg;E)</div>
+<div class="gx-chips">
+    <div class="gx-chip">Polar Regions: UPS</div>
+    <div class="gx-chip">False Easting Prevents Negative X</div>
+    <div class="gx-chip">EPSG:32644 (Chennai 80.27&deg;E)</div>
 </div>
 
 <h3>UTM specifications</h3>

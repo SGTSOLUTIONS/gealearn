@@ -14,41 +14,41 @@ $topic_7_2 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Point Patterns &amp; Cluster Tests</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Clustered</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">NN ratio below 1: points group together</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Clustered</div>
+        <div class="gx-body">NN ratio below 1: points group together</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&harr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Random</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">NN ratio about 1: no spatial pattern</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Random</div>
+        <div class="gx-body">NN ratio about 1: no spatial pattern</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&harr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Dispersed</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">NN ratio above 1: evenly spaced</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Dispersed</div>
+        <div class="gx-body">NN ratio above 1: evenly spaced</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Moran's I</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Similar values cluster (+), 0 random, (&minus;) dispersed</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Moran's I</div>
+        <div class="gx-body">Similar values cluster (+), 0 random, (&minus;) dispersed</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Hot Spot Gi*</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Significant high/low value clusters</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Hot Spot Gi*</div>
+        <div class="gx-body">Significant high/low value clusters</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Observed / expected distance &rarr; Spatial autocorrelation &rarr; Statistical significance &rarr;
 </div>
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Heat Map = Concentration Only</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">QGIS: Nearest Neighbour &amp; Heatmap</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Plugins / Python (PySAL) / ArcGIS Pro</div>
+<div class="gx-chips">
+    <div class="gx-chip">Heat Map = Concentration Only</div>
+    <div class="gx-chip">QGIS: Nearest Neighbour &amp; Heatmap</div>
+    <div class="gx-chip">Plugins / Python (PySAL) / ArcGIS Pro</div>
 </div>
 
 <h3>Three common tests</h3>

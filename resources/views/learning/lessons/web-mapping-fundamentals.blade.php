@@ -16,36 +16,36 @@ $topic_10_3 = <<<'HTML'
 <p>Most web maps combine a tile base map with a vector overlay of your own data, all shown in the Web Mercator projection.</p>
 
 <!-- 2x2 Grid matching your 4-color image -->
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:15px; margin:20px 0;">
+<div class="gx-flow">
     
     <!-- Blue Card -->
-    <div style="border:1px solid #245b83; border-radius:4px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:8px 12px; font-weight:bold; text-align:center; font-size:14px;">Tiles</div>
-        <div style="padding:12px; text-align:left; font-size:14px; color:#333;">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Tiles</div>
+        <div class="gx-body">
             <p style="margin:0;">Small images, cached for speed.</p>
         </div>
     </div>
 
     <!-- Green Card -->
-    <div style="border:1px solid #198754; border-radius:4px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:8px 12px; font-weight:bold; text-align:center; font-size:14px;">Zoom levels</div>
-        <div style="padding:12px; text-align:left; font-size:14px; color:#333;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Zoom levels</div>
+        <div class="gx-body">
             <p style="margin:0;">0 (world) to about 20.</p>
         </div>
     </div>
 
     <!-- Purple Card -->
-    <div style="border:1px solid #7c3aed; border-radius:4px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#7c3aed; color:white; padding:8px 12px; font-weight:bold; text-align:center; font-size:14px;">Web Mercator</div>
-        <div style="padding:12px; text-align:left; font-size:14px; color:#333;">
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Web Mercator</div>
+        <div class="gx-body">
             <p style="margin:0;">EPSG:3857, the web standard.</p>
         </div>
     </div>
 
     <!-- Orange Card -->
-    <div style="border:1px solid #ea580c; border-radius:4px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#ea580c; color:white; padding:8px 12px; font-weight:bold; text-align:center; font-size:14px;">Raster / vector</div>
-        <div style="padding:12px; text-align:left; font-size:14px; color:#333;">
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Raster / vector</div>
+        <div class="gx-body">
             <p style="margin:0;">Images or drawn shapes.</p>
         </div>
     </div>

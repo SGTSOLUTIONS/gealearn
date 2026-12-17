@@ -33,11 +33,11 @@
 
 <h2>Common Python Libraries Used in GIS</h2>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:15px; margin:15px 0;">
+<div class="gx-flow">
 
     <!-- GeoPandas -->
-    <div style="border:2px solid #343744; border-radius:7px; overflow:hidden; background:white;">
-        <div style="background:#343744; color:white; text-align:center; padding:8px; font-size:14px; font-weight:bold;">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">
             1 GeoPandas
         </div>
         <div style="padding:10px; text-align:center; font-size:13px; line-height:1.5;">
@@ -47,8 +47,8 @@
     </div>
 
     <!-- Shapely -->
-    <div style="border:2px solid #00ad75; border-radius:7px; overflow:hidden; background:white;">
-        <div style="background:#00ad75; color:white; text-align:center; padding:8px; font-size:14px; font-weight:bold;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">
             2 Shapely
         </div>
         <div style="padding:10px; text-align:center; font-size:13px; line-height:1.5;">
@@ -58,8 +58,8 @@
     </div>
 
     <!-- Rasterio -->
-    <div style="border:2px solid #2196f3; border-radius:7px; overflow:hidden; background:white;">
-        <div style="background:#2196f3; color:white; text-align:center; padding:8px; font-size:14px; font-weight:bold;">
+    <div class="gx-card gx-c3">
+        <div class="gx-head">
             3 Rasterio
         </div>
         <div style="padding:10px; text-align:center; font-size:13px; line-height:1.5;">
@@ -69,8 +69,8 @@
     </div>
 
     <!-- NumPy -->
-    <div style="border:2px solid #a020b0; border-radius:7px; overflow:hidden; background:white;">
-        <div style="background:#a020b0; color:white; text-align:center; padding:8px; font-size:14px; font-weight:bold;">
+    <div class="gx-card gx-c4">
+        <div class="gx-head">
             4 NumPy
         </div>
         <div style="padding:10px; text-align:center; font-size:13px; line-height:1.5;">

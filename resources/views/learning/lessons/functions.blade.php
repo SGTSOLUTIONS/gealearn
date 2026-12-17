@@ -346,25 +346,25 @@ roads.to_file("output/checked_roads.gpkg", driver="GPKG")</code></pre>
     analysis and data management.
 </p>
 
-<div style="background:#eef4f0; border:1px solid #cbd8d2; border-radius:8px; padding:16px; margin:18px 0; text-align:center;">
+<div class="gx-flow gx-stack">
 
-    <div style="background:#dce9f5; border:1px solid #7da8ce; border-radius:6px; padding:12px; margin-bottom:10px;">
-        <strong>Input GIS Data</strong>
-        <div style="font-size:12px;">Roads, land parcels and administrative boundaries</div>
+    <div class="gx-card gx-c1">
+        <strong class="gx-head">Input GIS Data</strong>
+        <div class="gx-body">Roads, land parcels and administrative boundaries</div>
     </div>
 
-    <div style="font-size:22px; color:#64748b;">↓</div>
+    <div class="gx-arrow">↓</div>
 
-    <div style="background:#e0f0e5; border:1px solid #75ae87; border-radius:6px; padding:12px; margin-bottom:10px;">
-        <strong>Reusable Python Functions</strong>
-        <div style="font-size:12px;">Calculate area · Create buffers · Measure length · Check attributes</div>
+    <div class="gx-card gx-c2">
+        <strong class="gx-head">Reusable Python Functions</strong>
+        <div class="gx-body">Calculate area · Create buffers · Measure length · Check attributes</div>
     </div>
 
-    <div style="font-size:22px; color:#64748b;">↓</div>
+    <div class="gx-arrow">↓</div>
 
-    <div style="background:#fff0d7; border:1px solid #d9ad5c; border-radius:6px; padding:12px;">
-        <strong>Processed GIS Data</strong>
-        <div style="font-size:12px;">Updated attribute tables and spatial datasets</div>
+    <div class="gx-card gx-c3">
+        <strong class="gx-head">Processed GIS Data</strong>
+        <div class="gx-body">Updated attribute tables and spatial datasets</div>
     </div>
 
 </div>

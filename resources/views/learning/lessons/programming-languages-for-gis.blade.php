@@ -109,27 +109,27 @@
 
 <div style="border: 1px solid #dbe2ea; border-radius: 8px; padding: 18px; margin: 18px 0; background: #f8fafc;">
 
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px;">
-        <div style="flex: 1; min-width: 150px; padding: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px;">
-            <strong style="color: #1e293b;">1. Store data</strong>
-            <p style="font-size: 13px; margin: 6px 0 0;">SQL stores district boundaries and population records.</p>
+    <div class="gx-flow">
+        <div class="gx-card gx-c1">
+            <strong class="gx-head">1. Store data</strong>
+            <p class="gx-body">SQL stores district boundaries and population records.</p>
         </div>
-        <div style="font-size: 20px; color: #64748b;">→</div>
-        <div style="flex: 1; min-width: 150px; padding: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px;">
-            <strong style="color: #1e293b;">2. Analyse data</strong>
-            <p style="font-size: 13px; margin: 6px 0 0;">Python calculates population density and processes spatial data.</p>
+        <div class="gx-arrow">→</div>
+        <div class="gx-card gx-c2">
+            <strong class="gx-head">2. Analyse data</strong>
+            <p class="gx-body">Python calculates population density and processes spatial data.</p>
         </div>
     </div>
 
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
-        <div style="flex: 1; min-width: 150px; padding: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px;">
-            <strong style="color: #1e293b;">3. Display results</strong>
-            <p style="font-size: 13px; margin: 6px 0 0;">JavaScript displays the results on an interactive web map.</p>
+    <div class="gx-flow">
+        <div class="gx-card gx-c1">
+            <strong class="gx-head">3. Display results</strong>
+            <p class="gx-body">JavaScript displays the results on an interactive web map.</p>
         </div>
-        <div style="font-size: 20px; color: #64748b;">→</div>
-        <div style="flex: 1; min-width: 150px; padding: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px;">
-            <strong style="color: #1e293b;">4. Explore results</strong>
-            <p style="font-size: 13px; margin: 6px 0 0;">Users view district information and interact with the map.</p>
+        <div class="gx-arrow">→</div>
+        <div class="gx-card gx-c2">
+            <strong class="gx-head">4. Explore results</strong>
+            <p class="gx-body">Users view district information and interact with the map.</p>
         </div>
     </div>
 

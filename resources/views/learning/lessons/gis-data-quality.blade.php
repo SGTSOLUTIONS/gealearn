@@ -53,24 +53,24 @@
     </div>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 20px; font-size: 11px;">
-    <div style="width: 32%; border: 2px solid #282A35; border-radius: 6px; padding: 8px; background: #fff;">
-        <strong>Positional accuracy</strong><br>In the right place?
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <strong class="gx-head">Positional accuracy</strong><br>In the right place?
     </div>
-    <div style="width: 32%; border: 2px solid #04AA6D; border-radius: 6px; padding: 8px; background: #fff;">
-        <strong>Attribute accuracy</strong><br>Are the values correct?
+    <div class="gx-card gx-c2">
+        <strong class="gx-head">Attribute accuracy</strong><br>Are the values correct?
     </div>
-    <div style="width: 32%; border: 2px solid #2196F3; border-radius: 6px; padding: 8px; background: #fff;">
-        <strong>Completeness</strong><br>Is anything missing?
+    <div class="gx-card gx-c3">
+        <strong class="gx-head">Completeness</strong><br>Is anything missing?
     </div>
-    <div style="width: 32%; border: 2px solid #FF9800; border-radius: 6px; padding: 8px; background: #fff;">
-        <strong>Logical consistency</strong><br>Do rules and formats agree?
+    <div class="gx-card gx-c4">
+        <strong class="gx-head">Logical consistency</strong><br>Do rules and formats agree?
     </div>
-    <div style="width: 32%; border: 2px solid #9C27B0; border-radius: 6px; padding: 8px; background: #fff;">
-        <strong>Currency</strong><br>Is it up to date?
+    <div class="gx-card gx-c5">
+        <strong class="gx-head">Currency</strong><br>Is it up to date?
     </div>
-    <div style="width: 32%; border: 2px solid #999; border-radius: 6px; padding: 8px; background: #fff;">
-        <strong>Lineage</strong><br>Where did it come from?
+    <div class="gx-card gx-c1">
+        <strong class="gx-head">Lineage</strong><br>Where did it come from?
     </div>
 </div>
 

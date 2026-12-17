@@ -14,37 +14,37 @@ $topic_6_7 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Band Composites &amp; Surface Reflectance</h3>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Capture Bands</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Record visible (B2&ndash;B4), NIR (B5) &amp; SWIR (B6&ndash;B7)</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Capture Bands</div>
+        <div class="gx-body">Record visible (B2&ndash;B4), NIR (B5) &amp; SWIR (B6&ndash;B7)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 True Colour</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Map Red-Green-Blue (4-3-2) to RGB channels</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 True Colour</div>
+        <div class="gx-body">Map Red-Green-Blue (4-3-2) to RGB channels</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 False Colour</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Map NIR-Red-Green (5-4-3); healthy plants glow red</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 False Colour</div>
+        <div class="gx-body">Map NIR-Red-Green (5-4-3); healthy plants glow red</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">4 QGIS Display</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Properties &rarr; Symbology &rarr; Multiband color</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 QGIS Display</div>
+        <div class="gx-body">Properties &rarr; Symbology &rarr; Multiband color</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Spectral signature pattern across wavelengths &rarr; Channel assignment &rarr; Visual interpretation &rarr;
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Vegetation: High NIR, Low Red</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Soil: Rises at Longer Wavelengths</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Water: Dark / Very Low NIR</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Sentinel-2: 4-3-2 / 8-4-3</div>
+<div class="gx-chips">
+    <div class="gx-chip">Vegetation: High NIR, Low Red</div>
+    <div class="gx-chip">Soil: Rises at Longer Wavelengths</div>
+    <div class="gx-chip">Water: Dark / Very Low NIR</div>
+    <div class="gx-chip">Sentinel-2: 4-3-2 / 8-4-3</div>
 </div>
 
 <h3>Landsat 8/9 bands</h3>

@@ -15,28 +15,28 @@ $topic_10_9 = <<<'HTML'
 <h3>Parts of GeoJSON</h3>
 <p>GeoJSON files nest a few standard objects, and the coordinate order inside them is always x first: longitude, then latitude.</p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">FeatureCollection</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">FeatureCollection</div>
+        <div class="gx-body">
             <p>A list of features.</p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Feature</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Feature</div>
+        <div class="gx-body">
             <p>Geometry + properties.</p>
         </div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">geometry</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c3">
+        <div class="gx-head">geometry</div>
+        <div class="gx-body">
             <p>Point, LineString, Polygon.</p>
         </div>
     </div>
-    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">coordinates</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c4">
+        <div class="gx-head">coordinates</div>
+        <div class="gx-body">
             <p>[longitude, latitude].</p>
         </div>
     </div>

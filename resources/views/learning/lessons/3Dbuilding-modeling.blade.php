@@ -13,25 +13,25 @@ $topic_3d_building = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: From 2D Footprints to 3D Buildings</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Footprints</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Clean polygons + base &amp; height fields</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Footprints</div>
+        <div class="gx-body">Clean polygons + base &amp; height fields</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Extrude / LoD</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Flat blocks, pitched roofs or 3D meshes</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Extrude / LoD</div>
+        <div class="gx-body">Flat blocks, pitched roofs or 3D meshes</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Ground Anchor</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Sit cleanly on terrain DEM without floating</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Ground Anchor</div>
+        <div class="gx-body">Sit cleanly on terrain DEM without floating</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Urban Use</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Solar roofs, shadows, views &amp; density</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Urban Use</div>
+        <div class="gx-body">Solar roofs, shadows, views &amp; density</div>
     </div>
 </div>
 

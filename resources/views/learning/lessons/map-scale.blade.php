@@ -30,7 +30,7 @@
             <div style="font-size: 12px; color: #475569; margin-top: 5px;">1 cm</div>
         </div>
         
-        <div style="font-size: 20px; font-weight: 700; color: #475569; margin: 0 15px;">=</div>
+        <div class="gx-arrow">=</div>
 
         <div style="text-align: left;">
             <div style="font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 5px;">Ground</div>
@@ -38,7 +38,7 @@
             <div style="font-size: 12px; color: #475569; margin-top: 5px;">500 m</div>
         </div>
 
-        <div style="background: #fff; border: 1px solid #cbd5e1; padding: 5px 15px; border-radius: 20px; font-size: 13px; font-weight: 700; color: #1e293b; margin-left: 20px;">
+        <div class="gx-chip">
             Ratio 1:50,000
         </div>
     </div>

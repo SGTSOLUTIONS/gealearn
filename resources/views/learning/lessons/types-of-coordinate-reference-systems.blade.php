@@ -12,36 +12,36 @@ $crs_3 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: GCS vs. PCS</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 GCS Latitude</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">North/south of Equator (13.0827&deg;)</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 GCS Latitude</div>
+        <div class="gx-body">North/south of Equator (13.0827&deg;)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">+</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 GCS Longitude</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">East/west of Prime Meridian (80.2707&deg;)</div>
+    <div class="gx-arrow">+</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 GCS Longitude</div>
+        <div class="gx-body">East/west of Prime Meridian (80.2707&deg;)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 PCS Easting (X)</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Flat east distance in m (620000 m)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 PCS Easting (X)</div>
+        <div class="gx-body">Flat east distance in m (620000 m)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">+</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 PCS Northing (Y)</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Flat north distance in m (1445000 m)</div>
+    <div class="gx-arrow">+</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 PCS Northing (Y)</div>
+        <div class="gx-body">Flat north distance in m (1445000 m)</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Angular degrees on Earth &rarr; Project to flat 2D plane &rarr; Linear metres for local parcels &rarr;
 </div>
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">WGS 84 &ndash; EPSG:4326</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Chennai: 13.0827&deg;, 80.2707&deg;</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">WGS 84 / UTM Zone 44N &ndash; EPSG:32644</div>
+<div class="gx-chips">
+    <div class="gx-chip">WGS 84 &ndash; EPSG:4326</div>
+    <div class="gx-chip">Chennai: 13.0827&deg;, 80.2707&deg;</div>
+    <div class="gx-chip">WGS 84 / UTM Zone 44N &ndash; EPSG:32644</div>
 </div>
 
 <h3>Examples &amp; details</h3>

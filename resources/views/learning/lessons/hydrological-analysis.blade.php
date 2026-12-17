@@ -14,41 +14,41 @@ $topic_7_8 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Five-Step Watershed Delineation</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Fill Sinks</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Remove pits in the input DEM</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Fill Sinks</div>
+        <div class="gx-body">Remove pits in the input DEM</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Flow Dir.</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Steepest downhill neighbour per cell</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Flow Dir.</div>
+        <div class="gx-body">Steepest downhill neighbour per cell</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Accumulation</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Upstream cell count identifies streams</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Accumulation</div>
+        <div class="gx-body">Upstream cell count identifies streams</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Pour Point</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Choose outlet &amp; snap to high flow cell</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Pour Point</div>
+        <div class="gx-body">Choose outlet &amp; snap to high flow cell</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Delineate</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Extract basin bounded by ridge lines</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Delineate</div>
+        <div class="gx-body">Extract basin bounded by ridge lines</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Flow path &amp; accumulation &rarr; Snap outlet to stream cell &rarr; Ridge lines form basin boundary &rarr;
 </div>
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Unsnapped = Tiny Basin Risk</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Ridge Lines = Divide</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Floods, Water Supply &amp; Erosion</div>
+<div class="gx-chips">
+    <div class="gx-chip">Unsnapped = Tiny Basin Risk</div>
+    <div class="gx-chip">Ridge Lines = Divide</div>
+    <div class="gx-chip">Floods, Water Supply &amp; Erosion</div>
 </div>
 
 <h3>Watershed terms</h3>

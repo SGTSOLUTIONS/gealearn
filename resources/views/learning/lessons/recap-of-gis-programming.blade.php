@@ -12,39 +12,39 @@
 </ul>
 
 <h2>Visual Guide: The Programming Workflow</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; text-align: center; margin: 30px 0; font-size: 11px;">
-    <div style="width: 18%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Python core</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Python core</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            8.1&ndash;8.2 Languages<br>8.3 Basics<br>8.4&ndash;8.5 Types, operators<br>8.6&ndash;8.7 Logic, loops<br>8.8 Functions<br>8.9 Collections<br>8.10&ndash;8.11 Files, errors<br>8.12 Packages
+            10.1&ndash;10.2 Languages<br>10.3 Basics<br>10.4&ndash;10.5 Types, operators<br>10.6&ndash;10.7 Logic, loops<br>10.8 Functions<br>10.9 Collections<br>10.10&ndash;10.11 Files, errors<br>10.12 Packages
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Libraries</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Libraries</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            8.13 GeoPandas<br>8.14 Shapely<br>8.15 Fiona<br>8.16 Rasterio<br>8.17 PyProj<br>8.18 GDAL / OGR<br>8.19 NumPy<br>8.20 Pandas<br>8.21 Matplotlib
+            10.13 GeoPandas<br>10.14 Shapely<br>10.15 Fiona<br>10.16 Rasterio<br>10.17 PyProj<br>10.18 GDAL / OGR<br>10.19 NumPy<br>10.20 Pandas<br>10.21 Matplotlib
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 GIS APIs</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 GIS APIs</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            8.22 PyQGIS<br>8.23 ArcPy
+            10.22 PyQGIS<br>10.23 ArcPy
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Automate</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Automate</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            8.24 Scripts<br>8.25 Batch
+            10.24 Scripts<br>10.25 Batch
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Build</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Build</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            8.26 Processing<br>8.27 Custom tools<br>8.28 Projects
+            10.26 Processing<br>10.27 Custom tools<br>10.28 Projects
         </div>
     </div>
 </div>
@@ -65,7 +65,3 @@
     <li>Loop over a folder of files and convert each one, skipping any that fail.</li>
     <li>Turn one of your scripts into a QGIS Processing script with a dialog.</li>
 </ul>
-
-<div class="tip">
-    <p style="margin:0"><strong>Next:</strong> Module 9 &mdash; Database and Spatial SQL (SQL, PostgreSQL, PostGIS, spatial queries and indexing).</p>
-</div>

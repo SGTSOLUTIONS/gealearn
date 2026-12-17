@@ -16,11 +16,11 @@
 
 <h3>Types of GIS software</h3>
 
-<div style="display: flex; gap: 15px; align-items: stretch; font-family: sans-serif; max-width: 1000px; margin: 0 auto; flex-wrap: wrap;">
+<div class="gx-flow">
 
     <!-- 1. Desktop GIS Software Box -->
-    <div style="flex: 1; min-width: 200px; display: flex; flex-direction: column; border:1px solid #e2e8f0; border-radius:8px; overflow:hidden; background:#ffffff; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-        <div style="background:#245b83; color:white; padding:15px; font-weight:bold; text-align:center; font-size:16px;">Desktop GIS software</div>
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Desktop GIS software</div>
         <div style="padding:20px; flex-grow: 1; display: flex; flex-direction: column;">
             <p style="margin-top:0; color:#334155; line-height:1.5; font-size:14px;">Full analysis, editing and map making on your own computer.</p>
             <div style="background:#f8fafc; border-radius:6px; padding:15px; margin-top:auto; border-left:4px solid #245b83;">
@@ -38,8 +38,8 @@
     </div>
 
     <!-- 2. Web / Server GIS Box -->
-    <div style="flex: 1; min-width: 200px; display: flex; flex-direction: column; border:1px solid #e2e8f0; border-radius:8px; overflow:hidden; background:#ffffff; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-        <div style="background:#198754; color:white; padding:15px; font-weight:bold; text-align:center; font-size:16px;">Web / Server GIS</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Web / Server GIS</div>
         <div style="padding:20px; flex-grow: 1; display: flex; flex-direction: column;">
             <p style="margin-top:0; color:#334155; line-height:1.5; font-size:14px;">Publishes maps and data online so others can view and use them.</p>
             <div style="background:#f8fafc; border-radius:6px; padding:15px; margin-top:auto; border-left:4px solid #198754;">
@@ -57,8 +57,8 @@
     </div>
 
     <!-- 3. Mobile GIS Box -->
-    <div style="flex: 1; min-width: 200px; display: flex; flex-direction: column; border:1px solid #e2e8f0; border-radius:8px; overflow:hidden; background:#ffffff; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-        <div style="background:#c25e16; color:white; padding:15px; font-weight:bold; text-align:center; font-size:16px;">Mobile GIS</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Mobile GIS</div>
         <div style="padding:20px; flex-grow: 1; display: flex; flex-direction: column;">
             <p style="margin-top:0; color:#334155; line-height:1.5; font-size:14px;">Collects data in the field with phones or tablets, often offline.</p>
             <div style="background:#f8fafc; border-radius:6px; padding:15px; margin-top:auto; border-left:4px solid #c25e16;">
@@ -76,8 +76,8 @@
     </div>
 
     <!-- 4. GIS Libraries Box -->
-    <div style="flex: 1; min-width: 200px; display: flex; flex-direction: column; border:1px solid #e2e8f0; border-radius:8px; overflow:hidden; background:#ffffff; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-        <div style="background:#7b2cbf; color:white; padding:15px; font-weight:bold; text-align:center; font-size:16px;">GIS Libraries</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">GIS Libraries</div>
         <div style="padding:20px; flex-grow: 1; display: flex; flex-direction: column;">
             <p style="margin-top:0; color:#334155; line-height:1.5; font-size:14px;">Code-based tools for automation and batch processing.</p>
             <div style="background:#f8fafc; border-radius:6px; padding:15px; margin-top:auto; border-left:4px solid #7b2cbf;">

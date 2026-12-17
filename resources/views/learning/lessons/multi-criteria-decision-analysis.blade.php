@@ -16,34 +16,34 @@ $topic_7_11 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: AHP Pairwise Weights to Weighted Score</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Pairwise (1&ndash;9)</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Compare Slope, Road &amp; Land use</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Pairwise (1&ndash;9)</div>
+        <div class="gx-body">Compare Slope, Road &amp; Land use</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Weights Sum=1</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Slope 65%, Road 23%, Land use 12%</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Weights Sum=1</div>
+        <div class="gx-body">Slope 65%, Road 23%, Land use 12%</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 CR Check</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Consistency Ratio must be &lt; 0.1</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 CR Check</div>
+        <div class="gx-body">Consistency Ratio must be &lt; 0.1</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Linear Sum</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Suitability = &Sigma;(w<sub>i</sub> &times; x<sub>i</sub>)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Linear Sum</div>
+        <div class="gx-body">Suitability = &Sigma;(w<sub>i</sub> &times; x<sub>i</sub>)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Sensitivity</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Test weight shifts &amp; rank stability</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Sensitivity</div>
+        <div class="gx-body">Test weight shifts &amp; rank stability</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Standardize factor scores first &rarr; Keep CR &lt; 0.10 &rarr; Mask hard constraints separately &rarr;
 </div>
 

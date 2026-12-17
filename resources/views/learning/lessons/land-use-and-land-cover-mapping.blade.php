@@ -11,19 +11,19 @@
 </ul>
 
 <h3>Visual Guide: Land Cover vs. Land Use</h3>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 45%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 8px; font-weight: bold;">Land Cover</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">What physically covers the ground: trees, grass, water, concrete, bare soil.</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Land Cover</div>
+        <div class="gx-body">What physically covers the ground: trees, grass, water, concrete, bare soil.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 45%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 8px; font-weight: bold;">Land Use</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">How people use the land: farming, housing, industry, recreation.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Land Use</div>
+        <div class="gx-body">How people use the land: farming, housing, industry, recreation.</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Physical &rarr; Human Activity &rarr;
 </div>
 

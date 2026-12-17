@@ -206,45 +206,30 @@ for feature in layer.getFeatures():
 </div>
 
 <!-- Flowchart Next -->
-<div style="display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 20px 0;">
-
-    <div style="width: 60%; max-width: 250px; border: 2px solid #64748b; border-radius: 6px; padding: 4px; background: #f1f5f9; color: #1e293b; text-align: center;">
-        <strong>QGIS Interface</strong>
-        <div style="font-size: 12px; color: #64748b;">iface</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">QGIS Interface</div>
+        <div class="gx-body">iface</div>
     </div>
-
-    <div style="font-size: 22px; color: #64748b;">↓</div>
-
-    <div style="width: 60%; max-width: 250px; border: 2px solid #16a34a; border-radius: 6px; padding: 4px; background: #f0fdf4; color: #166534; text-align: center;">
-        <strong>QGIS Project</strong>
-        <div style="font-size: 12px;">QgsProject</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">QGIS Project</div>
+        <div class="gx-body">QgsProject</div>
     </div>
-
-    <div style="font-size: 22px; color: #64748b;">↓</div>
-
-    <div style="width: 60%; max-width: 250px; border: 2px solid #2563eb; border-radius: 6px; padding: 4px; background: #eff6ff; color: #1e40af; text-align: center;">
-        <strong>Vector Layer</strong>
-        <div style="font-size: 12px;">QgsVectorLayer</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Vector Layer</div>
+        <div class="gx-body">QgsVectorLayer</div>
     </div>
-
-    <div style="font-size: 22px; color: #64748b;">↓</div>
-
-    <div style="width: 60%; max-width: 250px; border: 2px solid #d97706; border-radius: 6px; padding: 4px; background: #fffbeb; color: #92400e; text-align: center;">
-        <strong>Feature</strong>
-        <div style="font-size: 12px;">QgsFeature</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Feature</div>
+        <div class="gx-body">QgsFeature</div>
     </div>
-
 </div>
-
 <p>
-    This relationship helps you understand how PyQGIS moves from accessing
-    the QGIS application to working with individual geographic features.
+    This relationship helps you understand how PyQGIS moves from accessing the QGIS application to working with individual geographic features.
 </p>
-
 <div class="tip">
-    <p style="margin:0">
-        <strong>Tip:</strong> Start with the active layer and practise reading
-        its name, feature count and attributes before moving on to more
-        advanced PyQGIS operations.
-    </p>
+    <p style="margin:0"><strong>Practical tip:</strong> Start with the active layer and practise reading its name, feature count and attributes before moving on to more advanced PyQGIS operations.</p>
 </div>

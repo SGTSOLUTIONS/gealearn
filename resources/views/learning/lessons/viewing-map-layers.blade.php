@@ -12,18 +12,18 @@
 </ul>
 
 <h3>Common layer order, top to bottom</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #cbd5e1; border-radius:8px; padding:15px; background:#f5f8fc; text-align:center;">
-        <strong>Top – Points</strong><p>Hospitals</p>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <strong class="gx-head">Top – Points</strong><p class="gx-body">Hospitals</p>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; padding:15px; background:#f5f8fc; text-align:center;">
-        <strong>2nd – Lines</strong><p>Roads</p>
+    <div class="gx-card gx-c2">
+        <strong class="gx-head">2nd – Lines</strong><p class="gx-body">Roads</p>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; padding:15px; background:#f5f8fc; text-align:center;">
-        <strong>3rd – Polygons</strong><p>Wards</p>
+    <div class="gx-card gx-c3">
+        <strong class="gx-head">3rd – Polygons</strong><p class="gx-body">Wards</p>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; padding:15px; background:#f5f8fc; text-align:center;">
-        <strong>Bottom – Raster</strong><p>Satellite image</p>
+    <div class="gx-card gx-c4">
+        <strong class="gx-head">Bottom – Raster</strong><p class="gx-body">Satellite image</p>
     </div>
 </div>
 

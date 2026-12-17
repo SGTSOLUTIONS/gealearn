@@ -12,79 +12,77 @@
     <li>Complete the practice checklist</li>
 </ul>
 
+
 <h2>Visual Guide: GIS Project Development Workflow</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; font-size: 11px;">
-    
-    <!-- Box 1: Plan -->
-    <div style="width: 18%; display: flex; flex-direction: column;">
-        <div style="background: #2c3e50; color: white; padding: 6px; text-align: center; font-weight: bold; border-radius: 4px 4px 0 0;">1 Plan</div>
-        <div style="border: 2px solid #2c3e50; border-top: none; padding: 8px; flex-grow: 1; background: #fff; border-radius: 0 0 4px 4px;">
-            14.1 Planning<br><br>
-            14.2 Requirements<br><br>
-            14.3 Architecture
+
+<div class="gx-flow">
+
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Plan</div>
+        <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.6;">
+            15.1 Planning<br>
+            15.2 Requirements<br>
+            15.3 Architecture
         </div>
     </div>
 
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 5px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
-    <!-- Box 2: Design -->
-    <div style="width: 18%; display: flex; flex-direction: column;">
-        <div style="background: #27ae60; color: white; padding: 6px; text-align: center; font-weight: bold; border-radius: 4px 4px 0 0;">2 Design</div>
-        <div style="border: 2px solid #27ae60; border-top: none; padding: 8px; flex-grow: 1; background: #fff; border-radius: 0 0 4px 4px;">
-            14.4 Schema design<br><br>
-            14.5 Spatial database
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Design</div>
+        <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.6;">
+            15.4 Schema design<br>
+            15.5 Spatial database
         </div>
     </div>
 
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 5px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
-    <!-- Box 3: Build -->
-    <div style="width: 18%; display: flex; flex-direction: column;">
-        <div style="background: #2980b9; color: white; padding: 6px; text-align: center; font-weight: bold; border-radius: 4px 4px 0 0;">3 Build</div>
-        <div style="border: 2px solid #2980b9; border-top: none; padding: 8px; flex-grow: 1; background: #fff; border-radius: 0 0 4px 4px;">
-            14.6 Backend<br><br>
-            14.7 Frontend map<br><br>
-            14.8 API<br><br>
-            14.9 Login and roles
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Build</div>
+        <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.6;">
+            15.6 Backend<br>
+            15.7 Frontend map<br>
+            15.8 API<br>
+            15.9 Login and roles
         </div>
     </div>
 
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 5px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
-    <!-- Box 4: Features -->
-    <div style="width: 18%; display: flex; flex-direction: column;">
-        <div style="background: #8e44ad; color: white; padding: 6px; text-align: center; font-weight: bold; border-radius: 4px 4px 0 0;">4 Features</div>
-        <div style="border: 2px solid #8e44ad; border-top: none; padding: 8px; flex-grow: 1; background: #fff; border-radius: 0 0 4px 4px;">
-            14.10 Data import<br><br>
-            14.11 Analysis<br><br>
-            14.12 Layers<br><br>
-            14.13 Reports<br><br>
-            14.14 Dashboard
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Features</div>
+        <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.6;">
+            15.10 Data import<br>
+            15.11 Analysis<br>
+            15.12 Layers<br>
+            15.13 Reports<br>
+            15.14 Dashboard
         </div>
     </div>
 
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 5px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
-    <!-- Box 5: Deliver -->
-    <div style="width: 18%; display: flex; flex-direction: column;">
-        <div style="background: #d35400; color: white; padding: 6px; text-align: center; font-weight: bold; border-radius: 4px 4px 0 0;">5 Deliver</div>
-        <div style="border: 2px solid #d35400; border-top: none; padding: 8px; flex-grow: 1; background: #fff; border-radius: 0 0 4px 4px;">
-            14.15 Testing<br><br>
-            14.16 Security<br><br>
-            14.17 Performance<br><br>
-            14.18 Deployment<br><br>
-            14.19 Documentation
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Deliver</div>
+        <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.6;">
+            15.15 Testing<br>
+            15.16 Security<br>
+            15.17 Performance<br>
+            15.18 Deployment<br>
+            15.19 Documentation
         </div>
     </div>
 
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
-    &larr; Plan &rarr; Design &rarr; Build &rarr; Add features &rarr; Test and deliver &rarr;
+<div style="text-align: center; font-weight: bold; font-size: 14px; color: #04AA6D; margin-bottom: 20px;">
+    Plan &rarr; Design &rarr; Build &rarr; Add Features &rarr; Test and Deliver
 </div>
+
 
 <p>
-    The diagram shows the structure of Module 14. The topics follow one working flow, from planning a project to building, testing, deploying and documenting it. The practice checklist below helps reinforce learning. Next up is Module 15 - GIS Tools and Software Reference (QGIS, ArcGIS, GDAL, GeoPandas, PostGIS, GeoServer and other references).
+    The diagram shows the structure of Module 15. The topics follow one working flow, from planning a project to building, testing, deploying and documenting it. The practice checklist below helps reinforce learning. Next up is Module 16 - GIS Tools and Software Reference (QGIS, ArcGIS, GDAL, GeoPandas, PostGIS, GeoServer and other references).
 </p>
 
 <h2>Practice checklist</h2>

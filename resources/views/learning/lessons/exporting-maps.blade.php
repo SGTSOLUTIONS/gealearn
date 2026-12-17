@@ -22,32 +22,32 @@
     </div>
     
     <!-- Arrow -->
-    <div style="font-size:24px; color:#64748b; font-weight:bold;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
     
     <!-- Right stacked boxes -->
-    <div style="flex:2; display:flex; flex-direction:column; gap:10px; min-width:250px;">
+    <div class="gx-flow">
         <!-- Image -->
-        <div style="display:flex; border:2px solid #198754; border-radius:8px; overflow:hidden;">
-            <div style="background:#198754; color:white; padding:12px; width:90px; display:flex; align-items:center; justify-content:center; font-weight:bold;">Image</div>
-            <div style="padding:12px; background:#f8fafc; flex:1;">
+        <div class="gx-card gx-c1">
+            <div class="gx-head">Image</div>
+            <div class="gx-body">
                 <strong style="display:block; margin-bottom:4px; color:#1e293b;">PNG • JPG • TIFF</strong>
                 <span style="font-size:13px; color:#64748b;">Web, reports, slides</span>
             </div>
         </div>
         
         <!-- PDF -->
-        <div style="display:flex; border:2px solid #b45309; border-radius:8px; overflow:hidden;">
-            <div style="background:#b45309; color:white; padding:12px; width:90px; display:flex; align-items:center; justify-content:center; font-weight:bold;">PDF</div>
-            <div style="padding:12px; background:#f8fafc; flex:1;">
+        <div class="gx-card gx-c2">
+            <div class="gx-head">PDF</div>
+            <div class="gx-body">
                 <strong style="display:block; margin-bottom:4px; color:#1e293b;">Keeps vector quality</strong>
                 <span style="font-size:13px; color:#64748b;">Best for print & sharing</span>
             </div>
         </div>
         
         <!-- SVG -->
-        <div style="display:flex; border:2px solid #6d28d9; border-radius:8px; overflow:hidden;">
-            <div style="background:#6d28d9; color:white; padding:12px; width:90px; display:flex; align-items:center; justify-content:center; font-weight:bold;">SVG</div>
-            <div style="padding:12px; background:#f8fafc; flex:1;">
+        <div class="gx-card gx-c3">
+            <div class="gx-head">SVG</div>
+            <div class="gx-body">
                 <strong style="display:block; margin-bottom:4px; color:#1e293b;">Fully editable shapes</strong>
                 <span style="font-size:13px; color:#64748b;">Inkscape / Illustrator</span>
             </div>

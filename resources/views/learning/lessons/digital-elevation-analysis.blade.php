@@ -11,18 +11,18 @@
 </ul>
 
 <h3>Terrain products</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#282A35; color:white; padding:10px; font-weight:bold;">TRI</div>
-        <div style="padding:15px; font-size:14px;">Terrain Ruggedness Index. Measures the elevation difference between neighbouring cells. High values mean rough terrain.</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">TRI</div>
+        <div class="gx-body">Terrain Ruggedness Index. Measures the elevation difference between neighbouring cells. High values mean rough terrain.</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#04AA6D; color:white; padding:10px; font-weight:bold;">TPI</div>
-        <div style="padding:15px; font-size:14px;">Topographic Position Index. Compares a cell to the average of its neighbours. Positive = ridges, Negative = valleys.</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">TPI</div>
+        <div class="gx-body">Topographic Position Index. Compares a cell to the average of its neighbours. Positive = ridges, Negative = valleys.</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#2196F3; color:white; padding:10px; font-weight:bold;">Curvature</div>
-        <div style="padding:15px; font-size:14px;">Shows whether the slope is convex (bulging, shedding water), concave (hollow, gathering water), or flat.</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Curvature</div>
+        <div class="gx-body">Shows whether the slope is convex (bulging, shedding water), concave (hollow, gathering water), or flat.</div>
     </div>
 </div>
 

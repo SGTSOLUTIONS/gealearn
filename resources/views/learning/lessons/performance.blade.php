@@ -87,18 +87,18 @@
     </tbody>
 </table>
 
-<div style="display: flex; gap: 15px; margin: 20px 0; font-size: 12px;">
-    <div style="flex: 1; border: 2px solid #04AA6D; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #04AA6D;">What improved the frame rate most?</strong>
-        <p style="margin: 5px 0 0;">LOD — cutting triangles drawn from 2.1 M to 0.9 M nearly doubled fps.</p>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <strong class="gx-head">What improved the frame rate most?</strong>
+        <p class="gx-body">LOD — cutting triangles drawn from 2.1 M to 0.9 M nearly doubled fps.</p>
     </div>
-    <div style="flex: 1; border: 2px solid #2196F3; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #2196F3;">What improved load time most?</strong>
-        <p style="margin: 5px 0 0;">Compression cut download 7×; tiling cut the first view to 6 MB.</p>
+    <div class="gx-card gx-c2">
+        <strong class="gx-head">What improved load time most?</strong>
+        <p class="gx-body">Compression cut download 7×; tiling cut the first view to 6 MB.</p>
     </div>
-    <div style="flex: 1; border: 2px solid #FF9800; border-radius: 6px; padding: 10px; background: #fff;">
-        <strong style="color: #FF9800;">What helped repeat visits?</strong>
-        <p style="margin: 5px 0 0;">CDN caching dropped first render from 0.8 s to 0.3 s.</p>
+    <div class="gx-card gx-c3">
+        <strong class="gx-head">What helped repeat visits?</strong>
+        <p class="gx-body">CDN caching dropped first render from 0.8 s to 0.3 s.</p>
     </div>
 </div>
 

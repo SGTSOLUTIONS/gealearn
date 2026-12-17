@@ -13,40 +13,40 @@
 </ul>
 
 <h2>Visual Guide: Module 9 Structure</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 18%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Basics</div>
-        <div style="padding: 6px; background: #fff;">Fundamentals, Relational, SQL Intro</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Basics</div>
+        <div class="gx-body">Fundamentals, Relational, SQL Intro</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Design</div>
-        <div style="padding: 6px; background: #fff;">Design, Tables, Keys, Normalise</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Design</div>
+        <div class="gx-body">Design, Tables, Keys, Normalise</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 SQL</div>
-        <div style="padding: 6px; background: #fff;">Create DB, Create table, Insert, Select, Where, Joins, Update/Delete</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 SQL</div>
+        <div class="gx-body">Create DB, Create table, Insert, Select, Where, Joins, Update/Delete</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Engines</div>
-        <div style="padding: 6px; background: #fff;">MySQL, PostgreSQL, PostGIS setup</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Engines</div>
+        <div class="gx-body">MySQL, PostgreSQL, PostGIS setup</div>
     </div>
-    <div style="font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Spatial</div>
-        <div style="padding: 6px; background: #fff;">Types, Geometry/Geography, SRIDs, Functions, Indexing, Queries</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Spatial</div>
+        <div class="gx-body">Types, Geometry/Geography, SRIDs, Functions, Indexing, Queries</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Learn SQL &rarr; Design Tables &rarr; Add PostGIS &rarr; Query Spatially &rarr; Import & Optimise &rarr;
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">6 Run: Import, Large databases, Optimization</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Next: Module 10 - Web GIS Development</div>
+<div class="gx-chips">
+    <div class="gx-chip">6 Run: Import, Large databases, Optimization</div>
+    <div class="gx-chip">Next: Module 10 - Web GIS Development</div>
 </div>
 
 <p>

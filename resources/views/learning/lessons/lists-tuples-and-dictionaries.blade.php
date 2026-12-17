@@ -26,10 +26,10 @@
     The three commonly used collections are lists, tuples and dictionaries.
 </p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:20px 0;">
+<div class="gx-flow">
 
-    <div style="border:1px solid #3182ce; border-radius:8px; overflow:hidden;">
-        <div style="background:#3182ce; color:white; padding:10px; text-align:center; font-weight:bold;">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">
             List [ ]
         </div>
         <div style="padding:12px; text-align:center;">
@@ -42,8 +42,8 @@
         </div>
     </div>
 
-    <div style="border:1px solid #24965a; border-radius:8px; overflow:hidden;">
-        <div style="background:#24965a; color:white; padding:10px; text-align:center; font-weight:bold;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">
             Tuple ( )
         </div>
         <div style="padding:12px; text-align:center;">
@@ -56,8 +56,8 @@
         </div>
     </div>
 
-    <div style="border:1px solid #e5a12c; border-radius:8px; overflow:hidden;">
-        <div style="background:#e5a12c; color:white; padding:10px; text-align:center; font-weight:bold;">
+    <div class="gx-card gx-c3">
+        <div class="gx-head">
             Dictionary { }
         </div>
         <div style="padding:12px; text-align:center;">

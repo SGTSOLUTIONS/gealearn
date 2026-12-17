@@ -14,23 +14,23 @@ $topic_11_11 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: One Coverage Request</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #1565C0; color: #fff; padding: 6px; font-weight: bold;">Client</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Sends GetCoverage</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Client</div>
+        <div class="gx-body">Sends GetCoverage</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">GeoServer</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Cuts the raster</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">GeoServer</div>
+        <div class="gx-body">Cuts the raster</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">Raster</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">GeoTIFF with values</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Raster</div>
+        <div class="gx-body">GeoTIFF with values</div>
     </div>
 </div>
-<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+<div class="gx-caption">
     Client &rarr; GeoServer &rarr; Raster
 </div>
 

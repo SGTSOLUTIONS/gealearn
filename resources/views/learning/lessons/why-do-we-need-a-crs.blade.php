@@ -13,36 +13,36 @@ $crs_2 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Why Every Map Needs a CRS</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 True Position</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Find exact feature locations on Earth</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 True Position</div>
+        <div class="gx-body">Find exact feature locations on Earth</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Layer Overlay</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Roads, buildings &amp; wards align</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Layer Overlay</div>
+        <div class="gx-body">Roads, buildings &amp; wards align</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Measure Space</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Compute distances &amp; parcel areas</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Measure Space</div>
+        <div class="gx-body">Compute distances &amp; parcel areas</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Analysis &amp; Mix</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Reliable spatial tools &amp; varied sources</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Analysis &amp; Mix</div>
+        <div class="gx-body">Reliable spatial tools &amp; varied sources</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Curved globe to flat map &rarr; Compatible CRSs line up layers &rarr; Accurate distance, area &amp; analysis &rarr;
 </div>
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Road Network</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Building Locations</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Ward Boundaries</div>
+<div class="gx-chips">
+    <div class="gx-chip">Road Network</div>
+    <div class="gx-chip">Building Locations</div>
+    <div class="gx-chip">Ward Boundaries</div>
 </div>
 
 <h3>Six reasons we need a CRS</h3>

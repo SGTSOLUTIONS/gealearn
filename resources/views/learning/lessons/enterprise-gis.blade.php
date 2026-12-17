@@ -14,25 +14,25 @@ $topic_7_21 = <<<'HTML'
     <li>Name what the system also needs</li>
 </ul>
 <h3>Visual Guide: Enterprise GIS Roles &amp; Operations</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Central DB</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Single source of truth (PostGIS)</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Central DB</div>
+        <div class="gx-body">Single source of truth (PostGIS)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Roles &amp; Edit</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Editors, analysts, field, viewers</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Roles &amp; Edit</div>
+        <div class="gx-body">Editors, analysts, field, viewers</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Versioning</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Concurrent edits without clobber</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Versioning</div>
+        <div class="gx-body">Concurrent edits without clobber</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Ops &amp; Rules</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Backups, naming, metadata, logs</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Ops &amp; Rules</div>
+        <div class="gx-body">Backups, naming, metadata, logs</div>
     </div>
 </div>
 

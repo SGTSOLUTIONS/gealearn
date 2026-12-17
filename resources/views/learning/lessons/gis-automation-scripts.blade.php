@@ -43,31 +43,31 @@
 <!-- Compact GIS Automation Flowchart -->
 <div style="display:flex; flex-direction:column; align-items:center; gap:5px; margin:18px auto;">
 
-    <div style="width:100%; max-width:250px; padding:9px; box-sizing:border-box; text-align:center; border:1.5px solid #64748b; border-radius:5px; background:#f1f5f9; color:#1e293b;">
+    <div class="gx-chip">
         <strong style="font-size:14px;">Input</strong>
     </div>
 
-    <div style="font-size:18px; color:#64748b;">↓</div>
+    <div class="gx-arrow">↓</div>
 
-    <div style="width:100%; max-width:250px; padding:9px; box-sizing:border-box; text-align:center; border:1.5px solid #16a34a; border-radius:5px; background:#f0fdf4; color:#166534;">
+    <div class="gx-chip">
         <strong style="font-size:14px;">Read Data</strong>
     </div>
 
-    <div style="font-size:18px; color:#64748b;">↓</div>
+    <div class="gx-arrow">↓</div>
 
-    <div style="width:100%; max-width:250px; padding:9px; box-sizing:border-box; text-align:center; border:1.5px solid #2563eb; border-radius:5px; background:#eff6ff; color:#1e40af;">
+    <div class="gx-chip">
         <strong style="font-size:14px;">Process Data</strong>
     </div>
 
-    <div style="font-size:18px; color:#64748b;">↓</div>
+    <div class="gx-arrow">↓</div>
 
-    <div style="width:100%; max-width:250px; padding:9px; box-sizing:border-box; text-align:center; border:1.5px solid #d97706; border-radius:5px; background:#fffbeb; color:#92400e;">
+    <div class="gx-chip">
         <strong style="font-size:14px;">Save Output</strong>
     </div>
 
-    <div style="font-size:18px; color:#64748b;">↓</div>
+    <div class="gx-arrow">↓</div>
 
-    <div style="width:100%; max-width:250px; padding:9px; box-sizing:border-box; text-align:center; border:1.5px solid #9333ea; border-radius:5px; background:#faf5ff; color:#6b21a8;">
+    <div class="gx-chip">
         <strong style="font-size:14px;">Logging</strong>
     </div>
 

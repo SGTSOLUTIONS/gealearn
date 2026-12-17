@@ -28,16 +28,16 @@ $area     -- area of each polygon feature</code></pre>
 </div>
 
 <h3>Pick a CRS that measures well</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Geographic (EPSG:4326)</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Geographic (EPSG:4326)</div>
+        <div class="gx-body">
             <p>Units are degrees. Not suitable for distance or area.</p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Projected (for example UTM)</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Projected (for example UTM)</div>
+        <div class="gx-body">
             <p>Units are metres. Accurate locally.</p>
         </div>
     </div>

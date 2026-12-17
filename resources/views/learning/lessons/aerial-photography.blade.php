@@ -14,36 +14,36 @@ $topic_6_3 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Aerial Survey &amp; Stereo Capture</h3>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Flight Lines</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Aircraft flies parallel strips with 30% side overlap</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Flight Lines</div>
+        <div class="gx-body">Aircraft flies parallel strips with 30% side overlap</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Stereo Pairs</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">60% forward overlap captures features from two angles</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Stereo Pairs</div>
+        <div class="gx-body">60% forward overlap captures features from two angles</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Orthorectify</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Removes camera tilt and terrain displacement</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Orthorectify</div>
+        <div class="gx-body">Removes camera tilt and terrain displacement</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">4 True Orthophoto</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Uniform map scale ready for accurate GIS measurement</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 True Orthophoto</div>
+        <div class="gx-body">Uniform map scale ready for accurate GIS measurement</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Strip planning &rarr; Overlapping capture &rarr; Geometric correction &rarr; Map-grade mosaic &rarr;
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Vertical (Straight Down &ndash; Mapping)</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Oblique (Tilted &ndash; Building Sides)</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Scale = Focal Length / Height</div>
+<div class="gx-chips">
+    <div class="gx-chip">Vertical (Straight Down &ndash; Mapping)</div>
+    <div class="gx-chip">Oblique (Tilted &ndash; Building Sides)</div>
+    <div class="gx-chip">Scale = Focal Length / Height</div>
 </div>
 
 <h3>Overlap and stereo pairs</h3>

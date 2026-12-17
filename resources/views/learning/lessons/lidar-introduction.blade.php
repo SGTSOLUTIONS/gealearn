@@ -10,29 +10,29 @@
 </ul>
 
 <h3>Visual Guide: LiDAR Returns and Point Cloud</h3>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Laser Pulse</div>
-        <div style="padding: 8px; background: #fff; flex: 1;">Sent from aircraft to ground</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Laser Pulse</div>
+        <div class="gx-body">Sent from aircraft to ground</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Multiple Returns</div>
-        <div style="padding: 8px; background: #fff; flex: 1;">First return = canopy top, Last return = ground</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Multiple Returns</div>
+        <div class="gx-body">First return = canopy top, Last return = ground</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Distance Calc</div>
-        <div style="padding: 8px; background: #fff; flex: 1;">Speed of light x time / 2</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Distance Calc</div>
+        <div class="gx-body">Speed of light x time / 2</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">Point Cloud</div>
-        <div style="padding: 8px; background: #fff; flex: 1;">x, y, z + intensity/classification</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Point Cloud</div>
+        <div class="gx-body">x, y, z + intensity/classification</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Emit &rarr; Reflect &rarr; Calculate &rarr; Store &rarr;
 </div>
 

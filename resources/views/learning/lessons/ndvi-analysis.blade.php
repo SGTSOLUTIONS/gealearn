@@ -10,24 +10,24 @@
 </ul>
 
 <h3>Visual Guide: NDVI and Vegetation Health</h3>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 30%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 8px; font-weight: bold;">Healthy Leaf</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">Absorbs red light, strongly reflects NIR</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Healthy Leaf</div>
+        <div class="gx-body">Absorbs red light, strongly reflects NIR</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 30%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 8px; font-weight: bold;">NDVI Formula</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">(NIR - Red) / (NIR + Red)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">NDVI Formula</div>
+        <div class="gx-body">(NIR - Red) / (NIR + Red)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 30%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 8px; font-weight: bold;">Value Scale (-1 to +1)</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">Water/cloud &lt;0, Bare soil ~0–0.1, Dense veg 0.6–0.9</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Value Scale (-1 to +1)</div>
+        <div class="gx-body">Water/cloud &lt;0, Bare soil ~0–0.1, Dense veg 0.6–0.9</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Leaf Optics &rarr; Calculation &rarr; Interpretation &rarr;
 </div>
 

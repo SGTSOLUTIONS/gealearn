@@ -13,22 +13,22 @@
 </ul>
 
 <h3>Installation steps</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:10px; font-weight:bold; text-align:center;">1. Download</div>
-        <div style="padding:15px; text-align:center; font-size:14px;">Go to qgis.org, then Download. Pick the installer for your operating system.</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1. Download</div>
+        <div class="gx-body">Go to qgis.org, then Download. Pick the installer for your operating system.</div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:10px; font-weight:bold; text-align:center;">2. Choose version</div>
-        <div style="padding:15px; text-align:center; font-size:14px;">LTR is stable; Latest has the newest features. Beginners should choose LTR.</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2. Choose version</div>
+        <div class="gx-body">LTR is stable; Latest has the newest features. Beginners should choose LTR.</div>
     </div>
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:10px; font-weight:bold; text-align:center;">3. Install</div>
-        <div style="padding:15px; text-align:center; font-size:14px;">Run the installer and keep the default options. On Windows you may need admin rights.</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3. Install</div>
+        <div class="gx-body">Run the installer and keep the default options. On Windows you may need admin rights.</div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:10px; font-weight:bold; text-align:center;">4. Launch</div>
-        <div style="padding:15px; text-align:center; font-size:14px;">Open QGIS. Help &gt; About shows the version and build details.</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4. Launch</div>
+        <div class="gx-body">Open QGIS. Help &gt; About shows the version and build details.</div>
     </div>
 </div>
 

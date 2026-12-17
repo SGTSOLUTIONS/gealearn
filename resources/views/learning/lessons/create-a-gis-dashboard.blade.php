@@ -1,116 +1,116 @@
-{{-- resources/views/learning/lessons/16-14-create-gis-dashboard.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 16.14: Create a GIS Dashboard
+$topic_16_14 = <<<'HTML'
+<p>A dashboard combines a map, charts and key numbers so users can see the status of a project quickly.</p>
 
-<p>
-    A dashboard combines a map, charts and key numbers so users can see the status of a project quickly.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Design KPI cards and charts</li>
-    <li>Link filters to all widgets</li>
-    <li>Use real data for testing</li>
+    <li>Choose the questions to answer</li>
+    <li>Place KPI cards, chart and map</li>
+    <li>Add filters</li>
 </ul>
 
-<h2>Visual Guide: Dashboard layout</h2>
-<div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="width: 100%; max-width: 650px; display: flex; flex-direction: column; align-items: center; background: #eef4f0; padding: 20px 10px; border-radius: 6px; font-family: sans-serif;">
-        
-        <div style="font-weight: bold; color: #005a70; margin-bottom: 15px; font-size: 14px;">Dashboard layout</div>
-        
-        <svg viewBox="0 0 650 340" style="width: 100%;">
-            <!-- KPI Cards Row -->
-            <rect x="20" y="20" width="130" height="70" fill="#fff" stroke="#005a70" stroke-width="2" rx="6" />
-            <text x="85" y="55" font-size="22" fill="#005a70" font-weight="bold" text-anchor="middle">12,480</text>
-            <text x="85" y="75" font-size="12" fill="#666" text-anchor="middle">properties</text>
-
-            <rect x="170" y="20" width="130" height="70" fill="#fff" stroke="#005a70" stroke-width="2" rx="6" />
-            <text x="235" y="55" font-size="22" fill="#005a70" font-weight="bold" text-anchor="middle">4.2 M</text>
-            <text x="235" y="75" font-size="12" fill="#666" text-anchor="middle">tax due</text>
-
-            <rect x="320" y="20" width="130" height="70" fill="#fff" stroke="#005a70" stroke-width="2" rx="6" />
-            <text x="385" y="55" font-size="22" fill="#2ecc71" font-weight="bold" text-anchor="middle">78%</text>
-            <text x="385" y="75" font-size="12" fill="#666" text-anchor="middle">collected</text>
-
-            <rect x="470" y="20" width="130" height="70" fill="#fff" stroke="#005a70" stroke-width="2" rx="6" />
-            <text x="535" y="55" font-size="22" fill="#d9534f" font-weight="bold" text-anchor="middle">22%</text>
-            <text x="535" y="75" font-size="12" fill="#666" text-anchor="middle">arrears</text>
-
-            <!-- Arrears by Ward Chart -->
-            <rect x="20" y="110" width="200" height="210" fill="#fff" stroke="#005a70" stroke-width="1" rx="6" />
-            <text x="120" y="135" font-size="13" fill="#005a70" font-weight="bold" text-anchor="middle">Arrears by ward</text>
-            
-            <!-- Bars -->
-            <rect x="40" y="240" width="20" height="60" fill="#005a70" />
-            <text x="50" y="315" font-size="10" fill="#666" text-anchor="middle">W1</text>
-            
-            <rect x="70" y="200" width="20" height="100" fill="#005a70" />
-            <text x="80" y="315" font-size="10" fill="#666" text-anchor="middle">W2</text>
-            
-            <rect x="100" y="260" width="20" height="40" fill="#005a70" />
-            <text x="110" y="315" font-size="10" fill="#666" text-anchor="middle">W3</text>
-            
-            <rect x="130" y="170" width="20" height="130" fill="#f07b24" />
-            <text x="140" y="315" font-size="10" fill="#666" text-anchor="middle">W4</text>
-            
-            <rect x="160" y="220" width="20" height="80" fill="#005a70" />
-            <text x="170" y="315" font-size="10" fill="#666" text-anchor="middle">W5</text>
-
+<h3>Visual Guide: Dashboard layout</h3>
+<div style="background:#eef5fc; border:1px solid #cfe2f3; border-radius:6px; padding:18px 16px; text-align:center; margin:15px 0;">
+    <div style="font-weight:bold; font-size:12px; color:#1b4f5c; margin-bottom:14px;">Dashboard layout</div>
+    <div style="max-width:440px; margin:0 auto; background:#fff; border:1.5px solid #a2c4c9; border-radius:6px; padding:12px;">
+        <!-- Top KPI row -->
+        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:10px;">
+            <div style="border:1px solid #cfe2f3; border-radius:5px; padding:7px 4px; background:#fff;">
+                <div style="font-size:12px; font-weight:bold; color:#1b4f5c;">12,480</div>
+                <div style="font-size:9px; color:#777;">properties</div>
+            </div>
+            <div style="border:1px solid #cfe2f3; border-radius:5px; padding:7px 4px; background:#fff;">
+                <div style="font-size:12px; font-weight:bold; color:#1b4f5c;">4.2 M</div>
+                <div style="font-size:9px; color:#777;">tax due</div>
+            </div>
+            <div style="border:1px solid #cfe2f3; border-radius:5px; padding:7px 4px; background:#fff;">
+                <div style="font-size:12px; font-weight:bold; color:#04AA6D;">78%</div>
+                <div style="font-size:9px; color:#777;">collected</div>
+            </div>
+            <div style="border:1px solid #cfe2f3; border-radius:5px; padding:7px 4px; background:#fff;">
+                <div style="font-size:12px; font-weight:bold; color:#d9534f;">22%</div>
+                <div style="font-size:9px; color:#777;">arrears</div>
+            </div>
+        </div>
+        <!-- Bottom panels row -->
+        <div style="display:grid; grid-template-columns:1.15fr 1fr 0.85fr; gap:8px;">
+            <!-- Bar chart -->
+            <div style="border:1.5px solid #1b4f5c; border-radius:5px; padding:7px; background:#fff; text-align:center;">
+                <div style="font-size:10px; font-weight:bold; color:#1b4f5c; margin-bottom:6px;">Arrears by ward</div>
+                <div style="display:flex; align-items:flex-end; justify-content:space-around; height:62px; padding:0 4px; border-bottom:1px solid #ccc;">
+                    <div style="width:10px; height:38px; background:#1b4f5c;"></div>
+                    <div style="width:10px; height:54px; background:#1b4f5c;"></div>
+                    <div style="width:10px; height:22px; background:#1b4f5c;"></div>
+                    <div style="width:10px; height:44px; background:#d95f02;"></div>
+                    <div style="width:10px; height:30px; background:#1b4f5c;"></div>
+                </div>
+                <div style="display:flex; justify-content:space-around; font-size:8px; color:#555; margin-top:2px;">
+                    <span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span>
+                </div>
+            </div>
             <!-- Map -->
-            <rect x="240" y="110" width="200" height="210" fill="#fff" stroke="#005a70" stroke-width="1" rx="6" />
-            <text x="340" y="135" font-size="13" fill="#005a70" font-weight="bold" text-anchor="middle">Map</text>
-            
-            <!-- Map Grid -->
-            <rect x="260" y="150" width="70" height="60" fill="#f5b041" stroke="#333" stroke-width="1" />
-            <rect x="340" y="150" width="40" height="60" fill="#d35400" stroke="#333" stroke-width="1" />
-            <rect x="260" y="220" width="70" height="60" fill="#fdf0e0" stroke="#333" stroke-width="1" />
-            <rect x="340" y="220" width="40" height="60" fill="#fdf0e0" stroke="#333" stroke-width="1" />
-            <rect x="390" y="150" width="40" height="60" fill="#e3f2fd" stroke="#333" stroke-width="1" />
-            <rect x="390" y="220" width="40" height="60" fill="#e3f2fd" stroke="#333" stroke-width="1" />
-
-            <!-- Collection Donut -->
-            <rect x="460" y="110" width="140" height="210" fill="#fff" stroke="#005a70" stroke-width="1" rx="6" />
-            <text x="530" y="135" font-size="13" fill="#005a70" font-weight="bold" text-anchor="middle">Collection</text>
-            
-            <!-- Donut Chart -->
-            <circle cx="530" cy="210" r="50" fill="#2ecc71" />
-            <circle cx="530" cy="210" r="50" fill="none" stroke="#e0e0e0" stroke-width="20" />
-            <path d="M 530 160 A 50 50 0 0 1 580 210 L 530 210 Z" fill="#e0e0e0" />
-            <text x="530" y="216" font-size="16" fill="#333" font-weight="bold" text-anchor="middle">78%</text>
-        </svg>
-        
-        <div style="text-align: center; font-size: 12px; color: #d9534f; margin-top: 15px;">one question per widget</div>
+            <div style="border:1.5px solid #1b4f5c; border-radius:5px; padding:7px; background:#fff; text-align:center;">
+                <div style="font-size:10px; font-weight:bold; color:#1b4f5c; margin-bottom:6px;">Map</div>
+                <div style="background:#eef5fc; border:1px solid #cfe2f3; padding:4px; display:grid; grid-template-columns:1fr 1fr; gap:3px; height:62px;">
+                    <div style="background:#fdbe85; border:1px solid #1b4f5c;"></div>
+                    <div style="background:#fff2cc; border:1px solid #1b4f5c;"></div>
+                    <div style="background:#d9e2ec; border:1px solid #1b4f5c;"></div>
+                    <div style="background:#fdbe85; border:1px solid #1b4f5c;"></div>
+                </div>
+            </div>
+            <!-- Donut chart -->
+            <div style="border:1.5px solid #1b4f5c; border-radius:5px; padding:7px; background:#fff; text-align:center;">
+                <div style="font-size:10px; font-weight:bold; color:#1b4f5c; margin-bottom:6px;">Collection</div>
+                <div style="position:relative; width:54px; height:54px; margin:4px auto 0;">
+                    <svg viewBox="0 0 40 40" width="54" height="54">
+                        <circle cx="20" cy="20" r="15" fill="none" stroke="#d9e2ec" stroke-width="6" />
+                        <circle cx="20" cy="20" r="15" fill="none" stroke="#04AA6D" stroke-width="6" stroke-dasharray="73.5 94.2" stroke-dashoffset="23.5" />
+                    </svg>
+                    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:9px; font-weight:bold; color:#1b4f5c;">78%</div>
+                </div>
+            </div>
+        </div>
     </div>
+    <div style="font-size:10px; color:#d95f02; font-weight:bold; margin-top:12px;">one question per widget</div>
 </div>
 
-<h2>Steps</h2>
-<div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">1</div>
-        <div>List the questions the users must answer, e.g. how many properties, how much is due.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">2</div>
-        <div>Prepare the summary data (per ward) in the database or a CSV file.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">3</div>
-        <div>Place <strong>KPI cards</strong> across the top.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">4</div>
-        <div>Add a bar chart and a map that use the same data.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">5</div>
-        <div>Add filters (ward, date) that update every part together.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">6</div>
-        <div>Test on different screen sizes and with real data.</div>
-    </div>
-</div>
+<h3>Building a dashboard</h3>
+<ol>
+    <li>List the questions the users must answer, e.g. how many properties, how much is due.</li>
+    <li>Prepare the summary data (per ward) in the database or a CSV file.</li>
+    <li>Place KPI cards across the top.</li>
+    <li>Add a bar chart and a map that use the same data.</li>
+    <li>Add filters (ward, date) that update every part together.</li>
+    <li>Test on different screen sizes and with real data.</li>
+</ol>
 
-<div class="tip">
-    <p style="margin:0"><strong>Quick tip:</strong> Fewer, clearer widgets beat a crowded screen.</p>
+<h3>Dashboard parts</h3>
+<p>Each part answers one clear question.</p>
+<ul>
+    <li><strong>KPI cards:</strong> A few key numbers at the top.</li>
+    <li><strong>Bar chart:</strong> Compares values across wards.</li>
+    <li><strong>Map:</strong> Shows where the values are high or low.</li>
+    <li><strong>Filters:</strong> Ward and date controls for all parts.</li>
+</ul>
+
+<h3>Keeping the dashboard clear</h3>
+<p>A dashboard works best when it stays focused.</p>
+<ul>
+    <li>Give each widget one question, and remove any that nobody uses.</li>
+    <li>Put the most important number at the top left, where the eye starts.</li>
+</ul>
+
+<h3>Data, speed and screen sizes</h3>
+<ul>
+    <li><strong>Summary data:</strong> Summarise the data on the server instead of sending every record. This keeps the dashboard fast.</li>
+    <li><strong>Linked views:</strong> Clicking a ward on the map can filter the charts. It helps users move from the overview to the detail.</li>
+    <li><strong>Real data:</strong> Test with real numbers, because sample data hides long names and empty values.</li>
+</ul>
+
+<div class="tip" style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Fewer, clearer widgets beat a crowded screen.</p>
 </div>
+HTML;
+echo $topic_16_14;
+?>

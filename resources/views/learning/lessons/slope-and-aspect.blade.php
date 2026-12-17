@@ -13,16 +13,16 @@
 </ul>
 
 <h3>Slope and Aspect compared</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#282A35; color:white; padding:10px; font-weight:bold;">Slope</div>
-        <div style="padding:15px; font-size:14px;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Slope</div>
+        <div class="gx-body">
             The steepness of the terrain. Usually measured in degrees (0° to 90°) or percent rise. A slope of 0° is completely flat, while 90° is a vertical cliff.
         </div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#04AA6D; color:white; padding:10px; font-weight:bold;">Aspect</div>
-        <div style="padding:15px; font-size:14px;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Aspect</div>
+        <div class="gx-body">
             The compass direction the downslope faces. Measured in degrees from North (0° to 360°). Flat areas are assigned a value of -1.
         </div>
     </div>

@@ -1,18 +1,16 @@
-{{-- resources/views/learning/lessons/16-10-create-web-gis-application.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 16.10: Create a Web GIS Application
+$topic_16_10 = <<<'HTML'
+<p>A web GIS application serves map layers and data from a server to a browser using HTML, CSS and JavaScript.</p>
 
-<p>
-    A simple web GIS shows your layers in a browser with a base map, a layer switcher and popups.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Export data as GeoJSON</li>
-    <li>Load GeoJSON into Leaflet</li>
-    <li>Add popups and layer controls</li>
+    <li>Set up the project folders</li>
+    <li>Load a map and a data layer</li>
+    <li>Connect the map to a server API</li>
 </ul>
 
-<h2>Visual Guide: A simple web map page</h2>
+<h3>Visual Guide: A simple web map page</h3>
 <div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
     <div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; background: #eef4f0; padding: 15px; border-radius: 6px;">
         <div style="font-weight: bold; color: #005a70; margin-bottom: 10px;">A simple web map page</div>
@@ -84,34 +82,34 @@
     </div>
 </div>
 
-<h2>Steps</h2>
-<div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">1</div>
-        <div>Export your layer as GeoJSON in EPSG:4326 (<strong>Export > Save Features As</strong>).</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">2</div>
-        <div>Create an HTML page with a map container and load the Leaflet library.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">3</div>
-        <div>Add an OpenStreetMap base layer and set the starting view.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">4</div>
-        <div>Load the GeoJSON file and draw it on the map.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">5</div>
-        <div>Add a popup that shows the main attributes of each feature.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">6</div>
-        <div>Add a layer control, then test on a phone and a desktop browser.</div>
-    </div>
-</div>
+<h3>Building the application</h3>
+<ol>
+    <li>Create a project folder with <code>index.html</code>, <code>style.css</code> and <code>app.js</code>.</li>
+    <li>Load Leaflet or OpenLayers CSS and JS in <code>index.html</code> and add <code>&lt;div id="map"&gt;</code>.</li>
+    <li>Initialise the map, set the view and add a tile base layer.</li>
+    <li>Create a server endpoint (for example <code>wards.php</code>) that returns GeoJSON from PostGIS.</li>
+    <li>Use <code>fetch()</code> in JavaScript to load the GeoJSON and add it to the map.</li>
+    <li>Add popups, a legend and basic controls, then test in the browser.</li>
+</ol>
 
-<div class="tip">
-    <p style="margin:0"><strong>Quick tip:</strong> Serve the page from a small web server; browsers block data files opened directly from disk.</p>
+<h3>Front-end and back-end</h3>
+<p>Keep the browser focused on display and the server focused on data.</p>
+<ul>
+    <li><strong>Front end:</strong> HTML structure, CSS layout and JavaScript map code.</li>
+    <li><strong>Back end:</strong> PHP or Node endpoint that queries the spatial database and returns JSON.</li>
+    <li><strong>API:</strong> Simple URLs such as <code>/api/wards</code> that the browser can call with fetch.</li>
+</ul>
+
+<h3>Testing and safety</h3>
+<ul>
+    <li><strong>Check the network tab:</strong> Confirm the request returns 200 and valid GeoJSON.</li>
+    <li><strong>Server secrets:</strong> Keep database passwords on the server, never in browser code.</li>
+    <li><strong>Input safety:</strong> Use prepared statements when the API takes user parameters.</li>
+</ul>
+
+<div class="tip" style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Start with one endpoint and one layer, then add filters and popups.</p>
 </div>
+HTML;
+echo $topic_16_10;
+?>

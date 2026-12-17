@@ -15,34 +15,34 @@
 </ul>
 
 <h2>Visual Guide: The Four-Step Script Flow</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0; text-align: center; font-size: 12px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 8px; font-weight: bold;">1 Read</div>
-        <div style="padding: 8px; background: #fff;">open files, databases, APIs</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Read</div>
+        <div class="gx-body">open files, databases, APIs</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 8px; font-weight: bold;">2 Process</div>
-        <div style="padding: 8px; background: #fff;">reproject, clean, filter</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Process</div>
+        <div class="gx-body">reproject, clean, filter</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 8px; font-weight: bold;">3 Analyse</div>
-        <div style="padding: 8px; background: #fff;">buffer, join, summarise</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Analyse</div>
+        <div class="gx-body">buffer, join, summarise</div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 8px; font-weight: bold;">4 Save</div>
-        <div style="padding: 8px; background: #fff;">files, maps, reports</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Save</div>
+        <div class="gx-body">files, maps, reports</div>
     </div>
 </div>
 
 <h3>Why Script GIS Work?</h3>
-<div style="display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 8px; border-radius: 4px; background: #f9f9f9; width: 22%;"><strong>Repeatable</strong></div>
-    <div style="border: 1px solid #ccc; padding: 8px; border-radius: 4px; background: #f9f9f9; width: 22%;"><strong>Fast on many files</strong></div>
-    <div style="border: 1px solid #ccc; padding: 8px; border-radius: 4px; background: #f9f9f9; width: 22%;"><strong>Fewer manual errors</strong></div>
-    <div style="border: 1px solid #ccc; padding: 8px; border-radius: 4px; background: #f9f9f9; width: 22%;"><strong>Easy to share</strong></div>
+<div class="gx-chips">
+    <div class="gx-chip"><strong>Repeatable</strong></div>
+    <div class="gx-chip"><strong>Fast on many files</strong></div>
+    <div class="gx-chip"><strong>Fewer manual errors</strong></div>
+    <div class="gx-chip"><strong>Easy to share</strong></div>
 </div>
 
 <p>

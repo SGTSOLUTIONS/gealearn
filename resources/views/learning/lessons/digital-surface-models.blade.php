@@ -11,24 +11,24 @@
 </ul>
 
 <h3>Visual Guide: DSM vs. DTM</h3>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 30%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 8px; font-weight: bold;">DSM (Top Surface)</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">Captures the tops of buildings, trees, and the ground</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">DSM (Top Surface)</div>
+        <div class="gx-body">Captures the tops of buildings, trees, and the ground</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 30%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 8px; font-weight: bold;">DTM (Bare Earth)</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">Ground only, all objects and vegetation removed</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">DTM (Bare Earth)</div>
+        <div class="gx-body">Ground only, all objects and vegetation removed</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 30%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 8px; font-weight: bold;">nDSM = DSM - DTM</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">The normalized DSM isolates object heights (Canopy Height Model)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">nDSM = DSM - DTM</div>
+        <div class="gx-body">The normalized DSM isolates object heights (Canopy Height Model)</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Surface &rarr; Terrain &rarr; Object Height &rarr;
 </div>
 

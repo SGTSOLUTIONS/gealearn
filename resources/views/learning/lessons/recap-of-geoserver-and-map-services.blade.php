@@ -2,7 +2,7 @@
 {{-- CONTENT ONLY --}}
 
 <p>
-    The 18 topics go from installing GeoServer to publishing data, serving it through OGC services, tuning and securing it, and connecting web clients.
+    The 17 topics go from installing GeoServer to publishing data, serving it through OGC services, tuning and securing it, and connecting web clients.
 </p>
 
 <h2>Learning goals</h2>
@@ -12,39 +12,39 @@
 </ul>
 
 <h2>Visual Guide: The GeoServer Workflow</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; text-align: center; margin: 30px 0; font-size: 11px;">
-    <div style="width: 18%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Set up</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Set up</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            11.1 Introduction<br>11.2 Installation
+            12.1 Introduction<br>12.2 Installation
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Publish</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Publish</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            11.3 Workspaces<br>11.4 Vector layers<br>11.5 Raster layers<br>11.6 PostGIS<br>11.7 CRS<br>11.8 SLD styling
+            12.3 Workspaces<br>12.4 Vector layers<br>12.5 Raster layers<br>12.6 PostGIS<br>12.7 CRS<br>12.8 SLD styling
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Services</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Services</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            11.9 WMS<br>11.10 WFS<br>11.11 WCS<br>11.12 WMTS
+            12.9 WMS<br>12.10 WFS<br>12.11 WCS<br>12.12 WMTS
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Tune</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Tune</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            11.13 Tile caching<br>11.14 Security<br>11.15 Performance
+            12.13 Tile caching<br>12.14 Security<br>12.15 Performance
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Connect</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Connect</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            11.16 OpenLayers<br>11.17 CesiumJS<br>11.18 Troubleshooting
+            12.16 OpenLayers<br>12.17 CesiumJS<br>12.18 Troubleshooting
         </div>
     </div>
 </div>
@@ -68,5 +68,5 @@
 </ul>
 
 <div class="tip">
-    <p style="margin:0"><strong>Next:</strong> Module 12 &mdash; 3D GIS Development (3D data formats, 3D Tiles, CesiumJS, terrain and building visualization).</p>
+    <p style="margin:0"><strong>Next:</strong> Module 13 &mdash; 3D GIS Development (3D data formats, 3D Tiles, CesiumJS, terrain and building visualization).</p>
 </div>

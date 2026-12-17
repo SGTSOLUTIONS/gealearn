@@ -1,216 +1,84 @@
+<?php
+// Topic 16.6: Perform Buffer Analysis
+$topic_16_6 = <<<'HTML'
+<p>A buffer draws a zone of a set distance around features, used to ask what lies nearby.</p>
 
-{{-- resources/views/learning/lessons/16-6-perform-buffer-analysis.blade.php --}}
-{{-- CONTENT ONLY --}}
-
-<p>
-    A buffer creates a zone at a specified distance around features.
-    It helps identify nearby features, such as buildings within 50 metres of a road.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Create a buffer around features</li>
-    <li>Use a projected CRS for measurements in metres</li>
-    <li>Select features inside the buffer</li>
+    <li>Make a buffer zone</li>
+    <li>Select features inside it</li>
+    <li>Count or export the result</li>
 </ul>
 
-<h2>Visual Guide: A 50 m buffer around a road</h2>
-
-<div style="display: flex; justify-content: center; margin: 20px 0;">
-
-    <div style="width: 100%; max-width: 650px; font-family: Arial, sans-serif;">
-
-        <svg viewBox="0 0 637 350"
-             width="100%"
-             xmlns="http://www.w3.org/2000/svg"
-             role="img"
-             aria-label="A 50 metre buffer around a road showing buildings inside and outside the buffer">
-
-            <!-- Background -->
-            <rect width="637" height="350" fill="#eef5f4"/>
-
-            <!-- Main Heading -->
-            <text x="318" y="15"
-                  text-anchor="middle"
-                  font-size="12"
-                  font-weight="bold"
-                  fill="#176477">
-                A 50 m buffer around a road
-            </text>
-
-            <!-- Study Area -->
-            <rect x="100" y="39"
-                  width="435" height="256"
-                  fill="#edf5ed"
-                  stroke="#9bc5c5"
-                  stroke-width="1.5"/>
-
-            <!-- Buffer Zone -->
-            <path d="
-                M 100 187
-                L 198 139
-                L 311 103
-                L 480 39
-                L 535 39
-                L 535 133
-                L 455 176
-                L 329 210
-                L 230 239
-                L 120 295
-                L 100 295
-                Z"
-                fill="#e9cdb5"
-                opacity="0.95"/>
-
-            <!-- Road -->
-            <path d="
-                M 110 241
-                L 225 190
-                L 327 155
-                L 430 127
-                L 529 75"
-                fill="none"
-                stroke="#292929"
-                stroke-width="7"/>
-
-            <!-- Road Centre Line -->
-            <path d="
-                M 110 241
-                L 225 190
-                L 327 155
-                L 430 127
-                L 529 75"
-                fill="none"
-                stroke="#eeeeee"
-                stroke-width="1.8"
-                stroke-dasharray="9 6"/>
-
-            <!-- Legend -->
-            <text x="157" y="58"
-                  font-size="11"
-                  font-style="italic"
-                  fill="#687b7d">
-                highlighted = inside the buffer
-            </text>
-
-            <!-- 50 m Measurement Line -->
-            <line x1="311" y1="103"
-                  x2="327" y2="155"
-                  stroke="#ed5415"
-                  stroke-width="2.5"/>
-
-            <!-- Measurement Points -->
-            <circle cx="311" cy="103"
-                    r="3.5"
-                    fill="#ed5415"/>
-
-            <circle cx="327" cy="155"
-                    r="3.5"
-                    fill="#ed5415"/>
-
-            <!-- Distance Label -->
-            <text x="265" y="115"
-                  font-size="13"
-                  font-weight="bold"
-                  fill="#ed5415">
-                50 m
-            </text>
-
-            <!-- Buildings Outside Buffer -->
-            <g fill="#ffffff"
-               stroke="#17677c"
-               stroke-width="1.5">
-
-                <rect x="177" y="95" width="18" height="18"/>
-                <rect x="242" y="85" width="18" height="18"/>
-                <rect x="299" y="70" width="18" height="18"/>
-                <rect x="353" y="63" width="18" height="18"/>
-
-                <rect x="126" y="142" width="18" height="18"/>
-
-                <rect x="400" y="204" width="18" height="18"/>
-                <rect x="465" y="189" width="18" height="18"/>
-
-                <rect x="256" y="236" width="18" height="18"/>
-                <rect x="335" y="236" width="18" height="18"/>
-                <rect x="454" y="246" width="18" height="18"/>
-
-            </g>
-
-            <!-- Buildings Inside Buffer -->
-            <g fill="#ffc46b"
-               stroke="#f07816"
-               stroke-width="1.7">
-
-                <rect x="386" y="74" width="18" height="18"/>
-                <rect x="425" y="67" width="18" height="18"/>
-                <rect x="263" y="131" width="18" height="18"/>
-                <rect x="494" y="117" width="18" height="18"/>
-                <rect x="126" y="204" width="18" height="18"/>
-                <rect x="166" y="258" width="18" height="18"/>
-
-            </g>
-
-            <!-- Bottom Caption -->
-            <text x="318" y="326"
-                  text-anchor="middle"
-                  font-size="11"
-                  font-weight="bold"
-                  fill="#e65d19">
-                what lies inside the zone?
-            </text>
-
+<h3>Visual Guide: A 50 m buffer around a road</h3>
+<div style="background:#eef5fc; border:1px solid #cfe2f3; border-radius:6px; padding:16px; text-align:center; margin:15px 0;">
+    <div style="font-weight:bold; font-size:12px; color:#1b4f5c; margin-bottom:10px;">A 50 m buffer around a road</div>
+    <div style="max-width:460px; margin:0 auto; background:#f9f9f9; border:1px solid #a2c4c9; padding:10px; position:relative;">
+        <svg viewBox="0 0 420 150" width="100%">
+            <path d="M20,120 Q160,75 390,25 L395,50 Q165,100 25,140 Z" fill="#f4d8c8" opacity="0.8" />
+            <path d="M22,128 Q160,85 392,35" fill="none" stroke="#1b4f5c" stroke-width="5" />
+            <path d="M22,128 Q160,85 392,35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="6,4" />
+            <line x1="195" y1="72" x2="220" y2="92" stroke="#d95f02" stroke-width="2" />
+            <circle cx="195" cy="72" r="3" fill="#d95f02" />
+            <text x="150" y="70" font-size="10" fill="#d95f02" font-weight="bold">50 m</text>
+            <text x="80" y="20" font-size="10" fill="#555" font-style="italic">highlighted = inside the buffer</text>
+            <!-- Outside boxes -->
+            <rect x="55" y="45" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
+            <rect x="95" y="25" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
+            <rect x="145" y="18" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
+            <rect x="235" y="15" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
+            <rect x="45" y="100" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
+            <rect x="150" y="115" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
+            <rect x="210" y="110" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
+            <rect x="270" y="105" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
+            <rect x="330" y="95" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
+            <!-- Inside boxes (highlighted) -->
+            <rect x="70" y="90" width="14" height="14" fill="#ffe599" stroke="#d95f02" stroke-width="2" />
+            <rect x="165" y="72" width="14" height="14" fill="#ffe599" stroke="#d95f02" stroke-width="2" />
+            <rect x="265" y="42" width="14" height="14" fill="#ffe599" stroke="#d95f02" stroke-width="2" />
+            <rect x="295" y="30" width="14" height="14" fill="#ffe599" stroke="#d95f02" stroke-width="2" />
+            <rect x="345" y="50" width="14" height="14" fill="#ffe599" stroke="#d95f02" stroke-width="2" />
         </svg>
-
     </div>
+    <div style="font-size:11px; color:#d9534f; margin-top:10px;">what lies inside the zone?</div>
 </div>
 
-<h2>Steps</h2>
+<h3>Finding buildings near a road</h3>
+<ol>
+    <li>Use a layer in a projected CRS so the distance is in metres.</li>
+    <li>Open Vector &gt; Geoprocessing Tools &gt; Buffer.</li>
+    <li>Choose the input layer (for example roads) and a distance of 50 metres.</li>
+    <li>Tick Dissolve result to get one clean zone, then run the tool.</li>
+    <li>Use Select by Location (buildings that intersect the buffer) to find what lies inside.</li>
+    <li>Count or export the selection (View &gt; Statistical Summary, or Export &gt; Save Selected Features As).</li>
+</ol>
 
-<div>
+<h3>Buffer settings</h3>
+<p>A few settings decide how the zone looks and how it is used.</p>
+<ul>
+    <li><strong>Input layer:</strong> The roads, schools or pipes you buffer.</li>
+    <li><strong>Distance:</strong> The width of the zone, such as 50 metres.</li>
+    <li><strong>Dissolve:</strong> Merges overlapping buffers into one zone.</li>
+    <li><strong>Select by Location:</strong> Picks features that intersect the zone.</li>
+</ul>
 
-    <!-- Step 1 -->
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">1</div>
-        <div>Use a layer in a projected CRS so the buffer distance is measured in metres.</div>
-    </div>
+<h3>Why the CRS matters</h3>
+<p>A buffer is only as good as the units behind it.</p>
+<ul>
+    <li>The distance is read in the units of the layer CRS, so metres need a projected CRS.</li>
+    <li>Check a known distance with the Measure tool to confirm the zone is the right size.</li>
+</ul>
 
-    <!-- Step 2 -->
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">2</div>
-        <div>Open <strong>Vector &gt; Geoprocessing Tools &gt; Buffer</strong>.</div>
-    </div>
+<h3>Using buffers in practice</h3>
+<ul>
+    <li><strong>Typical uses:</strong> Buffers show properties near a road, homes near a hospital or land close to a river. They answer the question of what lies within a distance.</li>
+    <li><strong>Fixed and variable distances:</strong> A fixed distance gives one width for all features. A field can supply a different distance to each feature.</li>
+    <li><strong>Dissolve option:</strong> Without dissolve, overlapping buffers stay separate. This can cause repeated counts in a join, so choose it on purpose.</li>
+</ul>
 
-    <!-- Step 3 -->
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">3</div>
-        <div>Select the input layer (such as roads) and enter a buffer distance of <strong>50 metres</strong>.</div>
-    </div>
-
-    <!-- Step 4 -->
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">4</div>
-        <div>Enable <strong>Dissolve result</strong> to combine overlapping buffer areas into one zone, then run the tool.</div>
-    </div>
-
-    <!-- Step 5 -->
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">5</div>
-        <div>Use <strong>Select by Location</strong> to select buildings that intersect the buffer.</div>
-    </div>
-
-    <!-- Step 6 -->
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 24px; height: 24px; border-radius: 50%; text-align: center; line-height: 24px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">6</div>
-        <div>Count the selected buildings or export them using <strong>Export &gt; Save Selected Features As</strong>.</div>
-    </div>
-
+<div class="tip" style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> A buffer in a geographic CRS uses degrees, not metres: reproject first.</p>
 </div>
-
-<!-- Quick Tip -->
-<div class="tip">
-    <p style="margin: 0;">
-        <strong>Quick tip:</strong> A geographic CRS uses degrees rather than metres.
-        Reproject the layer to a suitable projected CRS before creating a distance-based buffer.
-    </p>
-</div>
+HTML;
+echo $topic_16_6;
+?>

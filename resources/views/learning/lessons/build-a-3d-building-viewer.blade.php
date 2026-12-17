@@ -1,18 +1,16 @@
-{{-- resources/views/learning/lessons/16-13-build-3d-building-viewer.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 16.13: Build a 3D Building Viewer
+$topic_16_13 = <<<'HTML'
+<p>A 3D viewer extrudes building footprints by their height to show a city in three dimensions.</p>
 
-<p>
-    A 3D viewer extrudes building footprints by their height to show a city in three dimensions.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Prepare a footprint layer with heights</li>
-    <li>Load GeoJSON into CesiumJS</li>
-    <li>Set extrusion height and camera view</li>
+    <li>Prepare a height field</li>
+    <li>Export footprints as GeoJSON</li>
+    <li>Extrude them in CesiumJS</li>
 </ul>
 
-<h2>Visual Guide: Extruding footprints into buildings</h2>
+<h3>Visual Guide: Extruding footprints into buildings</h3>
 <div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
     <div style="width: 100%; max-width: 650px; display: flex; flex-direction: column; align-items: center; background: #eef4f0; padding: 20px 10px; border-radius: 6px; font-family: sans-serif;">
         
@@ -91,34 +89,42 @@
     </div>
 </div>
 
-<h2>Steps</h2>
-<div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">1</div>
-        <div>Prepare a footprint layer with a numeric height field (metres, or floors x 3).</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">2</div>
-        <div>Check that geometries are valid and the CRS is <strong>EPSG:4326</strong> for web use.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">3</div>
-        <div>Export the layer as <strong>GeoJSON</strong>.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">4</div>
-        <div>In CesiumJS, create a <strong>Viewer</strong> and load the GeoJSON as a data source.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">5</div>
-        <div>Set each polygon's <strong>extruded height</strong> from the height field and colour by use or height.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">6</div>
-        <div>Fly the camera to the data and tilt the view to check the result.</div>
-    </div>
-</div>
+<h3>Extruding buildings in 3D</h3>
+<ol>
+    <li>Prepare a footprint layer with a numeric height field (metres, or floors x 3).</li>
+    <li>Check that geometries are valid and the CRS is EPSG:4326 for web use.</li>
+    <li>Export the layer as GeoJSON.</li>
+    <li>In CesiumJS, create a Viewer and load the GeoJSON as a data source.</li>
+    <li>Set each polygon's extruded height from the height field and colour by use or height.</li>
+    <li>Fly the camera to the data and tilt the view to check the result.</li>
+</ol>
 
-<div class="tip">
-    <p style="margin:0"><strong>Quick tip:</strong> Missing or zero heights give flat buildings: check the height field first.</p>
+<h3>What a 3D viewer needs</h3>
+<p>Flat shapes become buildings once they have a height.</p>
+<ul>
+    <li>Footprints: Building outlines as polygons.</li>
+    <li>Height field: A number in metres for each building.</li>
+    <li>GeoJSON: The format the viewer reads.</li>
+    <li>Viewer: The CesiumJS globe that draws the buildings.</li>
+</ul>
+
+<h3>Fixing flat or missing buildings</h3>
+<p>Most 3D problems trace back to the height data.</p>
+<ul>
+    <li>Colour the buildings by use or height to make the model easier to read.</li>
+    <li>If floors are known but heights are not, about 3 metres per floor is a reasonable start.</li>
+</ul>
+
+<h3>Heights, tokens and performance</h3>
+<ul>
+    <li>Sources of height: Height can come from floor counts, drone surveys or LiDAR. Note which source you used.</li>
+    <li>Order of work: Clean the footprint geometry and the height field first. Keep the token out of shared scripts.</li>
+    <li>Performance: Thousands of buildings can slow the browser. Stream them as 3D Tiles for a large city.</li>
+</ul>
+
+<div class="tip" style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Missing or zero heights give flat buildings: check the height field first.</p>
 </div>
+HTML;
+echo $topic_16_13;
+?>

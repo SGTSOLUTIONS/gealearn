@@ -12,76 +12,74 @@
     <li>Complete the practice checklist</li>
 </ul>
 
+
 <h2>Visual Guide: Module 16 Structure</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; font-size: 11px;">
-    
-    <!-- Box 1: Make maps -->
-    <div style="width: 18%; display: flex; flex-direction: column;">
-        <div style="background: #2c3e50; color: white; padding: 6px; text-align: center; font-weight: bold; border-radius: 4px 4px 0 0;">1 Make maps</div>
-        <div style="border: 2px solid #2c3e50; border-top: none; padding: 8px; flex-grow: 1; background: #fff; border-radius: 0 0 4px 4px;">
-            16.1 First map<br><br>
-            16.2 Shapefiles<br><br>
-            16.3 CSV to points<br><br>
-            16.4 Polygons
+
+<div class="gx-flow">
+
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Make Maps</div>
+        <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.6;">
+            17.1 First map<br>
+            17.2 Shapefiles<br>
+            17.3 CSV to points<br>
+            17.4 Polygons
         </div>
     </div>
 
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 5px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
-    <!-- Box 2: Analyse -->
-    <div style="width: 18%; display: flex; flex-direction: column;">
-        <div style="background: #27ae60; color: white; padding: 6px; text-align: center; font-weight: bold; border-radius: 4px 4px 0 0;">2 Analyse</div>
-        <div style="border: 2px solid #27ae60; border-top: none; padding: 8px; flex-grow: 1; background: #fff; border-radius: 0 0 4px 4px;">
-            16.5 Areas<br><br>
-            16.6 Buffers<br><br>
-            16.7 Spatial joins<br><br>
-            16.8 Choropleth
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Analyse</div>
+        <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.6;">
+            17.5 Areas<br>
+            17.6 Buffers<br>
+            17.7 Spatial joins<br>
+            17.8 Choropleth
         </div>
     </div>
 
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 5px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
-    <!-- Box 3: Property -->
-    <div style="width: 18%; display: flex; flex-direction: column;">
-        <div style="background: #2980b9; color: white; padding: 6px; text-align: center; font-weight: bold; border-radius: 4px 4px 0 0;">3 Property</div>
-        <div style="border: 2px solid #2980b9; border-top: none; padding: 8px; flex-grow: 1; background: #fff; border-radius: 0 0 4px 4px;">
-            16.9 Property mapping<br><br>
-            16.15 Property tax
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Property</div>
+        <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.6;">
+            17.9 Property mapping<br>
+            17.15 Property tax
         </div>
     </div>
 
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 5px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
-    <!-- Box 4: Go online -->
-    <div style="width: 18%; display: flex; flex-direction: column;">
-        <div style="background: #8e44ad; color: white; padding: 6px; text-align: center; font-weight: bold; border-radius: 4px 4px 0 0;">4 Go online</div>
-        <div style="border: 2px solid #8e44ad; border-top: none; padding: 8px; flex-grow: 1; background: #fff; border-radius: 0 0 4px 4px;">
-            16.10 Web GIS app<br><br>
-            16.11 PostGIS + GeoServer<br><br>
-            16.12 OpenLayers<br><br>
-            16.13 3D viewer
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Go Online</div>
+        <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.6;">
+            17.10 Web GIS app<br>
+            17.11 PostGIS + GeoServer<br>
+            17.12 OpenLayers<br>
+            17.13 3D viewer
         </div>
     </div>
 
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 5px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
-    <!-- Box 5: Deliver -->
-    <div style="width: 18%; display: flex; flex-direction: column;">
-        <div style="background: #d35400; color: white; padding: 6px; text-align: center; font-weight: bold; border-radius: 4px 4px 0 0;">5 Deliver</div>
-        <div style="border: 2px solid #d35400; border-top: none; padding: 8px; flex-grow: 1; background: #fff; border-radius: 0 0 4px 4px;">
-            16.14 Dashboard<br><br>
-            16.16 End-to-end project
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Deliver</div>
+        <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.6;">
+            17.14 Dashboard<br>
+            17.16 End-to-end project
         </div>
     </div>
 
 </div>
 
-<div style="text-align: center; font-size: 12px; color: #d9534f; margin-bottom: 20px; font-weight: bold;">
-    Make maps &rarr; Analyse &rarr; Build systems &rarr; Go online &rarr; Deliver
+<div class="gx-caption">
+    Make Maps &rarr; Analyse &rarr; Build Systems &rarr; Go Online &rarr; Deliver
 </div>
+
 
 <p>
-    The diagram shows the structure of Module 16. The 16 examples build on each other, from a first map in QGIS to a complete end-to-end GIS project. The practice checklist below helps reinforce learning. Next up is Module 17 - GIS Exercises and Practice (exercises, practice problems, mini projects, case studies, quiz and capstone).
+    The diagram shows the structure of Module 17. The 16 examples build on each other, from a first map in QGIS to a complete end-to-end GIS project. The practice checklist below helps reinforce learning.
 </p>
 
 <h2>Practice checklist</h2>

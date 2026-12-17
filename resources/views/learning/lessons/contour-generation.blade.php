@@ -11,18 +11,18 @@
 </ul>
 
 <h3>Contour settings</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#282A35; color:white; padding:10px; font-weight:bold;">Input</div>
-        <div style="padding:15px; font-size:14px;">A DEM raster. Ensure it has no gaps or black NoData edges.</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Input</div>
+        <div class="gx-body">A DEM raster. Ensure it has no gaps or black NoData edges.</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#04AA6D; color:white; padding:10px; font-weight:bold;">Interval</div>
-        <div style="padding:15px; font-size:14px;">The vertical distance between lines. For a 1:50,000 map, 10m or 20m is standard.</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Interval</div>
+        <div class="gx-body">The vertical distance between lines. For a 1:50,000 map, 10m or 20m is standard.</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#2196F3; color:white; padding:10px; font-weight:bold;">Output</div>
-        <div style="padding:15px; font-size:14px;">A line vector layer with an elevation attribute for labelling.</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Output</div>
+        <div class="gx-body">A line vector layer with an elevation attribute for labelling.</div>
     </div>
 </div>
 

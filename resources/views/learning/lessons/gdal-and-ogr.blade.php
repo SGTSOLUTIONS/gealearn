@@ -25,13 +25,13 @@
     geospatial data formats without needing separate software for each format.
 </p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; margin:20px 0;">
+<div class="gx-flow">
 
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">
             GDAL – Raster Data
         </div>
-        <div style="padding:15px;">
+        <div class="gx-body">
             <p>Works with raster datasets made up of pixels or grid cells.</p>
             <p><strong>Examples:</strong></p>
             <ul>
@@ -42,11 +42,11 @@
         </div>
     </div>
 
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">
             OGR – Vector Data
         </div>
-        <div style="padding:15px;">
+        <div class="gx-body">
             <p>Works with vector datasets containing points, lines and polygons.</p>
             <p><strong>Examples:</strong></p>
             <ul>

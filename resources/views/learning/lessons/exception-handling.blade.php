@@ -1,4 +1,4 @@
-```blade
+
 {{-- resources/views/learning/lessons/8-14-shapely.blade.php --}}
 {{-- CONTENT ONLY --}}
 

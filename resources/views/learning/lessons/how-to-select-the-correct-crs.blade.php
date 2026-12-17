@@ -12,41 +12,41 @@ $crs_10 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Five-Step CRS Selection</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Area Scope</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">City, state, country, or global</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Area Scope</div>
+        <div class="gx-body">City, state, country, or global</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 GCS vs PCS</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Lat/lon degrees or projected grid</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 GCS vs PCS</div>
+        <div class="gx-body">Lat/lon degrees or projected grid</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Local CRS</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Local UTM zone or national grid</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Local CRS</div>
+        <div class="gx-body">Local UTM zone or national grid</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Check Units</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Metres or feet for length/area</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Check Units</div>
+        <div class="gx-body">Metres or feet for length/area</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Match Task</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Web display, buffers, or area</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Match Task</div>
+        <div class="gx-body">Web display, buffers, or area</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Identify extent &amp; coordinate type &rarr; Pick region-fit CRS &rarr; Match units to analysis goal &rarr;
 </div>
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Surveys &amp; Roads &rarr; Local UTM</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Wide Area &rarr; Albers Equal-Area</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Web Basemaps &rarr; EPSG:3857 Only</div>
+<div class="gx-chips">
+    <div class="gx-chip">Surveys &amp; Roads &rarr; Local UTM</div>
+    <div class="gx-chip">Wide Area &rarr; Albers Equal-Area</div>
+    <div class="gx-chip">Web Basemaps &rarr; EPSG:3857 Only</div>
 </div>
 
 <h3>Recommended CRS by task</h3>

@@ -11,18 +11,18 @@
 </ul>
 
 <h3>Pieces in the output</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#282A35; color:white; padding:10px; font-weight:bold;">A only</div>
-        <div style="padding:15px; font-size:14px;">Attributes of layer A; layer B is NULL.</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">A only</div>
+        <div class="gx-body">Attributes of layer A; layer B is NULL.</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#04AA6D; color:white; padding:10px; font-weight:bold;">A + B</div>
-        <div style="padding:15px; font-size:14px;">The overlap, with both sets of attributes.</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">A + B</div>
+        <div class="gx-body">The overlap, with both sets of attributes.</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#2196F3; color:white; padding:10px; font-weight:bold;">B only</div>
-        <div style="padding:15px; font-size:14px;">Attributes of layer B; layer A is NULL.</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">B only</div>
+        <div class="gx-body">Attributes of layer B; layer A is NULL.</div>
     </div>
 </div>
 

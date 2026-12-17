@@ -165,49 +165,32 @@
     }
 </style>
 
-<div class="batch-flow">
-
-    <div class="batch-flow-track">
-
-        <div class="batch-flow-step">
-            <div class="batch-flow-number">01</div>
-            <h3>Input Files</h3>
-            <p>Find all matching GIS datasets in the input folder.</p>
-        </div>
-
-        <div class="batch-flow-arrow">➜</div>
-
-        <div class="batch-flow-step">
-            <div class="batch-flow-number">02</div>
-            <h3>Loop Through Files</h3>
-            <p>Access each dataset one at a time using a Python loop.</p>
-        </div>
-
-        <div class="batch-flow-arrow">➜</div>
-
-        <div class="batch-flow-step process">
-            <div class="batch-flow-number">03</div>
-            <h3>Process Data</h3>
-            <p>Apply the same GIS operation to every dataset.</p>
-        </div>
-
-        <div class="batch-flow-arrow">➜</div>
-
-        <div class="batch-flow-step output">
-            <div class="batch-flow-number">04</div>
-            <h3>Save Results</h3>
-            <p>Write each processed dataset to the output folder.</p>
-        </div>
-
-        <div class="batch-flow-arrow">➜</div>
-
-        <div class="batch-flow-step error">
-            <div class="batch-flow-number">05</div>
-            <h3>Error Handling</h3>
-            <p>Record failed files and continue processing the remaining datasets.</p>
-        </div>
-
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Input Files</div>
+        <div class="gx-body">Find all matching GIS datasets in the input folder.</div>
     </div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Loop Through Files</div>
+        <div class="gx-body">Access each dataset one at a time using a Python loop.</div>
+    </div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Process Data</div>
+        <div class="gx-body">Apply the same GIS operation to every dataset.</div>
+    </div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Save Results</div>
+        <div class="gx-body">Write each processed dataset to the output folder.</div>
+    </div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Error Handling</div>
+        <div class="gx-body">Record failed files and continue processing the remaining datasets.</div>
+    </div>
+
 
     <div class="batch-flow-footer">
         Batch GIS Workflow: Discover → Loop → Process → Save → Monitor

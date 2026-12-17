@@ -11,22 +11,22 @@
 </ul>
 
 <h3>Four kinds of operation</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#282A35; color:white; padding:10px; font-weight:bold;">Local</div>
-        <div style="padding:15px; font-size:14px;">Each cell alone: reclassify, calculator.</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Local</div>
+        <div class="gx-body">Each cell alone: reclassify, calculator.</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#04AA6D; color:white; padding:10px; font-weight:bold;">Focal</div>
-        <div style="padding:15px; font-size:14px;">A cell and its neighbours: smoothing, slope.</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Focal</div>
+        <div class="gx-body">A cell and its neighbours: smoothing, slope.</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#2196F3; color:white; padding:10px; font-weight:bold;">Zonal</div>
-        <div style="padding:15px; font-size:14px;">Cells inside a zone: mean elevation per ward.</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Zonal</div>
+        <div class="gx-body">Cells inside a zone: mean elevation per ward.</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#FF9800; color:white; padding:10px; font-weight:bold;">Global</div>
-        <div style="padding:15px; font-size:14px;">The whole raster: distance surfaces.</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Global</div>
+        <div class="gx-body">The whole raster: distance surfaces.</div>
     </div>
 </div>
 

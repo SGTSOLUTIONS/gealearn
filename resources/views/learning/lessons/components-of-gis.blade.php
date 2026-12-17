@@ -113,24 +113,24 @@
     <div style="font-weight: bold; margin-bottom: 15px; text-align: left;">A GIS works when five parts meet around the data</div>
     
     <!-- Top Row Boxes -->
-    <div class="gis-top-row">
-        <div class="gis-box box-hardware">
-            <h4>Hardware</h4>
+    <div class="gx-flow gis-top-row">
+        <div class="gx-card gx-c1 gis-box box-hardware">
+            <h4 class="gx-head">Hardware</h4>
             <p>Computers, servers, GPS receivers, drones, mobile devices</p>
         </div>
-        <div class="gis-arrow">&rarr;</div>
-        <div class="gis-box box-data">
-            <h4>Data</h4>
+        <div class="gx-arrow gis-arrow">&rarr;</div>
+        <div class="gx-card gx-c2 gis-box box-data">
+            <h4 class="gx-head">Data</h4>
             <p>Spatial (where) plus attribute (what) information</p>
         </div>
-        <div class="gis-arrow">&rarr;</div>
-        <div class="gis-box box-software">
-            <h4>Software</h4>
+        <div class="gx-arrow gis-arrow">&rarr;</div>
+        <div class="gx-card gx-c3 gis-box box-software">
+            <h4 class="gx-head">Software</h4>
             <p>QGIS, ArcGIS, GRASS GIS, PostGIS stores and queries spatial data</p>
         </div>
-        <div class="gis-arrow">&rarr;</div>
-        <div class="gis-box box-people">
-            <h4>People</h4>
+        <div class="gx-arrow gis-arrow">&rarr;</div>
+        <div class="gx-card gx-c4 gis-box box-people">
+            <h4 class="gx-head">People</h4>
             <p>Analysts, surveyors, cartographers, decision-makers</p>
         </div>
     </div>

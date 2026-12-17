@@ -12,29 +12,29 @@ $topic_9_6 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Two kinds of key</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">PRIMARY KEY</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Unique id of a row, e.g. wards.ward_id.</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">PRIMARY KEY</div>
+        <div class="gx-body">Unique id of a row, e.g. wards.ward_id.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">FOREIGN KEY</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Copy of another table's key, e.g. schools.ward_id.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">FOREIGN KEY</div>
+        <div class="gx-body">Copy of another table's key, e.g. schools.ward_id.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">Unique</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">No duplicates, never NULL.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Unique</div>
+        <div class="gx-body">No duplicates, never NULL.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">References</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Value must exist in the parent table.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">References</div>
+        <div class="gx-body">Value must exist in the parent table.</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; keys keep the links valid &rarr;
 </div>
 

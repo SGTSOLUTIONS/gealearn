@@ -11,16 +11,16 @@
 </ul>
 
 <h3>Shapefile and GeoPackage</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Shapefile: many files</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Shapefile: many files</div>
+        <div class="gx-body">
             <p>Every layer needs .shp, .shx, .dbf and .prj files.</p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">GeoPackage: one file</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">GeoPackage: one file</div>
+        <div class="gx-body">
             <p>city.gpkg holds roads, wards, a raster, tables and layer styles.</p>
         </div>
     </div>

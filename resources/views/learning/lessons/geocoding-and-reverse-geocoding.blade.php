@@ -11,14 +11,14 @@
 </ul>
 
 <h3>Geocoding concepts</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#282A35; color:white; padding:10px; font-weight:bold;">Forward</div>
-        <div style="padding:15px; font-size:14px;">Address (e.g., "1600 Pennsylvania Ave") &rarr; Coordinates (Lat/Lon).</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Forward</div>
+        <div class="gx-body">Address (e.g., "1600 Pennsylvania Ave") &rarr; Coordinates (Lat/Lon).</div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#fff; text-align:center;">
-        <div style="background:#04AA6D; color:white; padding:10px; font-weight:bold;">Reverse</div>
-        <div style="padding:15px; font-size:14px;">Coordinates (Lat/Lon) &rarr; Address ("1600 Pennsylvania Ave").</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Reverse</div>
+        <div class="gx-body">Coordinates (Lat/Lon) &rarr; Address ("1600 Pennsylvania Ave").</div>
     </div>
 </div>
 

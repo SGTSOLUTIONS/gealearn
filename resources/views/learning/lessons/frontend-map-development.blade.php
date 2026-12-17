@@ -14,28 +14,28 @@ $topic_14_7 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Anatomy of a Web Map Page</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Layer Panel</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Toggle Parcels, Buildings, Roads, Wards</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Layer Panel</div>
+        <div class="gx-body">Toggle Parcels, Buildings, Roads, Wards</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">2 Search &amp; Filter</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Find parcel by ID, owner or ward</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Search &amp; Filter</div>
+        <div class="gx-body">Find parcel by ID, owner or ward</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">3 Interactive Map</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Leaflet / OpenLayers (2D) or CesiumJS (3D)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Interactive Map</div>
+        <div class="gx-body">Leaflet / OpenLayers (2D) or CesiumJS (3D)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">4 Popups &amp; Legend</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Display feature details (e.g. P101 &middot; 450 m&sup2;)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Popups &amp; Legend</div>
+        <div class="gx-body">Display feature details (e.g. P101 &middot; 450 m&sup2;)</div>
     </div>
 </div>
-<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+<div class="gx-caption">
     Panel &rarr; Search &rarr; Map &rarr; Popups
 </div>
 

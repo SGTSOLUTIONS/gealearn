@@ -13,77 +13,78 @@
 </ul>
 
 <h2>Visual Guide: Web GIS Development Workflow</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; font-family: sans-serif; font-size: 11px;">
-    
+<div class="gx-flow">
+
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Concepts</div>
+        <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.6;">
     <!-- Box 1: Concepts -->
-    <div style="width: 18%; display: flex; flex-direction: column;">
-        <div style="background: #2c3e50; color: white; padding: 6px; text-align: center; font-weight: bold; border-radius: 4px 4px 0 0;">1 Concepts</div>
-        <div style="border: 2px solid #2c3e50; border-top: none; padding: 8px; flex-grow: 1; background: #fff; border-radius: 0 0 4px 4px;">
-            10.1 Introduction<br>
-            10.2 Client-server<br>
-            10.3 Web mapping
+    
+            11.1 Introduction<br>
+            11.2 Client-server<br>
+            11.3 Web mapping
         </div>
     </div>
 
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 5px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
     <!-- Box 2: Front end -->
-    <div style="width: 18%; display: flex; flex-direction: column;">
-        <div style="background: #27ae60; color: white; padding: 6px; text-align: center; font-weight: bold; border-radius: 4px 4px 0 0;">2 Front end</div>
-        <div style="border: 2px solid #27ae60; border-top: none; padding: 8px; flex-grow: 1; background: #fff; border-radius: 0 0 4px 4px;">
-            10.4 HTML<br>
-            10.5 CSS<br>
-            10.6 JavaScript
+    <div class="gx-card gx-c2"> 
+        <div class="gx-head">2 Frontend</div>
+        <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.6;">
+            11.4 HTML<br>
+            11.5 CSS<br>
+            11.6 JavaScript
         </div>
     </div>
 
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 5px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
     <!-- Box 3: Back end -->
-    <div style="width: 18%; display: flex; flex-direction: column;">
-        <div style="background: #2980b9; color: white; padding: 6px; text-align: center; font-weight: bold; border-radius: 4px 4px 0 0;">3 Back end</div>
-        <div style="border: 2px solid #2980b9; border-top: none; padding: 8px; flex-grow: 1; background: #fff; border-radius: 0 0 4px 4px;">
-            10.7 PHP<br>
-            10.8 REST API<br>
-            10.9 JSON, GeoJSON
+    <div class="gx-card gx-c3"> 
+        <div class="gx-head">3 Backend</div>
+        <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.6;">
+            11.7 PHP<br>
+            11.8 REST API<br>
+            11.9 JSON, GeoJSON
         </div>
     </div>
 
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 5px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
     <!-- Box 4: Libraries -->
-    <div style="width: 18%; display: flex; flex-direction: column;">
-        <div style="background: #8e44ad; color: white; padding: 6px; text-align: center; font-weight: bold; border-radius: 4px 4px 0 0;">4 Libraries</div>
-        <div style="border: 2px solid #8e44ad; border-top: none; padding: 8px; flex-grow: 1; background: #fff; border-radius: 0 0 4px 4px;">
-            10.10 OpenLayers<br>
-            10.11 Leaflet<br>
-            10.12 CesiumJS
+    <div class="gx-card gx-c4"> 
+        <div class="gx-head">4 Libraries</div>
+        <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.6;">
+            11.10 OpenLayers<br>
+            11.11 Leaflet<br>
+            11.12 CesiumJS
         </div>
     </div>
 
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 5px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
     <!-- Box 5: Features & Ship -->
-    <div style="width: 18%; display: flex; flex-direction: column;">
-        <div style="background: #d35400; color: white; padding: 6px; text-align: center; font-weight: bold; border-radius: 4px 4px 0 0;">5 Features &amp; Ship</div>
-        <div style="border: 2px solid #d35400; border-top: none; padding: 8px; flex-grow: 1; background: #fff; border-radius: 0 0 4px 4px;">
-            10.13 Interactive<br>
-            10.14 Layers<br>
-            10.15 GeoJSON<br>
-            10.16 Styling<br>
-            10.17 Search<br>
-            10.18 Editing<br>
-            10.19 Authentication<br>
-            10.20 Roles<br>
-            10.21 Dashboard<br>
-            10.22 Responsive<br>
-            10.23 Deployment
+    <div class="gx-card gx-c5"> 
+        <div class="gx-head">5 Features</div>
+        <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.6;">
+            11.13 Interactive<br>
+            11.14 Layers<br>
+            11.15 GeoJSON<br>
+            11.16 Styling<br>
+            11.17 Search<br>
+            11.18 Editing<br>
+            11.19 Authentication<br>
+            11.20 Roles<br>
+            11.21 Dashboard<br>
+            11.22 Responsive<br>
+            11.23 Deployment
         </div>
     </div>
 
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Learn the web &rarr; Serve data &rarr; Draw the map &rarr; Add tools &rarr; Secure and deploy &rarr;
 </div>
 

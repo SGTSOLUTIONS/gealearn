@@ -13,22 +13,22 @@
 </ul>
 
 <h3>Data types</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">Vector</div>
-        <div style="padding:15px; text-align:center;"><p><code>.shp</code>, <code>.geojson</code>, <code>.gpkg</code>, <code>.kml</code></p></div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Vector</div>
+        <div class="gx-body"><p><code>.shp</code>, <code>.geojson</code>, <code>.gpkg</code>, <code>.kml</code></p></div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">Raster</div>
-        <div style="padding:15px; text-align:center;"><p><code>.tif</code>, DEM, imagery</p></div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Raster</div>
+        <div class="gx-body"><p><code>.tif</code>, DEM, imagery</p></div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">Tabular</div>
-        <div style="padding:15px; text-align:center;"><p><code>.csv</code>, <code>.xlsx</code> with x and y columns</p></div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">Tabular</div>
+        <div class="gx-body"><p><code>.csv</code>, <code>.xlsx</code> with x and y columns</p></div>
     </div>
-    <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#6d28d9; color:white; padding:12px; font-weight:bold; text-align:center;">Web services</div>
-        <div style="padding:15px; text-align:center;"><p>WMS, WFS and XYZ tiles</p></div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">Web services</div>
+        <div class="gx-body"><p>WMS, WFS and XYZ tiles</p></div>
     </div>
 </div>
 

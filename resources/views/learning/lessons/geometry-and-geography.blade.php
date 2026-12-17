@@ -12,15 +12,15 @@ $topic_9_19 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Geometry vs Geography</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Geometry</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Flat plane, any SRID. Fast.</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Geometry</div>
+        <div class="gx-body">Flat plane, any SRID. Fast.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">Geography</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Curved Earth, lon/lat (SRID 4326). Accurate distances.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">Geography</div>
+        <div class="gx-body">Curved Earth, lon/lat (SRID 4326). Accurate distances.</div>
     </div>
 </div>
 

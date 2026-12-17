@@ -32,8 +32,8 @@
  [8, 16, 22]]</pre>
     </div>
 
-    <div style="flex: 1 1 220px; border: 1px solid #ddd; border-radius: 8px; padding: 15px; background: #f8fbff;">
-        <h3 style="margin-top: 0;">Raster Data</h3>
+    <div class="gx-card gx-c1">
+        <h3 class="gx-head">Raster Data</h3>
         <p>A raster stores values in a grid of cells.</p>
 
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; text-align: center;">

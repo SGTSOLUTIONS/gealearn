@@ -12,25 +12,25 @@ $topic_9_24 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Import routes</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">Shapefile</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">shp2pgsql or QGIS.</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">Shapefile</div>
+        <div class="gx-body">shp2pgsql or QGIS.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">GeoJSON</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">ogr2ogr.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">GeoJSON</div>
+        <div class="gx-body">ogr2ogr.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">CSV with lon/lat</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">COPY + ST_MakePoint.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">CSV with lon/lat</div>
+        <div class="gx-body">COPY + ST_MakePoint.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">PostGIS table</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Ready for spatial SQL.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">PostGIS table</div>
+        <div class="gx-body">Ready for spatial SQL.</div>
     </div>
 </div>
 

@@ -11,29 +11,29 @@
 </ul>
 
 <h3>Visual Guide: From Points to a DTM</h3>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 8px; font-weight: bold;">1 Classify</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">Separate ground points from vegetation and buildings</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Classify</div>
+        <div class="gx-body">Separate ground points from vegetation and buildings</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 8px; font-weight: bold;">2 Keep Ground</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">Throw away all non-ground points (roofs, canopy)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Keep Ground</div>
+        <div class="gx-body">Throw away all non-ground points (roofs, canopy)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 8px; font-weight: bold;">3 Interpolate</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">Fill the gaps between points using TIN, IDW, or Kriging</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Interpolate</div>
+        <div class="gx-body">Fill the gaps between points using TIN, IDW, or Kriging</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 8px; font-weight: bold;">4 Verify</div>
-        <div style="padding: 10px; background: #fff; flex: 1;">Check a profile across a building to ensure the roof is gone</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Verify</div>
+        <div class="gx-body">Check a profile across a building to ensure the roof is gone</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Filter &rarr; Select &rarr; Surface &rarr; Verify &rarr;
 </div>
 

@@ -28,7 +28,7 @@
         </div>
     </div>
  
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 2px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
     <!-- Box 2: Levels -->
     <div style="width: 18%; display: flex; flex-direction: column;">
@@ -42,7 +42,7 @@
         </div>
     </div>
 
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 2px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
     <!-- Box 3: Specialise -->
     <div style="width: 18%; display: flex; flex-direction: column;">
@@ -56,7 +56,7 @@
         </div>
     </div>
 
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 2px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
     <!-- Box 4: Prepare -->
     <div style="width: 18%; display: flex; flex-direction: column;">
@@ -69,7 +69,7 @@
         </div>
     </div>
 
-    <div style="display: flex; align-items: center; color: #f39c12; font-size: 18px; margin: 0 2px;">&rarr;</div>
+    <div class="gx-arrow">&rarr;</div>
 
     <!-- Box 5: Career -->
     <div style="width: 18%; display: flex; flex-direction: column;">
@@ -84,7 +84,7 @@
 
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Plan &rarr; Learn by level &rarr; Specialise &rarr; Prepare &rarr; Start your career &rarr;
 </div>
 
@@ -210,7 +210,7 @@
             <rect x="410" y="260" width="80" height="25" fill="#fff" stroke="#2ecc71" stroke-width="2" rx="12" />
             <text x="450" y="277" font-size="11" fill="#2ecc71" font-weight="bold" text-anchor="middle">1 review</text>
         </svg>
-        <div style="text-align: center; font-size: 11px; color: #d9534f; margin-top: 10px;">about 8 to 10 hours per week</div>
+        <div class="gx-caption">about 8 to 10 hours per week</div>
     </div>
 </div>
 
@@ -834,7 +834,7 @@
             <line x1="200" y1="255" x2="590" y2="255" stroke="#ccc" stroke-width="1" />
             <line x1="200" y1="270" x2="590" y2="270" stroke="#ccc" stroke-width="1" />
         </svg>
-        <div style="text-align: center; font-size: 11px; color: #d9534f; margin-top: 10px;">finished, documented, runnable</div>
+        <div class="gx-caption">finished, documented, runnable</div>
     </div>
 </div>
 
@@ -908,7 +908,7 @@
             <text x="420" y="205" font-size="12" fill="#333">University and online</text>
             <text x="420" y="230" font-size="11" fill="#666" font-style="italic">for: structured learning</text>
         </svg>
-        <div style="text-align: center; font-size: 11px; color: #d9534f; margin-top: 10px;">match the credential to your goal</div>
+        <div class="gx-caption">match the credential to your goal</div>
     </div>
 </div>
 
@@ -976,7 +976,7 @@
             <text x="520" y="230" font-size="14" fill="#f07b24" font-weight="bold" text-anchor="middle">Cartographer / data</text>
             <text x="520" y="250" font-size="11" fill="#666" text-anchor="middle">design · quality · metadata</text>
         </svg>
-        <div style="text-align: center; font-size: 11px; color: #d9534f; margin-top: 10px;">match your skills to a role</div>
+        <div class="gx-caption">match your skills to a role</div>
     </div>
 </div>
 

@@ -12,25 +12,25 @@ $topic_9_20 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Common SRIDs</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">4326</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">WGS 84 longitude/latitude.</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">4326</div>
+        <div class="gx-body">WGS 84 longitude/latitude.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">3857</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Web Mercator (web maps).</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">3857</div>
+        <div class="gx-body">Web Mercator (web maps).</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">32633</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">UTM zone 33N, metres.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">32633</div>
+        <div class="gx-body">UTM zone 33N, metres.</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">SRID mismatch</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Operation on mixed SRIDs fails.</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">SRID mismatch</div>
+        <div class="gx-body">Operation on mixed SRIDs fails.</div>
     </div>
 </div>
 

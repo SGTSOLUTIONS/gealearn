@@ -12,35 +12,35 @@ $crs_13 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: QGIS CRS Controls</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Project CRS</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Bottom-right EPSG or Project Props</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Project CRS</div>
+        <div class="gx-body">Bottom-right EPSG or Project Props</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&harr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Inspect Layer</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Layer Props &rarr; Information / Source</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Inspect Layer</div>
+        <div class="gx-body">Layer Props &rarr; Information / Source</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Vector Tools</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Set Layer CRS or Save Features As</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Vector Tools</div>
+        <div class="gx-body">Set Layer CRS or Save Features As</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Raster Tools</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Assign Projection or Warp</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Raster Tools</div>
+        <div class="gx-body">Assign Projection or Warp</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; First layer added sets default Project CRS &rarr; Export creates reprojected copy &rarr;
 </div>
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Vector &rarr; Data Mgmt &rarr; Reproject Layer</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Raster &rarr; Projections &rarr; Warp</div>
+<div class="gx-chips">
+    <div class="gx-chip">Vector &rarr; Data Mgmt &rarr; Reproject Layer</div>
+    <div class="gx-chip">Raster &rarr; Projections &rarr; Warp</div>
 </div>
 
 <h3>QGIS menu paths</h3>

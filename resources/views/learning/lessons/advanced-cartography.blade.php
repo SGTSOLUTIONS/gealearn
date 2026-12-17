@@ -14,25 +14,25 @@ $topic_7_19 = <<<'HTML'
     <li>Make maps accessible</li>
 </ul>
 <h3>Visual Guide: Pillars of Effective Map Design</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Color Ramp</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Sequential, diverging, qualitative</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Color Ramp</div>
+        <div class="gx-body">Sequential, diverging, qualitative</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Map Type</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Choropleth, prop symbol, dot, heat</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Map Type</div>
+        <div class="gx-body">Choropleth, prop symbol, dot, heat</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Hierarchy</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Strong key data; quiet base</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Hierarchy</div>
+        <div class="gx-body">Strong key data; quiet base</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Accessibility</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Color-safe ramps &amp; clear text</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Accessibility</div>
+        <div class="gx-body">Color-safe ramps &amp; clear text</div>
     </div>
 </div>
 

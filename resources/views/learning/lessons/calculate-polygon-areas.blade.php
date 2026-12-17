@@ -1,86 +1,75 @@
-{{-- resources/views/learning/lessons/16-5-calculate-polygon-areas.blade.php --}}
-{{-- CONTENT ONLY --}}
+<?php
+// Topic 16.5: Calculate Polygon Areas
+$topic_16_5 = <<<'HTML'
+<p>The Field Calculator stores each polygon's area in a new field.</p>
 
-<p>
-    The Field Calculator stores each polygon's area in a new field.
-</p>
-
-<h2>Learning goals</h2>
+<h3>Learning goals</h3>
 <ul>
-    <li>Set the area measurement units</li>
-    <li>Use the Field Calculator</li>
-    <li>Store area in hectares</li>
+    <li>Set measurement units</li>
+    <li>Add an area field</li>
+    <li>Find the largest and smallest polygons</li>
 </ul>
 
-<h2>Visual Guide: Area, perimeter and units</h2>
-<div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="width: 100%; max-width: 650px; display: flex; flex-direction: column; align-items: center; background: #eef4f0; padding: 20px 10px; border-radius: 6px; font-family: sans-serif;">
-        
-        <div style="font-weight: bold; color: #005a70; margin-bottom: 15px; font-size: 14px;">Area, perimeter and units</div>
-        
-        <svg viewBox="0 0 650 340" style="width: 100%;">
-            <!-- Main Polygon -->
-            <polygon points="150,80 280,40 480,60 520,180 380,240 200,200" fill="#fdf0e0" stroke="#f07b24" stroke-width="3" />
-            
-            <!-- Vertices -->
-            <circle cx="150" cy="80" r="5" fill="#005a70" />
-            <circle cx="280" cy="40" r="5" fill="#005a70" />
-            <circle cx="480" cy="60" r="5" fill="#005a70" />
-            <circle cx="520" cy="180" r="5" fill="#005a70" />
-            <circle cx="380" cy="240" r="5" fill="#005a70" />
-            <circle cx="200" cy="200" r="5" fill="#005a70" />
-
-            <!-- Labels -->
-            <text x="120" y="60" font-size="12" fill="#f07b24" font-style="italic">perimeter = outline</text>
-            <text x="280" y="150" font-size="12" fill="#666" font-style="italic">area = inside</text>
-            
-            <!-- Area Text -->
-            <text x="280" y="180" font-size="20" fill="#005a70" font-weight="bold" text-anchor="middle">A = 450 m2</text>
-            
-            <!-- Measurements -->
-            <text x="520" y="130" font-size="13" fill="#f07b24" font-weight="bold">26.1 m</text>
-            <text x="300" y="260" font-size="13" fill="#f07b24" font-weight="bold">28.4 m</text>
-
-            <!-- Unit Conversion Box -->
-            <rect x="100" y="290" width="450" height="30" fill="#fff" stroke="#005a70" stroke-width="1.5" rx="4" />
-            <text x="200" y="310" font-size="12" fill="#005a70" font-weight="bold" text-anchor="middle">m2 / 10,000 = hectares</text>
-            <text x="430" y="310" font-size="12" fill="#005a70" font-weight="bold" text-anchor="middle">m2 / 4,046.86 = acres</text>
-            
-            <!-- Bottom Text -->
-            <text x="325" y="335" font-size="12" fill="#d9534f" font-weight="bold" text-anchor="middle">state the unit on every report</text>
-        </svg>
-        
+<h3>Visual Guide: Area, perimeter and units</h3>
+<div style="background:#eef5fc; border:1px solid #cfe2f3; border-radius:6px; padding:16px; text-align:center; margin:15px 0;">
+    <div style="font-weight:bold; font-size:12px; color:#1b4f5c; margin-bottom:10px;">Area, perimeter and units</div>
+    <svg viewBox="0 0 360 140" width="100%" style="max-width:420px;">
+        <polygon points="90,95 60,60 110,35 200,25 265,65 210,110 105,115" fill="#ffe599" stroke="#d95f02" stroke-width="3" />
+        <circle cx="90" cy="95" r="4" fill="#1b4f5c" />
+        <circle cx="60" cy="60" r="4" fill="#1b4f5c" />
+        <circle cx="110" cy="35" r="4" fill="#1b4f5c" />
+        <circle cx="200" cy="25" r="4" fill="#1b4f5c" />
+        <circle cx="265" cy="65" r="4" fill="#1b4f5c" />
+        <circle cx="210" cy="110" r="4" fill="#1b4f5c" />
+        <circle cx="105" cy="115" r="4" fill="#1b4f5c" />
+        <text x="55" y="30" font-size="10" fill="#d95f02" font-style="italic">perimeter = outline</text>
+        <text x="115" y="60" font-size="10" fill="#555" font-style="italic">area = inside</text>
+        <text x="130" y="82" font-size="13" fill="#1b4f5c" font-weight="bold">A = 450 m2</text>
+        <text x="270" y="48" font-size="11" fill="#d95f02" font-weight="bold">26.1 m</text>
+        <text x="120" y="132" font-size="11" fill="#d95f02" font-weight="bold">28.4 m</text>
+    </svg>
+    <div style="display:inline-block; background:#fff; border:2px solid #1b4f5c; border-radius:6px; padding:6px 16px; font-size:11px; font-weight:bold; color:#1b4f5c; margin-top:6px;">
+        m2 / 10,000 = hectares &nbsp;&nbsp; m2 / 4,046.86 = acres
     </div>
+    <div style="font-size:11px; color:#d9534f; margin-top:10px;">state the unit on every report</div>
 </div>
 
-<h2>Steps</h2>
-<div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">1</div>
-        <div>Set <strong>Project > Properties > General > Measurements</strong>: the ellipsoid and area units (square metres).</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">2</div>
-        <div>Open the attribute table and click the <strong>Field Calculator</strong> (Ctrl+I).</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">3</div>
-        <div>Create a new field named <strong>area_ha</strong> of type Decimal number.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">4</div>
-        <div>Enter the expression <strong>$area / 10000</strong> to get hectares (with area units in square metres).</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">5</div>
-        <div>Click <strong>OK</strong> and save the edits.</div>
-    </div>
-    <div style="display: flex; margin-bottom: 12px; align-items: flex-start;">
-        <div style="background: #f07b24; color: #fff; width: 22px; height: 22px; border-radius: 50%; text-align: center; line-height: 22px; font-weight: bold; margin-right: 10px; flex-shrink: 0;">6</div>
-        <div>Sort the column to find the largest and the smallest polygons.</div>
-    </div>
-</div>
+<h3>Calculating areas</h3>
+<ol>
+    <li>Set Project &gt; Properties &gt; General &gt; Measurements: the ellipsoid and area units (square metres).</li>
+    <li>Open the attribute table and click the Field Calculator (Ctrl+I).</li>
+    <li>Create a new field named area_ha of type Decimal number.</li>
+    <li>Enter the expression $area / 10000 to get hectares (with area units in square metres).</li>
+    <li>Click OK and save the edits.</li>
+    <li>Sort the column to find the largest and the smallest polygons.</li>
+</ol>
 
-<div class="tip">
-    <p style="margin:0"><strong>Quick tip:</strong> Check the area units in the project settings before you divide by 10,000.</p>
+<h3>Area units</h3>
+<p>State the unit every time, because the same number can mean different things.</p>
+<ul>
+    <li><strong>Square metre:</strong> The base unit when area units are set to square metres.</li>
+    <li><strong>Hectare:</strong> 10,000 square metres.</li>
+    <li><strong>Acre:</strong> About 4,046.86 square metres.</li>
+    <li><strong>Perimeter:</strong> The length of the outline.</li>
+</ul>
+
+<h3>Checking the settings first</h3>
+<p>Wrong settings are the main reason for areas that look too big or too small.</p>
+<ul>
+    <li>The $area expression gives square metres only when the project area unit is set to square metres.</li>
+    <li>Use a suitable projected CRS or an ellipsoid, so areas are not calculated in degrees.</li>
+</ul>
+
+<h3>Comparing and reporting</h3>
+<ul>
+    <li><strong>Recorded and calculated areas:</strong> Compare the new value with the area in the land record. Review any parcel that differs by more than your tolerance.</li>
+    <li><strong>Perimeter:</strong> The same Field Calculator can store the outline length. Use it for fencing or boundary length estimates.</li>
+    <li><strong>Reporting:</strong> Show the unit in the column name or the report title. This stops readers from mixing hectares and square metres.</li>
+</ul>
+
+<div class="tip" style="background:#fff3e0; border-left:4px solid #FF9800; padding:10px; margin:15px 0; border-radius:4px;">
+    <p style="margin:0"><strong>Practical tip:</strong> Check the area units in the project settings before you divide by 10,000.</p>
 </div>
+HTML;
+echo $topic_16_5;
+?>

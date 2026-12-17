@@ -14,37 +14,37 @@ $topic_6_2 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Orbit, Swath &amp; Scene Acquisition</h3>
-<div style="display: flex; justify-content: space-between; align-items: stretch; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="width: 22%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Fixed Orbit</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Satellite circles Earth along a predictable orbital path</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Fixed Orbit</div>
+        <div class="gx-body">Satellite circles Earth along a predictable orbital path</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Ground Swath</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Sensor scans a continuous strip of ground on one pass</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Ground Swath</div>
+        <div class="gx-body">Sensor scans a continuous strip of ground on one pass</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Revisit Cycle</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Returns over the same spot every 1 to 16 days</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Revisit Cycle</div>
+        <div class="gx-body">Returns over the same spot every 1 to 16 days</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Scene Tile</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Swath sliced into indexed grid tiles for download</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Scene Tile</div>
+        <div class="gx-body">Swath sliced into indexed grid tiles for download</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Orbital path &rarr; Strip scanning &rarr; Temporal repeat &rarr; Archive delivery &rarr;
 </div>
 
-<div style="display: flex; justify-content: space-around; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Sun-Synchronous (Polar)</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Geostationary (Fixed Spot)</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">USGS EarthExplorer</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Copernicus Browser</div>
+<div class="gx-chips">
+    <div class="gx-chip">Sun-Synchronous (Polar)</div>
+    <div class="gx-chip">Geostationary (Fixed Spot)</div>
+    <div class="gx-chip">USGS EarthExplorer</div>
+    <div class="gx-chip">Copernicus Browser</div>
 </div>
 
 <h3>Common sources (pixel size and revisit time)</h3>

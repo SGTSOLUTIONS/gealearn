@@ -10,34 +10,34 @@
 </ul>
 
 <h3>Layout items</h3>
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">1. Title</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1. Title</div>
+        <div class="gx-body">
             <p>Label for the map</p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">2. Map Frame</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2. Map Frame</div>
+        <div class="gx-body">
             <p>The main map data</p>
         </div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">3. Legend</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3. Legend</div>
+        <div class="gx-body">
             <p>Explains the symbols</p>
         </div>
     </div>
-    <div style="border:1px solid #6d28d9; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#6d28d9; color:white; padding:12px; font-weight:bold; text-align:center;">4. North Arrow</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4. North Arrow</div>
+        <div class="gx-body">
             <p>Shows direction</p>
         </div>
     </div>
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">5. Scale Bar</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5. Scale Bar</div>
+        <div class="gx-body">
             <p>Shows map scale</p>
         </div>
     </div>

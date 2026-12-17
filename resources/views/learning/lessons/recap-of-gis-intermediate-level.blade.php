@@ -12,39 +12,39 @@
 </ul>
 
 <h2>Visual Guide: The Intermediate Workflow</h2>
-<div style="display: flex; justify-content: space-between; align-items: stretch; text-align: center; margin: 30px 0; font-size: 11px;">
-    <div style="width: 18%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Query</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Query</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            5.1 Spatial analysis<br>5.2 Attribute queries<br>5.3 Spatial queries
+            6.1 Spatial analysis<br>6.2 Attribute queries<br>6.3 Spatial queries
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 22%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Overlay</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Overlay</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            5.4 Buffer<br>5.5 Clip<br>5.6 Intersection<br>5.7 Union<br>5.8 Dissolve<br>5.9 Merge / split<br>5.10 Spatial join<br>5.11 Overlay
+            6.4 Buffer<br>6.5 Clip<br>6.6 Intersection<br>6.7 Union<br>6.8 Dissolve<br>6.9 Merge / split<br>6.10 Spatial join<br>6.11 Overlay
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Measure</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Measure</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            5.12 Proximity<br>5.13 Network<br>5.14 Area / distance
+            6.12 Proximity<br>6.13 Network<br>6.14 Area / distance
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Raster</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Raster</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            5.15 Raster analysis<br>5.16 Raster calc.<br>5.17 Terrain<br>5.18 Slope / aspect<br>5.19 Contours<br>5.20 Elevation
+            6.15 Raster analysis<br>6.16 Raster calc.<br>6.17 Terrain<br>6.18 Slope / aspect<br>6.19 Contours<br>6.20 Elevation
         </div>
     </div>
-    <div style="width: 2%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 6px; font-weight: bold;">5 Locate</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5 Locate</div>
         <div style="padding: 6px; text-align: left; background: #fff; line-height: 1.4;">
-            5.21 Georeferencing<br>5.22 Transformation<br>5.23 Geocoding<br>5.24 GPS data<br>5.25 Field data
+            6.21 Georeferencing<br>6.22 Transformation<br>6.23 Geocoding<br>6.24 GPS data<br>6.25 Field data
         </div>
     </div>
 </div>

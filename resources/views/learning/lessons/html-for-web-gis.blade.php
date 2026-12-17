@@ -15,28 +15,28 @@ $topic_10_4 = <<<'HTML'
 <h3>Key tags</h3>
 <p>A tag is an instruction that tells the browser what an element is, such as a container, a script or a control; HTML gives the structure and CSS gives the style.</p>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0;">
-    <div style="border:1px solid #245b83; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#245b83; color:white; padding:12px; font-weight:bold; text-align:center;">&lt;div id="map"&gt;</div>
-        <div style="padding:15px; text-align:center;">
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">&lt;div id="map"&gt;</div>
+        <div class="gx-body">
             <p>The map container.</p>
         </div>
     </div>
-    <div style="border:1px solid #198754; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#198754; color:white; padding:12px; font-weight:bold; text-align:center;">&lt;script&gt;</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c2">
+        <div class="gx-head">&lt;script&gt;</div>
+        <div class="gx-body">
             <p>Loads JavaScript.</p>
         </div>
     </div>
-    <div style="border:1px solid #b45309; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#b45309; color:white; padding:12px; font-weight:bold; text-align:center;">&lt;link&gt;</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c3">
+        <div class="gx-head">&lt;link&gt;</div>
+        <div class="gx-body">
             <p>Loads CSS.</p>
         </div>
     </div>
-    <div style="border:1px solid #7c3aed; border-radius:8px; overflow:hidden; background:#f5f8fc;">
-        <div style="background:#7c3aed; color:white; padding:12px; font-weight:bold; text-align:center;">&lt;input&gt; / &lt;select&gt;</div>
-        <div style="padding:15px; text-align:center;">
+    <div class="gx-card gx-c4">
+        <div class="gx-head">&lt;input&gt; / &lt;select&gt;</div>
+        <div class="gx-body">
             <p>Search and filter controls.</p>
         </div>
     </div>

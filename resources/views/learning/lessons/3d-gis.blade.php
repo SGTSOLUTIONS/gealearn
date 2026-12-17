@@ -14,25 +14,25 @@ $topic_7_12 = <<<'HTML'
     <li>Name data for a 3D scene</li>
 </ul>
 <h3>Visual Guide: 2.5D Surface vs. True 3D</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 2D Map (X, Y)</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Flat horizontal position only</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 2D Map (X, Y)</div>
+        <div class="gx-body">Flat horizontal position only</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 2.5D Surface</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">One Z height per X, Y (DEM terrain)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 2.5D Surface</div>
+        <div class="gx-body">One Z height per X, Y (DEM terrain)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 True 3D</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Volumes &amp; multiple Zs (floors, tunnels)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 True 3D</div>
+        <div class="gx-body">Volumes &amp; multiple Zs (floors, tunnels)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 3D Analysis</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Line of sight, viewshed, shadows, volume</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 3D Analysis</div>
+        <div class="gx-body">Line of sight, viewshed, shadows, volume</div>
     </div>
 </div>
 

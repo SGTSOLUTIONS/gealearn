@@ -14,28 +14,28 @@ $topic_14_2 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: From Stakeholders to Requirements</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Stakeholders</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Users, managers, field staff &amp; IT</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Stakeholders</div>
+        <div class="gx-body">Users, managers, field staff &amp; IT</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2E7D32; color: #fff; padding: 6px; font-weight: bold;">2 Must</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Search parcel by ID, map layers, login</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Must</div>
+        <div class="gx-body">Search parcel by ID, map layers, login</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #7B1FA2; color: #fff; padding: 6px; font-weight: bold;">3 Should &amp; Could</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">PDF reports, import tool, mobile app</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Should &amp; Could</div>
+        <div class="gx-body">PDF reports, import tool, mobile app</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #E65100; color: #fff; padding: 6px; font-weight: bold;">4 Sign-Off</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Write it down, then sign off</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Sign-Off</div>
+        <div class="gx-body">Write it down, then sign off</div>
     </div>
 </div>
-<div style="text-align: center; font-family: monospace; color: #E65100; font-size: 13px; margin-bottom: 20px;">
+<div class="gx-caption">
     Stakeholders &rarr; Must &rarr; Should/Could &rarr; Sign-Off
 </div>
 

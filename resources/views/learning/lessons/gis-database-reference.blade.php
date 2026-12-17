@@ -79,7 +79,7 @@
             <text x="515" y="215" font-size="11" fill="#d35400" font-weight="bold" text-anchor="middle">SRID 32644</text>
             <text x="515" y="230" font-size="9" fill="#666" text-anchor="middle">+ GiST index</text>
         </svg>
-        <div style="text-align: center; font-size: 11px; color: #d9534f; margin-top: 15px;">keys link tables, indexes speed queries</div>
+        <div class="gx-caption">keys link tables, indexes speed queries</div>
     </div>
 </div>
 

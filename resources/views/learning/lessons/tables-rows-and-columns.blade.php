@@ -26,7 +26,7 @@ $topic_9_5 = <<<'HTML'
     </table>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; the geom column holds the shapes &rarr;
 </div>
 

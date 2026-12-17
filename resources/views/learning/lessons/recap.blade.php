@@ -12,37 +12,37 @@
 </ul>
 
 <h2>Visual Guide: The GIS Workflow</h2>
-<div style="display: flex; justify-content: space-between; align-items: center; text-align: center; margin: 30px 0; font-size: 13px;">
-    <div style="width: 18%; border: 2px solid #282A35; border-radius: 6px; overflow: hidden;">
-        <div style="background: #282A35; color: #fff; padding: 8px; font-weight: bold;">1. Setup</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1. Setup</div>
         <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.4;">
             3.1 Software<br>3.2 QGIS install<br>3.3 ArcGIS
         </div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden;">
-        <div style="background: #04AA6D; color: #fff; padding: 8px; font-weight: bold;">2. Start</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2. Start</div>
         <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.4;">
             3.4 Interface<br>3.5 New project
         </div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden;">
-        <div style="background: #2196F3; color: #fff; padding: 8px; font-weight: bold;">3. Add data</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3. Add data</div>
         <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.4;">
             3.6 Loading data<br>3.7 Viewing layers<br>3.8 Layer mgmt
         </div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden;">
-        <div style="background: #9C27B0; color: #fff; padding: 8px; font-weight: bold;">4. Explore</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4. Explore</div>
         <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.4;">
             3.9 Attributes<br>3.10 Selecting<br>3.11 Measuring<br>3.12 Navigation
         </div>
     </div>
-    <div style="font-size: 20px; color: #FF9800;">&rarr;</div>
-    <div style="width: 18%; border: 2px solid #FF9800; border-radius: 6px; overflow: hidden;">
-        <div style="background: #FF9800; color: #fff; padding: 8px; font-weight: bold;">5. Present</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c5">
+        <div class="gx-head">5. Present</div>
         <div style="padding: 8px; text-align: left; font-size: 11px; line-height: 1.4;">
             3.13 Symbology<br>3.14 Labels<br>3.15 Layout<br>3.16 Exporting
         </div>

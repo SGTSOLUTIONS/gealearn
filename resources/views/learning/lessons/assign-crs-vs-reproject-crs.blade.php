@@ -12,35 +12,35 @@ $crs_12 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Assign CRS vs. Reproject CRS</h3>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 6px; margin: 20px 0; text-align: center; font-size: 11px;">
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #282A35; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #282A35; color: #fff; padding: 6px; font-weight: bold;">1 Missing / Wrong Tag</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">No .prj or wrong CRS label</div>
+<div class="gx-flow">
+    <div class="gx-card gx-c1">
+        <div class="gx-head">1 Missing / Wrong Tag</div>
+        <div class="gx-body">No .prj or wrong CRS label</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #04AA6D; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #04AA6D; color: #fff; padding: 6px; font-weight: bold;">2 Assign CRS</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Sets label only; numbers unchanged</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c2">
+        <div class="gx-head">2 Assign CRS</div>
+        <div class="gx-body">Sets label only; numbers unchanged</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #2196F3; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #2196F3; color: #fff; padding: 6px; font-weight: bold;">3 Valid Source CRS</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">e.g. EPSG:4326 (13.08&deg;, 80.27&deg;)</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c3">
+        <div class="gx-head">3 Valid Source CRS</div>
+        <div class="gx-body">e.g. EPSG:4326 (13.08&deg;, 80.27&deg;)</div>
     </div>
-    <div style="display: flex; align-items: center; font-size: 16px; color: #FF9800;">&rarr;</div>
-    <div style="flex: 1 1 135px; min-width: 120px; border: 2px solid #9C27B0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;">
-        <div style="background: #9C27B0; color: #fff; padding: 6px; font-weight: bold;">4 Reproject CRS</div>
-        <div style="padding: 6px; background: #fff; flex: 1;">Converts values to e.g. EPSG:32644</div>
+    <div class="gx-arrow">&rarr;</div>
+    <div class="gx-card gx-c4">
+        <div class="gx-head">4 Reproject CRS</div>
+        <div class="gx-body">Converts values to e.g. EPSG:32644</div>
     </div>
 </div>
 
-<div style="text-align: center; font-size: 11px; color: #d9534f; margin-bottom: 20px;">
+<div class="gx-caption">
     &larr; Never reproject an undefined layer &rarr; Reproject keeps Earth spot, changes coordinates &rarr;
 </div>
 
-<div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px; margin-bottom: 20px; font-size: 11px; text-align: center;">
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Assign = Metadata Label Only</div>
-    <div style="border: 1px solid #ccc; padding: 5px 10px; border-radius: 4px; background: #f9f9f9;">Reproject = Math Coordinate Shift</div>
+<div class="gx-chips">
+    <div class="gx-chip">Assign = Metadata Label Only</div>
+    <div class="gx-chip">Reproject = Math Coordinate Shift</div>
 </div>
 
 <h3>When to use each operation</h3>
