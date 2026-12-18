@@ -1135,7 +1135,6 @@
             </div>
 
             <!-- Courses Grid -->
-<<<<<<< Updated upstream
             @if($courses->isEmpty())
                 <div class="no-courses">
                     <i class="bi bi-journal-bookmark"></i>
@@ -1157,38 +1156,6 @@
                             } else {
                                 $category = 'gis';
                             }
-=======
-            <div class="course-grid" id="courseGrid">
-                <!-- Course 1 -->
-                <article class="course-item" data-category="gis" data-title="introduction to gis" data-description="learn the basics of geographic information systems and mapping">
-                    <div class="course-card">
-                        <div class="course-image image-fundamentals">
-                            <span class="image-tag">GIS LEARNING</span>
-                            <i class="bi bi-map course-image-icon"></i>
-                        </div>
-                        <div class="course-body">
-                            <div class="course-badges">
-                                <span class="course-badge badge-beginner">Beginner</span>
-                                <span class="course-badge badge-free">FREE</span>
-                            </div>
-                            <h3><a href="#">Introduction to GIS</a></h3>
-                            <p>Learn the basics of geographic information systems and mapping. Perfect for beginners.</p>
-                            <div class="course-stats">
-                                <span><i class="bi bi-collection"></i> 5 modules</span>
-                                <span><i class="bi bi-journal-text"></i> 25 lessons</span>
-                            </div>
-                            <div class="course-footer">
-                                <span class="course-price"><i class="bi bi-unlock"></i> Free access</span>
-<a href="{{ route('learning.course', $course->slug) }}"
-   class="course-start"
-   aria-label="Start learning {{ $course->title }}">
-    Start Learning
-    <i class="bi bi-arrow-up-right"></i>
-</a>                            </div>
-                        </div>
-                    </div>
-                </article>
->>>>>>> Stashed changes
 
                             $level = strtolower($course->level ?? 'beginner');
                             $levelClass = match ($level) {
