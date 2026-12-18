@@ -1069,7 +1069,6 @@
                 <span><b>Spatial Intelligence</b><small>Understand data through geography</small></span>
             </div>
         </section>
-
         <!-- Course Catalog -->
         <section class="catalog-section" id="courses">
             <div class="section-heading">
@@ -1079,7 +1078,7 @@
                     <p>Find the right course and start building your geospatial skills.</p>
                 </div>
                 <span class="course-total">
-                    <i class="bi bi-collection-play"></i> 6 Courses
+                    <i class="bi bi-collection-play"></i> {{ $courses->count() }} Courses
                 </span>
             </div>
 
@@ -1095,191 +1094,158 @@
             </div>
 
             <!-- Category Filters -->
+            @php
+                $categoryCounts = [
+                    'all' => $courses->count(),
+                    'gis' => 0,
+                    'python' => 0,
+                    'remote-sensing' => 0,
+                ];
+                foreach ($courses as $item) {
+                    $rawCategory = $item->category_slug ?? (is_string($item->category ?? null) ? $item->category : null);
+                    $searchText = \Illuminate\Support\Str::lower(($item->title ?? '') . ' ' . ($item->description ?? ''));
+                    if ($rawCategory) {
+                        $itemCategory = \Illuminate\Support\Str::slug($rawCategory);
+                    } elseif (str_contains($searchText, 'python')) {
+                        $itemCategory = 'python';
+                    } elseif (str_contains($searchText, 'remote sensing') || str_contains($searchText, 'remotely sensed')) {
+                        $itemCategory = 'remote-sensing';
+                    } else {
+                        $itemCategory = 'gis';
+                    }
+                    if (array_key_exists($itemCategory, $categoryCounts) && $itemCategory !== 'all') {
+                        $categoryCounts[$itemCategory]++;
+                    }
+                }
+            @endphp
+
             <div class="course-filters" id="categoryFilters">
                 <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">
-                    All Courses <span>6</span>
+                    All Courses <span>{{ $categoryCounts['all'] }}</span>
                 </button>
                 <button type="button" class="filter-chip" data-filter="gis" aria-pressed="false">
-                    <i class="bi bi-globe2"></i> GIS <span>3</span>
+                    <i class="bi bi-globe2"></i> GIS <span>{{ $categoryCounts['gis'] }}</span>
                 </button>
                 <button type="button" class="filter-chip" data-filter="python" aria-pressed="false">
-                    <i class="bi bi-code-slash"></i> Python <span>1</span>
+                    <i class="bi bi-code-slash"></i> Python <span>{{ $categoryCounts['python'] }}</span>
                 </button>
                 <button type="button" class="filter-chip" data-filter="remote-sensing" aria-pressed="false">
-                    <i class="bi bi-satellite"></i> Remote Sensing <span>2</span>
+                    <i class="bi bi-satellite"></i> Remote Sensing <span>{{ $categoryCounts['remote-sensing'] }}</span>
                 </button>
             </div>
 
             <!-- Courses Grid -->
-            <div class="course-grid" id="courseGrid">
-                <!-- Course 1 -->
-                <article class="course-item" data-category="gis" data-title="introduction to gis" data-description="learn the basics of geographic information systems and mapping">
-                    <div class="course-card">
-                        <div class="course-image image-fundamentals">
-                            <span class="image-tag">GIS LEARNING</span>
-                            <i class="bi bi-map course-image-icon"></i>
-                        </div>
-                        <div class="course-body">
-                            <div class="course-badges">
-                                <span class="course-badge badge-beginner">Beginner</span>
-                                <span class="course-badge badge-free">FREE</span>
-                            </div>
-                            <h3><a href="#">Introduction to GIS</a></h3>
-                            <p>Learn the basics of geographic information systems and mapping. Perfect for beginners.</p>
-                            <div class="course-stats">
-                                <span><i class="bi bi-collection"></i> 5 modules</span>
-                                <span><i class="bi bi-journal-text"></i> 25 lessons</span>
-                            </div>
-                            <div class="course-footer">
-                                <span class="course-price"><i class="bi bi-unlock"></i> Free access</span>
-                                <a href="#" class="course-start">Start Learning <i class="bi bi-arrow-up-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
+            @if($courses->isEmpty())
+                <div class="no-courses">
+                    <i class="bi bi-journal-bookmark"></i>
+                    <h3>No courses available yet</h3>
+                    <p>Courses will appear here once they are added.</p>
+                </div>
+            @else
+                <div class="course-grid" id="courseGrid">
+                    @foreach($courses as $course)
+                        @php
+                            $rawCategory = $course->category_slug ?? (is_string($course->category ?? null) ? $course->category : null);
+                            $searchText = \Illuminate\Support\Str::lower(($course->title ?? '') . ' ' . ($course->description ?? ''));
+                            if ($rawCategory) {
+                                $category = \Illuminate\Support\Str::slug($rawCategory);
+                            } elseif (str_contains($searchText, 'python')) {
+                                $category = 'python';
+                            } elseif (str_contains($searchText, 'remote sensing') || str_contains($searchText, 'remotely sensed')) {
+                                $category = 'remote-sensing';
+                            } else {
+                                $category = 'gis';
+                            }
 
-                <!-- Course 2: Python -->
-                <article class="course-item" data-category="python" data-title="python for geospatial analysis" data-description="use python to automate gis workflows and analyze spatial data">
-                    <div class="course-card">
-                        <div class="course-image image-python">
-                            <span class="image-tag">PYTHON</span>
-                            <i class="bi bi-code-slash course-image-icon"></i>
-                        </div>
-                        <div class="course-body">
-                            <div class="course-badges">
-                                <span class="course-badge badge-intermediate">Intermediate</span>
-                                <span class="course-badge badge-premium">PREMIUM</span>
-                            </div>
-                            <h3><a href="#">Python for Geospatial Analysis</a></h3>
-                            <p>Use Python to automate GIS workflows and analyze spatial data with libraries like GeoPandas.</p>
-                            <div class="course-stats">
-                                <span><i class="bi bi-collection"></i> 8 modules</span>
-                                <span><i class="bi bi-journal-text"></i> 40 lessons</span>
-                            </div>
-                            <div class="course-footer">
-                                <span class="course-price premium"><i class="bi bi-gem"></i> Premium course</span>
-                                <a href="#" class="course-start">Start Learning <i class="bi bi-arrow-up-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
+                            $level = strtolower($course->level ?? 'beginner');
+                            $levelClass = match ($level) {
+                                'advanced' => 'badge-advanced',
+                                'intermediate' => 'badge-intermediate',
+                                default => 'badge-beginner',
+                            };
 
-                <!-- Course 3: Remote Sensing -->
-                <article class="course-item" data-category="remote-sensing" data-title="remote sensing fundamentals" data-description="understand satellite imagery and earth observation techniques">
-                    <div class="course-card">
-                        <div class="course-image image-remote">
-                            <span class="image-tag">REMOTE SENSING</span>
-                            <i class="bi bi-satellite course-image-icon"></i>
-                        </div>
-                        <div class="course-body">
-                            <div class="course-badges">
-                                <span class="course-badge badge-beginner">Beginner</span>
-                                <span class="course-badge badge-free">FREE</span>
-                            </div>
-                            <h3><a href="#">Remote Sensing Fundamentals</a></h3>
-                            <p>Understand satellite imagery and earth observation techniques for environmental monitoring.</p>
-                            <div class="course-stats">
-                                <span><i class="bi bi-collection"></i> 6 modules</span>
-                                <span><i class="bi bi-journal-text"></i> 30 lessons</span>
-                            </div>
-                            <div class="course-footer">
-                                <span class="course-price"><i class="bi bi-unlock"></i> Free access</span>
-                                <a href="#" class="course-start">Start Learning <i class="bi bi-arrow-up-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
+                            if (str_contains($searchText, 'python')) {
+                                $imageClass = 'image-python'; $imageIcon = 'bi-code-slash'; $imageLabel = 'PYTHON';
+                            } elseif (str_contains($searchText, 'remote sensing') || str_contains($searchText, 'remotely sensed')) {
+                                $imageClass = 'image-remote'; $imageIcon = 'bi-satellite'; $imageLabel = 'REMOTE SENSING';
+                            } elseif (str_contains($searchText, 'lidar') || str_contains($searchText, '3d mapping')) {
+                                $imageClass = 'image-lidar'; $imageIcon = 'bi-broadcast'; $imageLabel = '3D MAPPING';
+                            } elseif (str_contains($searchText, 'environment') || str_contains($searchText, 'climate')) {
+                                $imageClass = 'image-environment'; $imageIcon = 'bi-tree'; $imageLabel = 'ENVIRONMENT';
+                            } elseif (str_contains($searchText, 'analysis') || str_contains($searchText, 'spatial')) {
+                                $imageClass = 'image-analysis'; $imageIcon = 'bi-bar-chart-line'; $imageLabel = 'SPATIAL ANALYSIS';
+                            } elseif (str_contains($searchText, 'web gis') || str_contains($searchText, 'webgis')) {
+                                $imageClass = 'image-webgis'; $imageIcon = 'bi-globe'; $imageLabel = 'WEB GIS';
+                            } else {
+                                $imageClass = 'image-fundamentals'; $imageIcon = 'bi-map'; $imageLabel = 'GIS LEARNING';
+                            }
 
-                <!-- Course 4: Spatial Analysis -->
-                <article class="course-item" data-category="gis" data-title="spatial analysis with gis" data-description="master spatial analysis techniques and decision making with gis">
-                    <div class="course-card">
-                        <div class="course-image image-analysis">
-                            <span class="image-tag">SPATIAL ANALYSIS</span>
-                            <i class="bi bi-bar-chart-line course-image-icon"></i>
-                        </div>
-                        <div class="course-body">
-                            <div class="course-badges">
-                                <span class="course-badge badge-advanced">Advanced</span>
-                                <span class="course-badge badge-premium">PREMIUM</span>
-                            </div>
-                            <h3><a href="#">Spatial Analysis with GIS</a></h3>
-                            <p>Master spatial analysis techniques and decision making with GIS tools and methods.</p>
-                            <div class="course-stats">
-                                <span><i class="bi bi-collection"></i> 7 modules</span>
-                                <span><i class="bi bi-journal-text"></i> 35 lessons</span>
-                            </div>
-                            <div class="course-footer">
-                                <span class="course-price premium"><i class="bi bi-gem"></i> Premium course</span>
-                                <a href="#" class="course-start">Start Learning <i class="bi bi-arrow-up-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
+                            $modulesCount = (int) ($course->modules_count ?? 0);
+                            $isFree = (bool) $course->is_free;
+                        @endphp
 
-                <!-- Course 5: Web GIS -->
-                <article class="course-item" data-category="gis" data-title="web gis development" data-description="build interactive web maps and gis applications with leaflet and qgis">
-                    <div class="course-card">
-                        <div class="course-image image-webgis">
-                            <span class="image-tag">WEB GIS</span>
-                            <i class="bi bi-globe course-image-icon"></i>
-                        </div>
-                        <div class="course-body">
-                            <div class="course-badges">
-                                <span class="course-badge badge-intermediate">Intermediate</span>
-                                <span class="course-badge badge-free">FREE</span>
-                            </div>
-                            <h3><a href="#">Web GIS Development</a></h3>
-                            <p>Build interactive web maps and GIS applications with Leaflet and QGIS.</p>
-                            <div class="course-stats">
-                                <span><i class="bi bi-collection"></i> 4 modules</span>
-                                <span><i class="bi bi-journal-text"></i> 20 lessons</span>
-                            </div>
-                            <div class="course-footer">
-                                <span class="course-price"><i class="bi bi-unlock"></i> Free access</span>
-                                <a href="#" class="course-start">Start Learning <i class="bi bi-arrow-up-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
+                        <article class="course-item"
+                            data-category="{{ $category }}"
+                            data-title="{{ \Illuminate\Support\Str::lower($course->title ?? '') }}"
+                            data-description="{{ \Illuminate\Support\Str::lower($course->description ?? '') }}">
 
-                <!-- Course 6: Advanced Remote Sensing -->
-                <article class="course-item" data-category="remote-sensing" data-title="advanced remote sensing and image analysis" data-description="deep dive into image processing, classification, and time-series analysis">
-                    <div class="course-card">
-                        <div class="course-image image-remote">
-                            <span class="image-tag">REMOTE SENSING</span>
-                            <i class="bi bi-satellite course-image-icon"></i>
-                        </div>
-                        <div class="course-body">
-                            <div class="course-badges">
-                                <span class="course-badge badge-advanced">Advanced</span>
-                                <span class="course-badge badge-premium">PREMIUM</span>
-                            </div>
-                            <h3><a href="#">Advanced Remote Sensing</a></h3>
-                            <p>Deep dive into image processing, classification, and time-series analysis.</p>
-                            <div class="course-stats">
-                                <span><i class="bi bi-collection"></i> 9 modules</span>
-                                <span><i class="bi bi-journal-text"></i> 45 lessons</span>
-                            </div>
-                            <div class="course-footer">
-                                <span class="course-price premium"><i class="bi bi-gem"></i> Premium course</span>
-                                <a href="#" class="course-start">Start Learning <i class="bi bi-arrow-up-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            </div>
+                            <div class="course-card">
+                                <div class="course-image {{ $imageClass }}">
+                                    <span class="image-tag">{{ $imageLabel }}</span>
+                                    <i class="bi {{ $imageIcon }} course-image-icon"></i>
+                                </div>
 
-            <!-- No search results message -->
-            <div id="noResults" class="no-courses d-none" aria-live="polite">
-                <i class="bi bi-search"></i>
-                <h3>No matching courses found</h3>
-                <p>Try another keyword or choose a different category.</p>
-                <button type="button" class="primary-button" id="resetFilters">
-                    <i class="bi bi-arrow-counterclockwise"></i> Reset Filters
-                </button>
-            </div>
+                                <div class="course-body">
+                                    <div class="course-badges">
+                                        <span class="course-badge {{ $levelClass }}">{{ ucfirst($level) }}</span>
+                                        @if($isFree)
+                                            <span class="course-badge badge-free">FREE</span>
+                                        @else
+                                            <span class="course-badge badge-premium">PREMIUM</span>
+                                        @endif
+                                    </div>
+
+                                    <h3><a href="{{ route('learning.course', $course->slug) }}">{{ $course->title }}</a></h3>
+
+                                    <p>{{ \Illuminate\Support\Str::limit($course->description ?? 'Explore this course and develop your skills.', 125) }}</p>
+
+                                    <div class="course-stats">
+                                        <span><i class="bi bi-collection"></i> {{ $modulesCount }} modules</span>
+                                        <span><i class="bi bi-journal-text"></i> {{ $modulesCount * 5 }} lessons</span>
+                                    </div>
+
+                                    <div class="course-footer">
+                                        <span class="course-price {{ $isFree ? '' : 'premium' }}">
+                                            @if($isFree)
+                                                <i class="bi bi-unlock"></i> Free access
+                                            @else
+                                                <i class="bi bi-gem"></i> Premium course
+                                            @endif
+                                        </span>
+
+                                        <a href="{{ route('learning.course', $course->slug) }}"
+                                           class="course-start"
+                                           aria-label="Start learning {{ $course->title }}">
+                                            Start Learning <i class="bi bi-arrow-up-right"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+
+                <!-- No search results message -->
+                <div id="noResults" class="no-courses d-none" aria-live="polite">
+                    <i class="bi bi-search"></i>
+                    <h3>No matching courses found</h3>
+                    <p>Try another keyword or choose a different category.</p>
+                    <button type="button" class="primary-button" id="resetFilters">
+                        <i class="bi bi-arrow-counterclockwise"></i> Reset Filters
+                    </button>
+                </div>
+            @endif
         </section>
-
         <!-- Learning Path -->
         <section class="learning-path-section" id="learning-path">
             <div class="path-copy">
