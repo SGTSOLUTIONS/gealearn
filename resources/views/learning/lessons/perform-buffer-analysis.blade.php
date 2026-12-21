@@ -11,37 +11,7 @@ $topic_16_6 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: A 50 m buffer around a road</h3>
-<div style="background:#eef5fc; border:1px solid #cfe2f3; border-radius:6px; padding:16px; text-align:center; margin:15px 0;">
-    <div style="font-weight:bold; font-size:12px; color:#1b4f5c; margin-bottom:10px;">A 50 m buffer around a road</div>
-    <div style="max-width:460px; margin:0 auto; background:#f9f9f9; border:1px solid #a2c4c9; padding:10px; position:relative;">
-        <svg viewBox="0 0 420 150" width="100%">
-            <path d="M20,120 Q160,75 390,25 L395,50 Q165,100 25,140 Z" fill="#f4d8c8" opacity="0.8" />
-            <path d="M22,128 Q160,85 392,35" fill="none" stroke="#1b4f5c" stroke-width="5" />
-            <path d="M22,128 Q160,85 392,35" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="6,4" />
-            <line x1="195" y1="72" x2="220" y2="92" stroke="#d95f02" stroke-width="2" />
-            <circle cx="195" cy="72" r="3" fill="#d95f02" />
-            <text x="150" y="70" font-size="10" fill="#d95f02" font-weight="bold">50 m</text>
-            <text x="80" y="20" font-size="10" fill="#555" font-style="italic">highlighted = inside the buffer</text>
-            <!-- Outside boxes -->
-            <rect x="55" y="45" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
-            <rect x="95" y="25" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
-            <rect x="145" y="18" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
-            <rect x="235" y="15" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
-            <rect x="45" y="100" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
-            <rect x="150" y="115" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
-            <rect x="210" y="110" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
-            <rect x="270" y="105" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
-            <rect x="330" y="95" width="14" height="14" fill="#fff" stroke="#1b4f5c" stroke-width="1.5" />
-            <!-- Inside boxes (highlighted) -->
-            <rect x="70" y="90" width="14" height="14" fill="#ffe599" stroke="#d95f02" stroke-width="2" />
-            <rect x="165" y="72" width="14" height="14" fill="#ffe599" stroke="#d95f02" stroke-width="2" />
-            <rect x="265" y="42" width="14" height="14" fill="#ffe599" stroke="#d95f02" stroke-width="2" />
-            <rect x="295" y="30" width="14" height="14" fill="#ffe599" stroke="#d95f02" stroke-width="2" />
-            <rect x="345" y="50" width="14" height="14" fill="#ffe599" stroke="#d95f02" stroke-width="2" />
-        </svg>
-    </div>
-    <div style="font-size:11px; color:#d9534f; margin-top:10px;">what lies inside the zone?</div>
-</div>
+<img src="/images/Gemini_Generated_Image_c1753e39792cee18.png" alt="50 m buffer around a road" style="width:100%;">
 
 <h3>Finding buildings near a road</h3>
 <ol>
