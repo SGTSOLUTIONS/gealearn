@@ -11,28 +11,7 @@ $topic_16_5 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Area, perimeter and units</h3>
-<div style="background:#eef5fc; border:1px solid #cfe2f3; border-radius:6px; padding:16px; text-align:center; margin:15px 0;">
-    <div style="font-weight:bold; font-size:12px; color:#1b4f5c; margin-bottom:10px;">Area, perimeter and units</div>
-    <svg viewBox="0 0 360 140" width="100%" style="max-width:420px;">
-        <polygon points="90,95 60,60 110,35 200,25 265,65 210,110 105,115" fill="#ffe599" stroke="#d95f02" stroke-width="3" />
-        <circle cx="90" cy="95" r="4" fill="#1b4f5c" />
-        <circle cx="60" cy="60" r="4" fill="#1b4f5c" />
-        <circle cx="110" cy="35" r="4" fill="#1b4f5c" />
-        <circle cx="200" cy="25" r="4" fill="#1b4f5c" />
-        <circle cx="265" cy="65" r="4" fill="#1b4f5c" />
-        <circle cx="210" cy="110" r="4" fill="#1b4f5c" />
-        <circle cx="105" cy="115" r="4" fill="#1b4f5c" />
-        <text x="55" y="30" font-size="10" fill="#d95f02" font-style="italic">perimeter = outline</text>
-        <text x="115" y="60" font-size="10" fill="#555" font-style="italic">area = inside</text>
-        <text x="130" y="82" font-size="13" fill="#1b4f5c" font-weight="bold">A = 450 m2</text>
-        <text x="270" y="48" font-size="11" fill="#d95f02" font-weight="bold">26.1 m</text>
-        <text x="120" y="132" font-size="11" fill="#d95f02" font-weight="bold">28.4 m</text>
-    </svg>
-    <div style="display:inline-block; background:#fff; border:2px solid #1b4f5c; border-radius:6px; padding:6px 16px; font-size:11px; font-weight:bold; color:#1b4f5c; margin-top:6px;">
-        m2 / 10,000 = hectares &nbsp;&nbsp; m2 / 4,046.86 = acres
-    </div>
-    <div style="font-size:11px; color:#d9534f; margin-top:10px;">state the unit on every report</div>
-</div>
+<img src="/images/Gemini_Generated_Image_ad71fe541ec7a553.png" alt="Shapefiles visual guide" style="width: 100%; height: auto; display: block;">
 
 <h3>Calculating areas</h3>
 <ol>
