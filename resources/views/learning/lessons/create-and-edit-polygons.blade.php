@@ -17,7 +17,7 @@
 
     <!-- STEP 1: Image First -->
     <div style="width: 100%; max-width: 800px; border: 1px solid #ccc; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 15px;">
-        <img src="{{ asset('images/original_with_cursor.png') }}" alt="Step 1: Open the drawing tools" style="width: 100%; display: block;">
+        <img src="{{asset ('images/original_with_cursor.png') }}" alt="Step 1: Open the drawing tools" style="width: 100%; display: block;">
     </div>
     <!-- STEP 1: Content Next -->
     <div style="width: 100%; max-width: 800px; margin-bottom: 40px; padding: 0 10px;">
