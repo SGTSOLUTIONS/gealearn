@@ -11,39 +11,7 @@ $topic_16_7 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Schools counted per ward</h3>
-<div style="background:#eef5fc; border:1px solid #cfe2f3; border-radius:6px; padding:16px; text-align:center; margin:15px 0;">
-    <div style="font-weight:bold; font-size:12px; color:#1b4f5c; margin-bottom:10px;">Schools counted per ward</div>
-    <div style="display:flex; justify-content:center; align-items:center; gap:16px; flex-wrap:wrap;">
-        <div style="display:flex; border:2px solid #1b4f5c; width:180px; height:140px; background:#fff;">
-            <div style="flex:1; background:#fff2cc; border-right:2px solid #1b4f5c; position:relative;">
-                <div style="font-weight:bold; color:#1b4f5c; padding:4px; font-size:12px;">W1</div>
-                <div style="position:absolute; top:35%; left:25%; width:8px; height:8px; background:#cc0000; border-radius:50%;"></div>
-                <div style="position:absolute; top:55%; left:55%; width:8px; height:8px; background:#cc0000; border-radius:50%;"></div>
-                <div style="position:absolute; top:75%; left:35%; width:8px; height:8px; background:#cc0000; border-radius:50%;"></div>
-            </div>
-            <div style="flex:1; background:#d9ead3; position:relative;">
-                <div style="font-weight:bold; color:#1b4f5c; padding:4px; font-size:12px;">W2</div>
-                <div style="position:absolute; top:35%; left:35%; width:8px; height:8px; background:#cc0000; border-radius:50%;"></div>
-                <div style="position:absolute; top:65%; left:55%; width:8px; height:8px; background:#cc0000; border-radius:50%;"></div>
-            </div>
-        </div>
-        <div style="text-align:center;">
-            <div style="font-size:10px; color:#d95f02; font-weight:bold;">join</div>
-            <div style="font-size:18px; color:#FF9800; font-weight:bold;">&rarr;</div>
-        </div>
-        <div>
-            <div style="background:#1b4f5c; color:#fff; border-radius:6px 6px 0 0; padding:5px 14px; font-size:11px; font-weight:bold; display:flex; gap:20px;">
-                <span>ward</span><span>schools</span>
-            </div>
-            <div style="border:2px solid #1b4f5c; border-top:none; border-radius:0 0 6px 6px; background:#fff; font-size:11px;">
-                <div style="padding:6px 14px; border-bottom:1px solid #ddd; display:flex; gap:28px;"><strong>W1</strong><span style="color:#cc0000; font-weight:bold;">3</span></div>
-                <div style="padding:6px 14px; display:flex; gap:28px;"><strong>W2</strong><span style="color:#cc0000; font-weight:bold;">2</span></div>
-            </div>
-            <div style="font-size:10px; color:#1b4f5c; margin-top:4px;">schools per ward</div>
-        </div>
-    </div>
-    <div style="font-size:11px; color:#d9534f; margin-top:10px;">position decides the match</div>
-</div>
+<img src="/images/joins.jpeg" alt="gowsi" style="width:100%; height:auto; display:block;">
 
 <h3>Adding ward names to schools</h3>
 <ol>
