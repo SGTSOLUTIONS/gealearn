@@ -11,13 +11,8 @@ $topic_16_2 = <<<'HTML'
 </ul>
 
 <h2>Visual Guide: One shapefile = four files</h2>
-<div style="display: flex; flex-direction: column; align-items: center; margin: 20px 0; font-family: sans-serif;">
+<img src="/images/Gemini_Generated_Image_afd9ad51a6f38a15.png" alt="Shapefile visual guide" style="width: 100%; height: auto; display: block;">
 
-    <!-- STEP 1: Image First -->
-    <div style="width: 100%; max-width: 800px; border: 1px solid #ccc; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 15px;">
-        <img src="{{asset ('images/original_with_cursor.png') }}" alt="Step 1: Open the drawing tools" style="width: 100%; display: block;">
-    </div>
-    </div>
 <h3>Loading a shapefile</h3>
 <ol>
     <li>Keep all parts together in one folder: .shp, .shx, .dbf and .prj.</li>
