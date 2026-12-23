@@ -11,44 +11,7 @@ $topic_16_8 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Population per ward in four classes</h3>
-<div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-    <div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; background: #eef4f0; padding: 15px; border-radius: 6px;">
-        <div style="font-weight: bold; color: #005a70; margin-bottom: 10px;">Population per ward in four classes</div>
-        
-        <svg viewBox="0 0 600 250" style="width: 100%;">
-            <!-- Wards -->
-            <polygon points="20,20 160,20 160,120 20,120" fill="#e3f2fd" stroke="#005a70" stroke-width="2" />
-            <text x="90" y="60" font-size="18" fill="#005a70" font-weight="bold" text-anchor="middle">W3</text>
-            <text x="90" y="85" font-size="14" fill="#005a70" text-anchor="middle">3,200</text>
-
-            <polygon points="160,20 300,20 300,120 160,120" fill="#90caf9" stroke="#005a70" stroke-width="2" />
-            <text x="230" y="60" font-size="18" fill="#005a70" font-weight="bold" text-anchor="middle">W4</text>
-            <text x="230" y="85" font-size="14" fill="#005a70" text-anchor="middle">6,900</text>
-
-            <polygon points="20,120 160,120 160,220 20,220" fill="#42a5f5" stroke="#005a70" stroke-width="2" />
-            <text x="90" y="160" font-size="18" fill="#005a70" font-weight="bold" text-anchor="middle">W1</text>
-            <text x="90" y="185" font-size="14" fill="#005a70" text-anchor="middle">5,400</text>
-
-            <polygon points="160,120 300,120 300,220 160,220" fill="#1565c0" stroke="#005a70" stroke-width="2" />
-            <text x="230" y="160" font-size="18" fill="#fff" font-weight="bold" text-anchor="middle">W2</text>
-            <text x="230" y="185" font-size="14" fill="#fff" text-anchor="middle">8,100</text>
-
-            <!-- Legend -->
-            <rect x="330" y="160" width="250" height="30" fill="#fff" stroke="#005a70" stroke-width="1" />
-            <rect x="330" y="160" width="60" height="30" fill="#e3f2fd" />
-            <text x="360" y="180" font-size="12" fill="#333" text-anchor="middle"> &lt; 4k</text>
-            <rect x="390" y="160" width="60" height="30" fill="#90caf9" />
-            <text x="420" y="180" font-size="12" fill="#333" text-anchor="middle">4-6k</text>
-            <rect x="450" y="160" width="65" height="30" fill="#42a5f5" />
-            <text x="482" y="180" font-size="12" fill="#333" text-anchor="middle">6-8k</text>
-            <rect x="515" y="160" width="65" height="30" fill="#1565c0" />
-            <text x="547" y="180" font-size="12" fill="#fff" text-anchor="middle">8k +</text>
-            
-            <text x="330" y="150" font-size="11" fill="#666">people</text>
-            <text x="455" y="210" font-size="11" fill="#666" text-anchor="middle">light to dark = low to high</text>
-        </svg>
-    </div>
-</div>
+<img src="/images/Gemini_Generated_Image_354b4c7369433313.png" alt="Population per ward in four classes">
 
 <h3>Colouring wards by population</h3>
 <ol>
