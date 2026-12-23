@@ -11,49 +11,8 @@ $topic_16_12 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Three layers, one map</h3>
-<div style="background:#eef5fc; border:1px solid #cfe2f3; border-radius:6px; padding:18px 16px; text-align:center; margin:15px 0;">
-    <div style="font-weight:bold; font-size:12px; color:#1b4f5c; margin-bottom:14px;">Three layers, one map</div>
-    <div style="display:flex; justify-content:center; align-items:center; gap:18px; flex-wrap:wrap;">
-        <!-- Left: 3 stacked layers -->
-        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
-            <div style="width:150px; height:34px; background:#ffe599; border:2px solid #1b4f5c; transform:skewX(-28deg); display:flex; align-items:center; justify-content:center; font-size:10px; color:#1b4f5c;">
-                <span style="transform:skewX(28deg);">Vector: selected parcel</span>
-            </div>
-            <div style="width:150px; height:34px; background:#d9ead3; border:2px solid #1b4f5c; transform:skewX(-28deg); display:flex; align-items:center; justify-content:center; font-size:10px; color:#1b4f5c;">
-                <span style="transform:skewX(28deg);">WMS parcels (GeoServer)</span>
-            </div>
-            <div style="width:150px; height:34px; background:#e8e8e8; border:2px solid #1b4f5c; transform:skewX(-28deg); display:flex; align-items:center; justify-content:center; font-size:10px; color:#1b4f5c;">
-                <span style="transform:skewX(28deg);">OSM tiles (base)</span>
-            </div>
-        </div>
+<img src="/images/openlayer.jpeg" alt="gowsi" style="width:100%; height:auto; display:block;">
 
-        <!-- Arrow -->
-        <div style="text-align:center; color:#d95f02; font-weight:bold; font-size:10px; line-height:1.2;">
-            <div>draw</div>
-            <div style="font-size:16px;">&rarr;</div>
-        </div>
-
-        <!-- Right: Browser Map -->
-        <div style="text-align:center;">
-            <div style="background:#fff; border:2px solid #1b4f5c; border-radius:4px; padding:6px; display:inline-block;">
-                <div style="display:grid; grid-template-columns:repeat(3, 40px); grid-template-rows:repeat(2, 42px); gap:5px; background:#eef5fc; padding:4px;">
-                    <div style="background:#d9d2e9; border:1.5px solid #1b4f5c;"></div>
-                    <div style="background:#d9ead3; border:1.5px solid #1b4f5c;"></div>
-                    <div style="background:#d9d2e9; border:1.5px solid #1b4f5c;"></div>
-                    <div style="background:#d9ead3; border:1.5px solid #1b4f5c;"></div>
-                    <div style="background:#ffe599; border:2px solid #d95f02; position:relative;">
-                        <div style="position:absolute; top:-6px; right:-8px; background:#fff; border:1.5px solid #1b4f5c; border-radius:3px; padding:2px 4px; font-size:9px; font-weight:bold; color:#1b4f5c; white-space:nowrap;">
-                            P101
-                        </div>
-                    </div>
-                    <div style="background:#d9d2e9; border:1.5px solid #1b4f5c;"></div>
-                </div>
-            </div>
-            <div style="font-size:10px; color:#555; margin-top:6px;">one map in the browser</div>
-        </div>
-    </div>
-    <div style="font-size:10px; color:#d95f02; font-weight:bold; margin-top:14px;">tiles &middot; WMS &middot; vector</div>
-</div>
 
 <h3>Stacking layers in OpenLayers</h3>
 <ol>
