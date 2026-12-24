@@ -11,69 +11,8 @@ $topic_16_14 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Dashboard layout</h3>
-<div style="background:#eef5fc; border:1px solid #cfe2f3; border-radius:6px; padding:18px 16px; text-align:center; margin:15px 0;">
-    <div style="font-weight:bold; font-size:12px; color:#1b4f5c; margin-bottom:14px;">Dashboard layout</div>
-    <div style="max-width:440px; margin:0 auto; background:#fff; border:1.5px solid #a2c4c9; border-radius:6px; padding:12px;">
-        <!-- Top KPI row -->
-        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:10px;">
-            <div style="border:1px solid #cfe2f3; border-radius:5px; padding:7px 4px; background:#fff;">
-                <div style="font-size:12px; font-weight:bold; color:#1b4f5c;">12,480</div>
-                <div style="font-size:9px; color:#777;">properties</div>
-            </div>
-            <div style="border:1px solid #cfe2f3; border-radius:5px; padding:7px 4px; background:#fff;">
-                <div style="font-size:12px; font-weight:bold; color:#1b4f5c;">4.2 M</div>
-                <div style="font-size:9px; color:#777;">tax due</div>
-            </div>
-            <div style="border:1px solid #cfe2f3; border-radius:5px; padding:7px 4px; background:#fff;">
-                <div style="font-size:12px; font-weight:bold; color:#04AA6D;">78%</div>
-                <div style="font-size:9px; color:#777;">collected</div>
-            </div>
-            <div style="border:1px solid #cfe2f3; border-radius:5px; padding:7px 4px; background:#fff;">
-                <div style="font-size:12px; font-weight:bold; color:#d9534f;">22%</div>
-                <div style="font-size:9px; color:#777;">arrears</div>
-            </div>
-        </div>
-        <!-- Bottom panels row -->
-        <div style="display:grid; grid-template-columns:1.15fr 1fr 0.85fr; gap:8px;">
-            <!-- Bar chart -->
-            <div style="border:1.5px solid #1b4f5c; border-radius:5px; padding:7px; background:#fff; text-align:center;">
-                <div style="font-size:10px; font-weight:bold; color:#1b4f5c; margin-bottom:6px;">Arrears by ward</div>
-                <div style="display:flex; align-items:flex-end; justify-content:space-around; height:62px; padding:0 4px; border-bottom:1px solid #ccc;">
-                    <div style="width:10px; height:38px; background:#1b4f5c;"></div>
-                    <div style="width:10px; height:54px; background:#1b4f5c;"></div>
-                    <div style="width:10px; height:22px; background:#1b4f5c;"></div>
-                    <div style="width:10px; height:44px; background:#d95f02;"></div>
-                    <div style="width:10px; height:30px; background:#1b4f5c;"></div>
-                </div>
-                <div style="display:flex; justify-content:space-around; font-size:8px; color:#555; margin-top:2px;">
-                    <span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span>
-                </div>
-            </div>
-            <!-- Map -->
-            <div style="border:1.5px solid #1b4f5c; border-radius:5px; padding:7px; background:#fff; text-align:center;">
-                <div style="font-size:10px; font-weight:bold; color:#1b4f5c; margin-bottom:6px;">Map</div>
-                <div style="background:#eef5fc; border:1px solid #cfe2f3; padding:4px; display:grid; grid-template-columns:1fr 1fr; gap:3px; height:62px;">
-                    <div style="background:#fdbe85; border:1px solid #1b4f5c;"></div>
-                    <div style="background:#fff2cc; border:1px solid #1b4f5c;"></div>
-                    <div style="background:#d9e2ec; border:1px solid #1b4f5c;"></div>
-                    <div style="background:#fdbe85; border:1px solid #1b4f5c;"></div>
-                </div>
-            </div>
-            <!-- Donut chart -->
-            <div style="border:1.5px solid #1b4f5c; border-radius:5px; padding:7px; background:#fff; text-align:center;">
-                <div style="font-size:10px; font-weight:bold; color:#1b4f5c; margin-bottom:6px;">Collection</div>
-                <div style="position:relative; width:54px; height:54px; margin:4px auto 0;">
-                    <svg viewBox="0 0 40 40" width="54" height="54">
-                        <circle cx="20" cy="20" r="15" fill="none" stroke="#d9e2ec" stroke-width="6" />
-                        <circle cx="20" cy="20" r="15" fill="none" stroke="#04AA6D" stroke-width="6" stroke-dasharray="73.5 94.2" stroke-dashoffset="23.5" />
-                    </svg>
-                    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:9px; font-weight:bold; color:#1b4f5c;">78%</div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div style="font-size:10px; color:#d95f02; font-weight:bold; margin-top:12px;">one question per widget</div>
-</div>
+<img src="/images/dashboard.jpeg" alt="gowsi" style="width:100%; height:auto; display:block;">
+
 
 <h3>Building a dashboard</h3>
 <ol>
