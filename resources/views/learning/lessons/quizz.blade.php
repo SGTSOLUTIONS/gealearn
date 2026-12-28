@@ -58,6 +58,7 @@
         );
 
         var $c = $('#lessons-container').empty();
+        var questioncount=1;
 
         if (!data.lessons.length) {
             $c.append('<div class="empty">No quizzes in this module yet.</div>');
@@ -67,26 +68,23 @@
         data.lessons.forEach(function (lesson) {
             var $section = $('<div class="lesson-section"></div>');
 
-            // $section.append(
-            //     // '<h2>' + escapeHtml(lesson.title) +
-            //     // '<span class="badge">' + lesson.quiz_count + ' quiz' +
-            // //     (lesson.quiz_count === 1 ? '' : 'zes') + '</span></h2>'
-            // // );
+           
 
-            lesson.quizzes.forEach(function (quiz, idx) {
-                $section.append(buildQuiz(quiz, idx));
+            lesson.quizzes.forEach(function (quiz) {
+                $section.append(buildQuiz(quiz, questioncount));
+                questioncount++;
             });
 
             $c.append($section);
         });
-    }
+    }  
 
     function buildQuiz(quiz, idx) {
         var $quiz = $('<div class="quiz"></div>')
             .attr('data-correct', quiz.correct_option)
             .attr('data-revealed', '0');
 
-        $quiz.append('<div class="question">Q' + (idx + 1) + '. ' + escapeHtml(quiz.question) + '</div>');
+        $quiz.append('<div class="question">Q' + (idx + 0 ) + '. ' + escapeHtml(quiz.question) + '</div>');
         $quiz.append('<div class="marks">Marks: ' + quiz.marks + '</div>');
 
         var $ul = $('<ul></ul>');
