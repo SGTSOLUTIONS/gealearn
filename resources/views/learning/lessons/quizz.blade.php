@@ -1,5 +1,4 @@
 <h1 id="page-title">Module Quizzes</h1>
-<p id="summary" class="loading">Loading…</p>
 
 <div class="note">
     <p style="margin:0">
@@ -68,11 +67,11 @@
         data.lessons.forEach(function (lesson) {
             var $section = $('<div class="lesson-section"></div>');
 
-            $section.append(
-                '<h2>' + escapeHtml(lesson.title) +
-                '<span class="badge">' + lesson.quiz_count + ' quiz' +
-                (lesson.quiz_count === 1 ? '' : 'zes') + '</span></h2>'
-            );
+            // $section.append(
+            //     // '<h2>' + escapeHtml(lesson.title) +
+            //     // '<span class="badge">' + lesson.quiz_count + ' quiz' +
+            // //     (lesson.quiz_count === 1 ? '' : 'zes') + '</span></h2>'
+            // // );
 
             lesson.quizzes.forEach(function (quiz, idx) {
                 $section.append(buildQuiz(quiz, idx));
