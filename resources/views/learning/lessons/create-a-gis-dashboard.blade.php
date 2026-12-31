@@ -2,7 +2,7 @@
 // Topic 16.14: Create a GIS Dashboard
 $topic_16_14 = <<<'HTML'
 <p>A dashboard combines a map, charts and key numbers so users can see the status of a project quickly.</p>
-
+<P>HJKK</P>
 <h3>Learning goals</h3>
 <ul>
     <li>Choose the questions to answer</li>
