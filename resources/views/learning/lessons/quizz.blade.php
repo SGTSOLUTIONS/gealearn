@@ -1,3 +1,4 @@
+
 <h1 id="page-title">Module Quizzes</h1>
 
 <div class="note">
@@ -68,7 +69,7 @@
         data.lessons.forEach(function (lesson) {
             var $section = $('<div class="lesson-section"></div>');
 
-           
+
 
             lesson.quizzes.forEach(function (quiz) {
                 $section.append(buildQuiz(quiz, questioncount));
@@ -77,7 +78,7 @@
 
             $c.append($section);
         });
-    }  
+    }
 
     function buildQuiz(quiz, idx) {
         var $quiz = $('<div class="quiz"></div>')
@@ -147,3 +148,4 @@
         });
     }
 </script>
+

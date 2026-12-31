@@ -11,7 +11,7 @@ $topic_16_7 = <<<'HTML'
 </ul>
 
 <h3>Visual Guide: Schools counted per ward</h3>
-<img src="/images/joins.jpeg" alt="gowsi" style="width:100%; height:auto; display:block;">
+<img src="/images/joins.jpeg" alt="Schools counted per ward" style="width:100%; height:auto; display:block;">
 
 <h3>Adding ward names to schools</h3>
 <ol>
